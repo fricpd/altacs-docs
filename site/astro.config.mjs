@@ -49,6 +49,7 @@ export default defineConfig({
 				{ icon: 'external', label: 'Acessar o altacs', href: 'https://altacs.altsistemas.com.br' },
 			],
 			sidebar: [
+				{ label: 'Apresentação do altacs', link: '/acs-tr069-para-provedores/' },
 				{
 					label: 'Comece aqui',
 					items: [{ autogenerate: { directory: 'comece-aqui' } }],

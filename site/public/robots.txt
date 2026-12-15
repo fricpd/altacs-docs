@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://docs.altacs.altsistemas.com.br/sitemap-index.xml

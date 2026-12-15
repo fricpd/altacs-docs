@@ -1,0 +1,171 @@
+---
+title: ACS TR-069 para provedores de internet
+description: "altacs, ACS TR-069 para provedores: gerencie ONTs, ONUs e roteadores à distância. Sinal óptico, Wi-Fi, alertas de queda e ações em massa, integrado ao ERP."
+template: splash
+head:
+  - tag: script
+    attrs:
+      type: application/ld+json
+    content: '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"altacs","alternateName":"altACS","applicationCategory":"BusinessApplication","applicationSubCategory":"ACS TR-069 para provedores de internet","operatingSystem":"Web","inLanguage":"pt-BR","url":"https://docs.altacs.altsistemas.com.br/acs-tr069-para-provedores/","description":"Plataforma ACS TR-069 para provedores de internet: gestão remota de ONTs, ONUs e roteadores, sinal óptico, Wi-Fi, diagnósticos, alertas, ações em massa, integração com o ERP e API.","featureList":["Ficha do CPE com sinal óptico, Wi-Fi, WAN, LAN e dispositivos conectados","Teste de velocidade de dentro do CPE comparado com o plano","Proteção do Wi-Fi contra reset de fábrica","Alertas de queda em massa e de sinal óptico caindo","Aviso ao cliente por WhatsApp e Telegram","Plano de canal Wi-Fi do parque","Ações em massa com ritmo e acompanhamento","Higienização da base: PPPoE duplicado e logins sem cadastro","Integração com o ERP da Altarede","API com tokens e escopos"],"publisher":{"@type":"Organization","name":"Altarede Sistemas","url":"https://altaredesistemas.com.br/"}}'
+  - tag: script
+    attrs:
+      type: application/ld+json
+    content: '{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O que é um ACS TR-069?","acceptedAnswer":{"@type":"Answer","text":"É o servidor que gerencia à distância os equipamentos instalados na casa dos clientes do provedor (ONTs, ONUs e roteadores) pelo protocolo TR-069, também chamado CWMP. O altacs é o painel que usa esse servidor para mostrar o estado de cada aparelho e fazer as ações remotas."}},{"@type":"Question","name":"O altacs funciona com clientes atrás de CGNAT?","acceptedAnswer":{"@type":"Answer","text":"Sim. No TR-069 é o aparelho do cliente que procura o ACS, de tempos em tempos. Atrás de CGNAT, o altacs lê tudo normalmente; só as alterações esperam o próximo contato periódico do aparelho, em geral de 5 a 30 minutos, e a ficha mostra quando a alteração ficou na fila."}},{"@type":"Question","name":"Quais equipamentos o altacs gerencia?","acceptedAnswer":{"@type":"Answer","text":"ONTs, ONUs e roteadores com TR-069, nos dois modelos de dados (TR-098 e TR-181), de fabricantes como Huawei, ZTE, FiberHome, TP-Link, Intelbras e MikroTik. O que dá para ler e alterar depende do modelo e do firmware de cada aparelho."}},{"@type":"Question","name":"O cliente resetou o roteador. Precisa mandar técnico?","acceptedAnswer":{"@type":"Answer","text":"Não, se a configuração do Wi-Fi estiver protegida. Com a proteção contra reset ligada na ficha do CPE, o altacs guarda o nome e a senha do Wi-Fi e os reaplica sozinho na coleta seguinte ao reset."}},{"@type":"Question","name":"O atendimento consegue trocar a senha do Wi-Fi do cliente?","acceptedAnswer":{"@type":"Answer","text":"Sim. Na ficha do CPE, o atendente troca nome e senha de cada rede, o canal e a segurança. O cliente também pode fazer isso sozinho pelo aplicativo, pela central do assinante ou pelo robô de atendimento, pela API do altacs."}},{"@type":"Question","name":"O altacs funciona integrado ao ERP?","acceptedAnswer":{"@type":"Answer","text":"Sim. O altacs foi feito para trabalhar com o ERP da Altarede: liga cada aparelho ao cliente pelo login PPPoE e mostra nome, plano, situação e endereço na ficha. O teste de velocidade é comparado com o plano do cliente, e a higienização acha logins sem cadastro no ERP."}},{"@type":"Question","name":"O altacs avisa quando há queda em massa?","acceptedAnswer":{"@type":"Answer","text":"Sim. Quando 5 ou mais aparelhos ficam offline na mesma coleta, o altacs abre um alerta crítico e avisa a equipe por WhatsApp, Telegram ou e-mail, com escalonamento se ninguém reconhecer. Os clientes com aviso ligado recebem uma mensagem de instabilidade na rede."}},{"@type":"Question","name":"Dá para integrar o altacs com outros sistemas?","acceptedAnswer":{"@type":"Answer","text":"Sim. A API do altacs permite consultar o status, trocar o Wi-Fi, reiniciar, listar dispositivos conectados e ligar o aviso ao cliente, com tokens por sistema, escopos e registro de cada chamada."}}]}'
+hero:
+  title: ACS TR-069 para provedores de internet
+  tagline: O altacs gerencia à distância as ONTs, ONUs e roteadores dos seus clientes. Sinal óptico, Wi-Fi, velocidade, alertas de queda e ações em massa numa tela só, ligada ao ERP. Menos visita técnica, menos ligação no suporte, menos cancelamento.
+  actions:
+    - text: Falar com a Altarede
+      link: https://altaredesistemas.com.br/altacs-acs-tr069.html
+      icon: external
+      variant: primary
+    - text: Veja como o altACS melhora a gestão do seu ISP
+      link: /recursos/
+      icon: rocket
+      variant: secondary
+---
+
+import { Card, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
+
+![Dashboard do altacs com CPEs online, offline, sinal óptico e disponibilidade do parque](../../assets/telas/dashboard.png)
+
+## O que é um ACS TR-069 e por que o provedor precisa de um
+
+Todo provedor tem milhares de equipamentos na casa dos clientes: ONTs e ONUs de fibra, roteadores Wi-Fi, aparelhos com telefone. Juntos, eles são chamados de **CPE**. Sem enxergar esses aparelhos, o suporte trabalha às cegas: pede ao cliente para desligar e ligar o roteador e, quando isso não resolve, manda um técnico.
+
+O **ACS** (Auto Configuration Server) é o servidor que conversa com esses aparelhos pelo protocolo **TR-069**, também chamado de **CWMP**. Cada CPE procura o ACS de tempos em tempos, conta como está e recebe as alterações pendentes. Como é o aparelho que procura o servidor, o TR-069 funciona mesmo com clientes atrás de **CGNAT**.
+
+O **altacs** é a plataforma ACS TR-069 da **Altarede Sistemas** para provedores de internet. Ele transforma esses dados num painel de operação: o estado de cada cliente, o parque inteiro, os alertas e as ações remotas, ligados ao cadastro do ERP.
+
+## O que o altacs faz
+
+<CardGrid>
+	<Card title="Ficha completa de cada CPE" icon="laptop">
+		Sinal óptico com histórico, Wi-Fi das duas bandas, WAN, LAN, NAT, dispositivos conectados com o sinal de cada um, telefonia, firmware, uptime e a árvore de parâmetros do aparelho. Ao lado, o cliente do ERP: nome, plano, situação e endereço.
+	</Card>
+	<Card title="Diagnóstico de dentro da casa" icon="magnifier">
+		Teste de velocidade a partir do aparelho, comparado com o plano do cliente. Ping, varredura das redes Wi-Fi vizinhas e o canal recomendado para cada banda.
+	</Card>
+	<Card title="Ações remotas" icon="setting">
+		Reiniciar com motivo registrado, trocar nome, senha, canal e segurança do Wi-Fi, ajustar o gerenciamento do aparelho. A ficha mostra se aplicou na hora ou se ficou na fila.
+	</Card>
+	<Card title="Proteção contra reset" icon="approve-check">
+		O altacs guarda o Wi-Fi do cliente e o reaplica sozinho depois de um reset de fábrica. O cliente volta a navegar sem ligar para ninguém.
+	</Card>
+	<Card title="Alertas para a equipe" icon="warning">
+		Queda em massa, sinal óptico ruim, sinal caindo ao longo da semana e quedas recorrentes, por WhatsApp, Telegram ou e-mail, com escalonamento.
+	</Card>
+	<Card title="Aviso ao cliente" icon="comment-alt">
+		O cliente recebe uma mensagem quando o equipamento dele fica sem comunicação e quando volta. Antes de avisar, o altacs confere a sessão PPPoE no RADIUS.
+	</Card>
+	<Card title="Ações em massa" icon="rocket">
+		Reiniciar, atualizar firmware, trocar canal, fechar Telnet e SSH ou trocar senhas de fábrica em milhares de aparelhos, no ritmo escolhido, com o resultado de cada um.
+	</Card>
+	<Card title="Mapa e plano de Wi-Fi" icon="star">
+		Os clientes no mapa, coloridos por sinal ou situação, com visões prontas de queda e sinal ruim. O plano de Wi-Fi mostra quem ganha com a troca de canal e aplica em lote.
+	</Card>
+	<Card title="Base limpa" icon="document">
+		A higienização acha PPPoE duplicado derrubando cliente, serial e MAC repetidos e logins navegando sem cadastro no ERP.
+	</Card>
+	<Card title="API, perfis e auditoria" icon="puzzle">
+		API com tokens por sistema e escopos para o aplicativo, a central do assinante e o robô de atendimento. Perfis e permissões por usuário e auditoria de cada ação.
+	</Card>
+</CardGrid>
+
+## Telas do sistema
+
+As telas abaixo são do altacs, com dados de demonstração.
+
+![Ficha do CPE: sinal óptico, WAN, cliente do ERP, dispositivo e Wi-Fi](../../assets/telas/ficha-resumo.png)
+
+![Mapa de clientes com visões de queda, sinal ruim e sinal caindo](../../assets/telas/mapa.png)
+
+![Plano de canal Wi-Fi do parque com os CPEs que ganham com a troca](../../assets/telas/plano-wifi.png)
+
+![Eventos do parque: quedas em massa, sinal ruim, reinícios e firmware](../../assets/telas/eventos.png)
+
+![Ações em massa com a escolha dos CPEs e as operações recentes](../../assets/telas/acoes-em-massa.png)
+
+Veja todas as telas na [Central de Ajuda](/comece-aqui/a-tela-do-altacs/).
+
+## Vantagens para o provedor
+
+O equipamento do cliente é onde a maior parte do dinheiro do provedor se perde sem aparecer no relatório. O altacs ataca cada um desses pontos:
+
+| Onde o provedor perde | Como o altacs ajuda |
+|---|---|
+| **Visita técnica** que não precisava | O atendente vê sinal, Wi-Fi, dispositivos e velocidade e corrige à distância. Depois de um reset, o Wi-Fi volta sozinho. |
+| **Ligações no suporte** | A equipe sabe da queda antes do telefone tocar, e o cliente avisado não precisa ligar. Parte dos pedidos o cliente resolve sozinho, pelo app ou pelo robô. |
+| **Cancelamento** por "internet ruim" | O alerta de sinal caindo chega enquanto a internet ainda funciona. O plano de canal resolve a lentidão que está no Wi-Fi da casa. |
+| **Receita que vaza** | Logins navegando sem cadastro, PPPoE duplicado e clientes sem equipamento gerenciado aparecem numa lista. |
+| **Risco de segurança** | Telnet e SSH fechados, senhas de fábrica trocadas por senhas únicas e firmware atualizado em lote, com registro de tudo. |
+
+Cada vantagem tem um artigo com o passo a passo e como medir o retorno no próprio painel: [Onde o altacs dá retorno](/recursos/).
+
+## Diferenciais do altacs
+
+- **Histórico de verdade.** O altacs lê o parque inteiro a cada 15 minutos e guarda o histórico de sinal, dispositivos e eventos. É isso que permite avisar que a fibra de um cliente está **degradando** ao longo da semana, e não só que já está ruim.
+- **Integrado ao ERP.** Cada aparelho é ligado ao cliente pelo login PPPoE. A ficha mostra nome, plano, situação e endereço, e o teste de velocidade é comparado com o plano contratado.
+- **Avisa o cliente sem alarme falso.** O aviso por WhatsApp ou Telegram confere no RADIUS se a internet do cliente continua conectada, respeita horário silencioso e, numa queda em massa, fala em instabilidade na rede.
+- **Decide o canal do Wi-Fi.** Além de ler as redes vizinhas, o altacs recomenda o canal de cada aparelho e troca em lote no parque inteiro.
+- **Feito para a operação do provedor.** Vários provedores na mesma plataforma, cada um vendo só o próprio parque. Perfis de leitura, operador e administrador, permissões finas e auditoria de cada ação.
+- **API aberta aos seus sistemas.** Tokens por sistema, escopos e registro de cada chamada, para o aplicativo, a central do assinante e o robô de atendimento.
+
+## Compatibilidade
+
+O altacs gerencia ONTs, ONUs e roteadores com TR-069, nos dois modelos de dados, **TR-098** e **TR-181**, de fabricantes como Huawei, ZTE, FiberHome, TP-Link, Intelbras e MikroTik. O que dá para ler e alterar depende do modelo e do firmware: a ficha mostra quando um aparelho não permite uma alteração.
+
+## O que comparar ao escolher um ACS para o seu provedor
+
+1. **Compatibilidade** com os modelos que você já tem no parque, nos dois modelos de dados.
+2. **CGNAT**: o ACS precisa funcionar com clientes sem IP público e mostrar quando uma alteração está esperando o aparelho.
+3. **Histórico**: sem série histórica não dá para ver o sinal caindo nem achar quem cai toda noite.
+4. **Reset de fábrica**: o Wi-Fi do cliente deve voltar sozinho, sem visita.
+5. **Ações em massa com controle**: ritmo, acompanhamento por aparelho, pausa, cancelamento e repetição das falhas.
+6. **Integração com o ERP**: o atendente deve achar o cliente pelo nome, não pelo serial.
+7. **Alertas e aviso ao cliente**: quem fica sabendo primeiro de uma queda.
+8. **API**: para o aplicativo, a central do assinante e o atendimento automatizado.
+9. **Permissões e auditoria**: quem pode reiniciar mil clientes, e quem fez o quê.
+10. **Suporte em português**, de quem conhece a operação de provedor.
+
+## Perguntas frequentes
+
+### O que é um ACS TR-069?
+
+É o servidor que gerencia à distância os equipamentos instalados na casa dos clientes do provedor (ONTs, ONUs e roteadores) pelo protocolo TR-069, também chamado CWMP. O altacs é o painel que usa esse servidor para mostrar o estado de cada aparelho e fazer as ações remotas.
+
+### O altacs funciona com clientes atrás de CGNAT?
+
+Sim. No TR-069 é o aparelho do cliente que procura o ACS, de tempos em tempos. Atrás de CGNAT, o altacs lê tudo normalmente; só as alterações esperam o próximo contato periódico do aparelho, em geral de 5 a 30 minutos, e a ficha mostra quando a alteração ficou na fila.
+
+### Quais equipamentos o altacs gerencia?
+
+ONTs, ONUs e roteadores com TR-069, nos dois modelos de dados (TR-098 e TR-181), de fabricantes como Huawei, ZTE, FiberHome, TP-Link, Intelbras e MikroTik. O que dá para ler e alterar depende do modelo e do firmware de cada aparelho.
+
+### O cliente resetou o roteador. Precisa mandar técnico?
+
+Não, se a configuração do Wi-Fi estiver protegida. Com a proteção contra reset ligada na ficha do CPE, o altacs guarda o nome e a senha do Wi-Fi e os reaplica sozinho na coleta seguinte ao reset.
+
+### O atendimento consegue trocar a senha do Wi-Fi do cliente?
+
+Sim. Na ficha do CPE, o atendente troca nome e senha de cada rede, o canal e a segurança. O cliente também pode fazer isso sozinho pelo aplicativo, pela central do assinante ou pelo robô de atendimento, pela API do altacs.
+
+### O altacs funciona integrado ao ERP?
+
+Sim. O altacs foi feito para trabalhar com o ERP da Altarede: liga cada aparelho ao cliente pelo login PPPoE e mostra nome, plano, situação e endereço na ficha. O teste de velocidade é comparado com o plano do cliente, e a higienização acha logins sem cadastro no ERP.
+
+### O altacs avisa quando há queda em massa?
+
+Sim. Quando 5 ou mais aparelhos ficam offline na mesma coleta, o altacs abre um alerta crítico e avisa a equipe por WhatsApp, Telegram ou e-mail, com escalonamento se ninguém reconhecer. Os clientes com aviso ligado recebem uma mensagem de instabilidade na rede.
+
+### Dá para integrar o altacs com outros sistemas?
+
+Sim. A API do altacs permite consultar o status, trocar o Wi-Fi, reiniciar, listar dispositivos conectados e ligar o aviso ao cliente, com tokens por sistema, escopos e registro de cada chamada.
+
+## Leve o altacs para o seu provedor
+
+<CardGrid>
+	<LinkCard title="Falar com a Altarede Sistemas" description="Conheça o altacs e os outros sistemas da Altarede para provedores." href="https://altaredesistemas.com.br/altacs-acs-tr069.html" />
+	<LinkCard title="Onde o altacs dá retorno" description="Oito artigos práticos: o problema, o recurso, o passo a passo e como medir." href="/recursos/" />
+	<LinkCard title="O que é o altacs" description="Comece pela Central de Ajuda: o painel, os perfis e como os dados chegam." href="/comece-aqui/o-que-e-o-altacs/" />
+</CardGrid>
