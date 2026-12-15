@@ -1,0 +1,52 @@
+---
+title: Como os dados chegam
+description: "O caminho entre o aparelho do cliente, o ACS e o altacs: contato periódico, coleta a cada 15 minutos, quando um CPE é online, CGNAT e o que é em tempo real."
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" />
+
+Entender este caminho explica quase todas as dúvidas do dia a dia ("por que não aplicou na hora?", "por que o número do Dashboard é diferente da ficha?").
+
+```mermaid
+flowchart LR
+  CPE[CPE na casa<br/>do cliente] -- contato periódico<br/>a cada 5 a 30 min --> ACS[(ACS)]
+  ACS -- coleta a cada 15 min --> ALT[altacs]
+  ALT -- ações e leituras<br/>na hora --> ACS
+  ACS -- pedido de conexão --> CPE
+  ERP[(ERP Altarede)] -- cliente pelo<br/>login PPPoE --> ALT
+```
+
+## 1. O aparelho fala com o ACS
+
+O CPE faz contato com o ACS de tempos em tempos (o **inform**, ou contato periódico), em geral a cada 5 a 30 minutos, conforme o aparelho. Em cada contato ele informa seus dados e recebe as tarefas que estavam na fila.
+
+O ACS também pode **pedir** ao aparelho que faça contato na hora. Isso só funciona quando o ACS alcança o aparelho, o que não acontece com cliente atrás de **CGNAT** ou IP privado. Nesses casos, tudo espera o próximo contato periódico.
+
+## 2. O altacs coleta do ACS
+
+A cada **15 minutos** (padrão), o altacs lê todos os CPEs do servidor ACS e grava o estado, o sinal, os hosts e os eventos. Essa **coleta** alimenta:
+
+- Dashboard, lista de CPEs, Mapa, Eventos, Higienização e Plano de Wi-Fi: mostram o **retrato da última coleta**.
+- O [histórico](/ficha-do-cpe/historico/) de cada CPE (o ACS só guarda o estado atual).
+- Os [alertas](/alertas-e-avisos/alertas-da-equipe/) e o [aviso ao cliente](/alertas-e-avisos/aviso-ao-cliente/).
+
+CPEs sem nenhum contato há mais de 7 dias saem da coleta. Histórico e eventos ficam guardados por 90 dias.
+
+## 3. O que é em tempo real
+
+- A **ficha do CPE** lê o ACS na hora em que você abre.
+- A **lista de CPEs** confere no ACS, na hora, o último contato das linhas da página que você está vendo.
+- **Ações** (reiniciar, Wi-Fi, diagnósticos) vão para o ACS na hora e chegam ao aparelho na hora ou no próximo contato.
+
+## Quando um CPE é online
+
+Um CPE é **online** quando fez contato com o ACS dentro de **dois intervalos** de contato dele, mais 1 minuto (mínimo de 5 minutos). Um aparelho que faz contato a cada 5 minutos é offline depois de 11 minutos sem contato. Se o intervalo do aparelho não é conhecido, vale o limite do servidor (padrão 30 minutos).
+
+<Aside type="caution" title="Offline no ACS não é sempre cliente sem internet">
+Um CPE pode estar offline para o ACS e o cliente continuar navegando: caiu só a conexão de gerência. Antes de concluir, confira a sessão PPPoE no RADIUS do ERP. O [aviso ao cliente](/alertas-e-avisos/aviso-ao-cliente/) faz essa conferência sozinho.
+</Aside>

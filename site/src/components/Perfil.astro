@@ -1,0 +1,22 @@
+---
+/**
+ * Etiqueta de perfil usada no topo das páginas.
+ * Uso: <Perfil tipo="leitura" /> | "operador" | "admin" | "central"
+ */
+interface Props {
+	tipo: 'leitura' | 'operador' | 'admin' | 'central';
+}
+const { tipo } = Astro.props;
+const rotulos = {
+	leitura: 'Leitura',
+	operador: 'Operador',
+	admin: 'Administrador',
+	central: 'Operação central',
+};
+const icones = { leitura: '👁️', operador: '🛠️', admin: '🔑', central: '🛰️' };
+---
+
+<span class={`perfil perfil-${tipo}`} title={`Conteúdo para o perfil ${rotulos[tipo]}`}>
+	<span aria-hidden="true">{icones[tipo]}</span>
+	{rotulos[tipo]}
+</span>

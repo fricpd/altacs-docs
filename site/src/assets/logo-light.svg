@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="178" height="34" viewBox="0 0 178 34" role="img" aria-label="altacs">
+  <rect x="0" y="0" width="34" height="34" rx="8" fill="#4666D6"/><path d="M11.3 12.7a7.8 7.8 0 0 1 11.4 0" stroke="#19C39A" stroke-width="2.8" stroke-linecap="round" fill="none"/><rect x="6.4" y="17" width="21.2" height="9.2" rx="4.6" fill="#fff"/><circle cx="17" cy="17.4" r="2.1" fill="#253A7E"/>
+  <text x="42" y="24" font-family="Sora, Inter, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="-0.5"><tspan fill="#0D152F">alt</tspan><tspan fill="#4666D6">acs</tspan></text>
+  <text x="114" y="24" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#0C9670">AJUDA</text>
+</svg>

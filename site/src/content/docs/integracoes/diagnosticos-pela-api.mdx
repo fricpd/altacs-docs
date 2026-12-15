@@ -1,0 +1,54 @@
+---
+title: Diagnósticos pela API
+description: "Pedir ping, traceroute, teste de velocidade e varredura de Wi-Fi ao CPE pela API e consultar o resultado."
+sidebar:
+  order: 4
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Os diagnósticos rodam **dentro do aparelho** e levam tempo: em CGNAT, de 5 a 20 minutos. Por isso o fluxo tem dois passos.
+
+<Steps>
+1. Peça o teste com `POST /cpe/diagnosticos` (permissão `diagnostico`). A resposta é sempre **202** com o `id`.
+2. Consulte `GET /diagnosticos/{id}?empresa=1` (permissão `leitura`) a cada 30 a 60 segundos até o `estado` sair de `solicitado`.
+</Steps>
+
+## Pedir
+
+```bash
+curl -X POST -H "Authorization: Bearer acsn_…" -H "Content-Type: application/json" \
+  -d '{"tipo": "ping", "parametros": {"Host": "8.8.8.8"}}' \
+  "https://<altacs>/api/v1/cpe/diagnosticos?empresa=1&login=joao"
+```
+
+```json
+{"id": 41, "estado": "solicitado", "consultar": "/api/v1/diagnosticos/41?empresa=1"}
+```
+
+| `tipo` | `parametros` (todos opcionais, com padrão) |
+|---|---|
+| `ping` | `Host`, `NumberOfRepetitions`, `Timeout`, `DataBlockSize` |
+| `traceroute` | `Host`, `MaxHopCount`, `Timeout`, `DataBlockSize` |
+| `download` | `DownloadURL` (sem ela, usa a cadastrada no servidor ACS) |
+| `upload` | `UploadURL` (idem), `TestFileLength` (padrão 100000000 = 100 MB) |
+| `wifi_vizinhos` | nenhum: varredura das redes no ar |
+
+Só existem os testes que **aquele aparelho** oferece: pedir outro devolve **422** com a lista `disponiveis`. Velocidade sem URL na chamada e sem URL cadastrada em [Servidores ACS](/administracao/servidores-acs/#teste-de-velocidade) também devolve 422.
+
+## Consultar
+
+```json
+{"id": 41, "tipo": "ping", "estado": "ok",
+ "resumo": "4 de 4 responderam (0% de perda), média de 11 ms.",
+ "parametros": {"Host": "8.8.8.8"}, "resultado": {"…": "…"}, "linhas": [],
+ "pedido_em": "2026-12-15T17:31:00+00:00", "concluido_em": "2026-12-15T17:36:12+00:00"}
+```
+
+- `estado`: `solicitado` (esperando o CPE), `ok` ou `erro`.
+- `resumo`: a frase pronta para mostrar ao atendente ou ao cliente.
+- `linhas`: os saltos do traceroute ou as redes da varredura.
+- O resultado é sempre do teste **pedido**: a API nunca devolve o resultado de um teste anterior como se fosse deste.
+- Diagnóstico de outra empresa responde 404.
+
+Depois de um `wifi_vizinhos`, use [`GET /cpe/canal`](/integracoes/consultar-e-operar/#canal-recomendado--get-cpecanal) para saber o canal recomendado.

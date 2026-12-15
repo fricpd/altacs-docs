@@ -1,0 +1,56 @@
+---
+title: Plano de Wi-Fi
+description: "Como o altacs recomenda o canal de Wi-Fi de cada CPE pela varredura do próprio aparelho, quem ganha trocando de canal e como aplicar um a um ou em massa."
+sidebar:
+  order: 5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" /> <Perfil tipo="operador" />
+
+Menu **Plano de Wi-Fi**. Wi-Fi lento por canal congestionado é uma das reclamações mais comuns, e não se resolve aumentando o plano. Esta tela mostra quais clientes ganham trocando de canal e aplica a troca.
+
+## De onde vem a recomendação
+
+Da **varredura que o próprio CPE faz do ar**: as redes que o rádio do aparelho escuta, de qualquer operadora ou vizinho. Sem varredura, o altacs não recomenda nada (não chuta pela localização).
+
+Para varrer:
+
+- Um CPE: aba [Diagnósticos](/ficha-do-cpe/diagnosticos/) → **Wi-Fi — redes vizinhas**.
+- Vários: botão **Varrer em massa**, que abre [Ações em massa](/operacao/acoes-em-massa/) com a ação *Varrer redes Wi-Fi vizinhas*.
+
+Atrás de CGNAT, a varredura leva de 15 a 20 minutos. O cabeçalho diz quantos CPEs já foram varridos.
+
+## Os canais do parque
+
+Os cartões **Seus CPEs em 2,4 GHz** e **5 GHz** mostram quantos CPEs estão em cada canal e a porcentagem nos canais bons:
+
+- **2,4 GHz**: só **1, 6 e 11** não se sobrepõem. Qualquer outro atrapalha dois vizinhos de uma vez.
+- **5 GHz**: **36 a 48** e **149 a 161** são os mais aceitos pelos aparelhos. Os canais DFS (52 a 144) podem desligar ao detectar radar.
+
+O selo fica verde com 80% ou mais nos canais bons.
+
+## Vale trocar o canal
+
+A lista dos CPEs varridos em que o canal recomendado tem bem menos redes vizinhas fortes: cliente, CPE, banda, canal (atual → novo), interferência (atual → novo) e data da varredura.
+
+- **Aplicar** troca o canal de um CPE (permissão *Alterar Wi-Fi*). O Wi-Fi do cliente cai por alguns segundos.
+- **Aplicar nos N em massa** abre Ações em massa com a lista, para você conferir e escolher o ritmo.
+
+### Como o altacs decide
+
+- Só recomenda canais limpos: 1, 6 e 11 (2,4 GHz) ou 36, 40, 44, 48, 149, 153, 157 e 161 (5 GHz).
+- Vizinho forte pesa mais que vizinho fraco (pelo sinal em dBm).
+- Só recomenda trocar quando o ganho é claro; em empate, mantém o canal atual, para não mexer à toa.
+- Ao aplicar, desliga o canal automático do aparelho (senão ele voltaria sozinho para outro canal).
+- Na ação em massa, a conta é refeita na hora de aplicar: se não vale mais trocar, o CPE fica como *já não precisava trocar*.
+
+## Sem medição
+
+CPEs que ainda não têm uma varredura válida, com o motivo: *nunca varrido*, *varredura pedida, aguardando o CPE*, *varredura sem resultado: vale repetir* ou *o canal mudou depois da última varredura: varra de novo*.
+
+<Aside type="tip">
+Troque o canal fora do horário de pico, e de preferência no ritmo baixo da ação em massa. O cliente quase não percebe: os aparelhos da casa reconectam em segundos.
+</Aside>

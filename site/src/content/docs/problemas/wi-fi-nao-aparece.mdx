@@ -1,0 +1,20 @@
+---
+title: O Wi-Fi do aparelho não aparece
+description: "Por que a ficha não mostra as redes Wi-Fi de um CPE ou não deixa alterá-las, e o que fazer."
+sidebar:
+  order: 5
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+<Steps>
+1. **Releia o Wi-Fi.** Na ficha, **⋮ → Atualizar Wi-Fi**. Atrás de CGNAT, espere o próximo contato do aparelho e recarregue.
+2. **Continua vazio?** O firmware daquele modelo não expõe nome e senha do Wi-Fi pelo ACS. Acontece com alguns roteadores, que só expõem canal e potência. Não há o que fazer pelo altacs: a troca é feita na interface do próprio aparelho, ou com outro firmware.
+3. **Aparece, mas os campos estão bloqueados?** A rede está **desabilitada**: ligue-a no botão **Ligar** do cartão.
+4. **Aparece, mas não deixa trocar a senha?** Aquela rede não tem senha gravável (é aberta, ou o fabricante não permite). A ficha mostra *não disponível neste SSID*.
+5. **Não deixa mudar a segurança?** *Este aparelho não publica a segurança como gravável*: limitação do firmware.
+</Steps>
+
+Em aparelhos com mesh, a rede marcada **backhaul do mesh** não deve ser alterada: veja o aviso em [Wi-Fi do cliente](/ficha-do-cpe/wi-fi/#ligar-e-desligar-uma-rede).
+
+A **proteção contra reset** também depende de o aparelho expor o Wi-Fi: sem isso, a ficha diz *Nada a proteger*.

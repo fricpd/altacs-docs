@@ -1,0 +1,76 @@
+---
+title: Perfis e permissões
+description: "Os papéis Administrador, Operador e Somente leitura, todas as permissões ajustáveis por usuário e o que cada uma libera."
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Cada usuário tem um **papel**, que é o ponto de partida, e um conjunto de **permissões** que o administrador pode ajustar uma a uma. A tela, o menu e os botões se adaptam: o que a pessoa não pode fazer não aparece. Para criar e ajustar usuários, veja [Usuários](/administracao/usuarios/).
+
+## Os papéis
+
+| Papel | Para quem | Permissões que dá |
+|---|---|---|
+| **Administrador** | Quem configura o altacs no provedor. | Todas. |
+| **Operador** | Suporte técnico e NOC no dia a dia. | Atualizar dados do CPE, Reiniciar CPE, Alterar Wi-Fi, Etiquetas/configuração protegida/falhas, Enviar firmware ou arquivo ao CPE, Redirecionar portas/DMZ/LAN, Ações em massa (atualizar e etiquetas), Reconhecer alertas, Avisar o cliente, Ver dados do cliente (ERP). |
+| **Somente leitura** | Atendimento, comercial, financeiro, auditoria. | Só Ver dados do cliente (ERP). Vê tudo, não altera nada. |
+
+Ver o Dashboard, a lista de CPEs, a ficha, o histórico, os logs, o Mapa, os Eventos, a Higienização e o Plano de Wi-Fi não exige permissão: basta estar logado.
+
+<Aside type="tip" title="Operador não faz o que é arriscado">
+O papel Operador **não** traz: liberar acesso ao aparelho (web/Telnet/SSH e senhas das contas), trocar login PPPoE, gravar parâmetro pela árvore, remover CPE do ACS, reiniciar ou enviar firmware **em massa**, configurar alertas e as permissões de administração. Dê essas permissões a uma pessoa específica quando ela precisar, sem promovê-la a administrador.
+</Aside>
+
+## Todas as permissões
+
+### CPE
+
+| Permissão | O que libera |
+|---|---|
+| **Atualizar dados do CPE** | Ler de novo parâmetros, hosts e Wi-Fi, e rodar diagnósticos no aparelho. |
+| **Reiniciar CPE** | Reiniciar um aparelho (o cliente fica alguns minutos sem internet). |
+| **Alterar Wi-Fi** | Nome, senha, canal e segurança, na ficha e no Plano de Wi-Fi. |
+| **Etiquetas, configuração protegida e falhas** | Pôr e tirar etiquetas, proteger ou reaplicar a configuração, apagar falha do ACS e cancelar tarefa. |
+| **Enviar firmware ou arquivo ao CPE** | Um aparelho por vez, a partir da ficha ou da tela Arquivos. |
+| **Liberar acesso ao aparelho** | Ligar e desligar interface web, Telnet e SSH, pela casa ou pela internet; trocar e consultar a senha das contas do aparelho. |
+| **Redirecionar portas, DMZ e LAN** | Regras de redirecionamento, DMZ, LAN e DHCP; ligar e desligar linha VoIP. |
+| **Trocar o login PPPoE** | Login e senha da conexão. Login errado deixa o cliente sem internet. |
+| **Gravar parâmetro pela árvore** | Qualquer parâmetro gravável, na aba Propriedades. |
+| **Remover CPE do ACS** | Apagar o registro do aparelho. |
+
+### Ações em massa
+
+| Permissão | O que libera |
+|---|---|
+| **Ações em massa: atualizar e etiquetas** | Atualizar parâmetros, hosts e Wi-Fi, varrer redes vizinhas, trocar o canal recomendado, desligar Telnet/SSH, trocar senha de conta, adicionar e remover etiqueta em lote. |
+| **Ações em massa: reiniciar e firmware** | Reiniciar e enviar arquivo para muitos CPEs. |
+
+### Alertas e clientes
+
+| Permissão | O que libera |
+|---|---|
+| **Reconhecer alertas** | Marcar um alerta como visto (interrompe o escalonamento). |
+| **Configurar alertas** | Quem recebe os alertas (WhatsApp, Telegram, e-mail), escalonamento e os parâmetros do aviso ao cliente. |
+| **Avisar o cliente** | Ligar, alterar e desligar o aviso ao cliente na ficha; ver Clientes avisados. |
+| **Ver dados do cliente (ERP)** | Nome, endereço, plano, vencimento e telefone vindos do ERP, e os pontos no Mapa. Sem ela, aparecem só os logins. |
+
+### Administração
+
+| Permissão | O que libera |
+|---|---|
+| **Configurar o ACS** | A tela [Configuração do ACS](/administracao/configuracao-do-acs/), que vale para o parque inteiro. |
+| **Cadastrar servidores ACS** | Endereço, usuário e senha dos servidores ACS. |
+| **Excluir servidores ACS** | Apagar um servidor e todo o histórico dos CPEs dele no altacs. Não tem volta. |
+| **Subir e excluir arquivos** | Firmwares e configurações guardados no ACS. |
+| **Ver a auditoria** | Quem fez o quê e quando; registro de chamadas da API. |
+| **Tokens da API** | Criar, editar e revogar o acesso de sistemas externos. |
+| **Gerenciar usuários** | Criar e editar usuários, sem poder dar a eles o que você não tem. |
+
+## Regras de segurança
+
+- Ninguém dá a outra pessoa uma permissão que não tem.
+- Ninguém edita ou exclui quem tem mais permissões que ele.
+- Ninguém altera o próprio papel ou as próprias permissões, nem se desativa ou se exclui.
+- O administrador do provedor só gerencia gente do próprio provedor.

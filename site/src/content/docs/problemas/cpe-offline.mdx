@@ -1,0 +1,28 @@
+---
+title: CPE aparece offline
+description: "O que conferir quando um CPE aparece offline no altacs: se o cliente está mesmo sem internet, queda em massa, gerência, sinal óptico e aparelho trocado."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+**Offline** no altacs quer dizer que o aparelho não fez contato com o ACS no prazo dele (veja [Quando um CPE é online](/comece-aqui/como-os-dados-chegam/#quando-um-cpe-é-online)). Isso não é o mesmo que o cliente sem internet.
+
+<Steps>
+1. **É só ele?** Olhe o Dashboard e os [Eventos](/operacao/eventos/): se há uma **queda em massa** no mesmo horário, o problema é fibra, energia ou OLT, não o aparelho. Abra **ver no mapa** para achar a região.
+2. **O cliente navega?** Confira a sessão PPPoE do login no RADIUS do ERP. Sessão aberta e atualizada = o cliente tem internet e caiu só a gerência do aparelho (comum quando a conexão de gerência tem problema na OLT ou na VLAN). Nesse caso o [aviso ao cliente](/alertas-e-avisos/aviso-ao-cliente/) também não avisa.
+3. **Como estava o sinal?** Na ficha, aba [Histórico](/ficha-do-cpe/historico/): sinal óptico que vinha caindo antes da queda aponta fibra. Muitos reinícios em pouco tempo apontam energia ou fonte.
+4. **Foi desligado?** Aparelho offline há dias, com cliente que diz ter internet, costuma ser um aparelho antigo que foi trocado. Confira na [Higienização](/operacao/higienizacao/) se há outro CPE com o mesmo login.
+</Steps>
+
+<Aside type="caution" title="Tempo de conexão desatualizado">
+**Conectada há** e **Uptime** da ficha são da última leitura do aparelho. Se a ficha mostrar *(lido em … — desatualizado)*, não use esses números para dizer que a conexão não caiu: confira no RADIUS.
+</Aside>
+
+## O CPE nunca apareceu
+
+Aparelho recém-instalado que não aparece na lista:
+
+- Ele pode ainda não ter passado por uma coleta (até 15 minutos). Use **procure direto no ACS** na [Lista de CPEs](/operacao/lista-de-cpes/#direto-no-acs).
+- Se nem direto no ACS ele aparece, o aparelho não está falando com o ACS: confira na OLT ou na interface do aparelho o endereço do ACS configurado nele, e se a rede de gerência alcança o ACS.

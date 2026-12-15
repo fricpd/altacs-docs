@@ -1,0 +1,109 @@
+---
+title: Visão geral da ficha
+description: "Como a ficha do CPE é organizada: cabeçalho, abas, ações do topo, tarefas na fila e as janelas de reiniciar, enviar arquivo e remover do ACS."
+sidebar:
+  order: 1
+  label: Visão geral
+---
+
+import { Steps, Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" /> <Perfil tipo="operador" />
+
+A **ficha do CPE** é a tela de um equipamento: tudo o que o aparelho informou ao ACS, os dados do cliente no ERP, o histórico gravado pelo altacs e as ações remotas. Para abrir, clique numa linha da [Lista de CPEs](/operacao/lista-de-cpes/), num ponto do [Mapa](/operacao/mapa/) ou num evento.
+
+Quem só tem permissão de consulta vê a ficha inteira, sem os botões de ação, e o aviso *Seu usuário pode apenas consultar este CPE.*
+
+## Cabeçalho
+
+| Item | O que mostra |
+|---|---|
+| **Título** | O nome do cliente no ERP, achado pelo login PPPoE do aparelho. Sem login identificado (ou sem a permissão *Ver dados do cliente*), mostra fabricante e modelo. |
+| **Subtítulo** | Fabricante, modelo, plano e código do cliente. |
+| **Online / Offline** | Online quando o aparelho fez contato com o ACS dentro de dois intervalos de contato que ele mesmo declara (mais 1 minuto, com mínimo de 5 minutos). Se o intervalo não foi lido, vale o limite do servidor ACS (padrão 30 minutos). |
+| **Etiquetas** | Selos roxos gravados no ACS. O **×** remove. |
+| **PPPoE, IPv4, VLAN, Serial** | Aparecem só os que existem. |
+| **Ping** | Ping que sai do servidor do altacs até o IP WAN do cliente. IP privado ou CGNAT não responde: a ficha diz *IP privado/CGNAT, fora do alcance do painel*. Para testar de dentro da casa, use os [Diagnósticos](/ficha-do-cpe/diagnosticos/). |
+| **Inform** | Há quanto tempo o aparelho fez o último contato com o ACS. |
+
+### Ações do topo
+
+- **Atualizar**: pede ao aparelho todos os parâmetros de novo. A leitura completa vai em partes (alguns modelos travam com leituras grandes) e pode levar de 1 a 2 minutos.
+- **Reiniciar**: abre a janela de confirmação (abaixo).
+- **⋮ (Mais ações)**: **Atualizar hosts** (só a lista de dispositivos conectados), **Atualizar Wi-Fi** (só as redes sem fio, quando o aparelho as expõe), **Enviar arquivo ao CPE…** e **Remover do ACS…**.
+- **+ Etiqueta** (à direita das abas): até 40 caracteres, letras sem acento, números, `_` e `-`; espaços viram `_`. Etiquetas servem para marcar aparelhos (ex.: `bancada`, `vip`) e filtrar a lista.
+
+## As abas
+
+<CardGrid>
+	<LinkCard title="Resumo" description="Sinal óptico, WAN, cliente, aviso ao cliente, portas, hosts e os últimos 7 dias." href="/ficha-do-cpe/resumo/" />
+	<LinkCard title="Conectividade · Wi-Fi" description="Redes, senha, canal, segurança, proteção contra reset e redes vizinhas." href="/ficha-do-cpe/wi-fi/" />
+	<LinkCard title="Conectividade · Internet e rede local" description="WAN e login PPPoE, LAN e DHCP, redirecionamento de portas e DMZ." href="/ficha-do-cpe/internet-e-rede-local/" />
+	<LinkCard title="Conectividade · Hosts conectados" description="Quem está ligado no aparelho, por Wi-Fi ou cabo, e o sinal de cada um." href="/ficha-do-cpe/hosts-conectados/" />
+	<LinkCard title="Conectividade · Gerenciamento e senhas" description="Interface web, Telnet, SSH, lista de acesso e senhas das contas do aparelho." href="/ficha-do-cpe/gerenciamento-e-senhas/" />
+	<LinkCard title="Conectividade · Telefonia" description="Linhas VoIP: registro, número e último erro." href="/ficha-do-cpe/telefonia/" />
+	<LinkCard title="Histórico" description="Uso de dados, sinal, hosts, disponibilidade e eventos de até 30 dias." href="/ficha-do-cpe/historico/" />
+	<LinkCard title="Diagnósticos" description="Ping, traceroute, velocidade e redes vizinhas executados dentro do CPE." href="/ficha-do-cpe/diagnosticos/" />
+	<LinkCard title="Propriedades" description="A árvore completa de parâmetros e a gravação de um valor." href="/ficha-do-cpe/propriedades/" />
+	<LinkCard title="Logs" description="Tarefas na fila, ações no painel, falhas do ACS e eventos." href="/ficha-do-cpe/logs-e-tarefas/" />
+</CardGrid>
+
+A aba aberta fica no endereço da página (por exemplo `#conectividade/wifi`): dá para mandar o link direto para um colega. Depois de qualquer ação, a ficha volta para a mesma aba.
+
+## Na hora ou no próximo contato?
+
+Toda ação remota segue o mesmo caminho:
+
+```mermaid
+flowchart LR
+  A[Você clica na ação] --> B{O aparelho atende<br/>em até 6 s?}
+  B -- sim --> C[Aplicado na hora]
+  B -- não --> D[Tarefa fica na fila do ACS]
+  D --> E[Aplicada no próximo contato<br/>do aparelho]
+  E --> F[Sino avisa que foi executada]
+```
+
+O altacs pede ao aparelho uma conexão imediata. Se o aparelho está atrás de **CGNAT** ou IP privado, ou está offline, ele não consegue atender e a tarefa espera o próximo contato periódico (o *inform*), que costuma ser a cada 5 a 30 minutos, conforme o aparelho.
+
+Enquanto houver tarefa na fila, o topo da ficha mostra *Aguardando o aparelho concluir a tarefa… a página recarrega sozinha.* A ficha consulta a fila por cerca de 15 minutos; quando esvazia, recarrega e mostra *Dados recarregados: a tarefa terminou no aparelho.* Se você fechar a ficha, o **sino** do topo avisa quando o aparelho executar (o altacs acompanha a tarefa por até 3 dias). Para ver ou cancelar o que está na fila, use a aba [Logs](/ficha-do-cpe/logs-e-tarefas/).
+
+## Reiniciar o CPE
+
+<Perfil tipo="operador" />
+
+<Steps>
+1. Clique em **Reiniciar** (vermelho, no topo).
+2. Confira na janela o equipamento, o **último boot** e quantos **reinícios em 7 dias** ele já teve. Muitos reinícios na semana indicam problema de energia ou de aparelho, não algo que outro reinício resolva.
+3. Se quiser, escreva o **Motivo** (vai para a auditoria, até 200 caracteres).
+4. Clique em **Reiniciar agora**.
+</Steps>
+
+O aparelho fica fora por 1 a 2 minutos e todos os dispositivos da casa desconectam. A mensagem diz se o reboot foi **enviado** ou **enfileirado** (e por quê).
+
+## Enviar arquivo ao CPE
+
+<Perfil tipo="operador" />
+
+Envia um firmware ou um arquivo de configuração guardado em [Arquivos](/operacao/arquivos/). A janela lista os arquivos com uma etiqueta: **✓ compatível**, **firmware**, **já instalada** ou **outro modelo** (este fica desabilitado: só se envia arquivo do mesmo modelo).
+
+- **Firmware**: o aparelho grava a imagem e reinicia sozinho; o cliente fica sem internet por alguns minutos.
+- **Configuração do fabricante**: substitui a configuração atual. Se o Wi-Fi do aparelho estiver [protegido contra reset](/ficha-do-cpe/wi-fi/#proteção-contra-reset), o altacs reaplica nome e senha da rede depois. Se não estiver, a janela oferece **Proteger Wi-Fi primeiro**: faça isso antes.
+
+## Remover do ACS
+
+<Perfil tipo="admin" />
+
+Apaga o registro do aparelho no ACS: parâmetros, etiquetas e configuração protegida. Serve para aparelho trocado, devolvido ou de teste. O histórico do altacs e a auditoria continuam.
+
+<Steps>
+1. Em **⋮**, clique em **Remover do ACS…**.
+2. Digite o **serial** do aparelho para confirmar (maiúsculas e espaços não importam) e, se quiser, o motivo.
+3. Clique em **Remover do ACS**. Você volta para a lista de CPEs.
+</Steps>
+
+<Aside type="caution" title="Aparelho online volta como novo">
+Se o aparelho ainda estiver ligado, no próximo contato ele reaparece no ACS como um aparelho novo, sem etiquetas e sem configuração protegida. Remover só faz sentido para equipamento que saiu de uso.
+</Aside>
+
+A tela [Higienização](/operacao/higienizacao/) abre esta mesma janela direto, para limpar registros duplicados ou abandonados.

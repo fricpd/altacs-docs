@@ -1,0 +1,65 @@
+---
+title: Primeiro acesso e sua conta
+description: "Entrar no altacs, recuperar a senha por e-mail, limite de tentativas, Meu perfil (senha, sessões abertas, aparência) e instalar o altacs como app no celular."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" />
+
+## Entrar
+
+O acesso é criado pelo administrador do seu provedor. O login é o **e-mail**.
+
+<Steps>
+1. Abra o endereço do altacs que o seu provedor usa.
+2. Informe **E-mail** e **Senha** e clique em **Entrar**.
+3. O altacs abre no [Dashboard](/operacao/dashboard/) do seu parque.
+</Steps>
+
+A sessão continua aberta enquanto você usa o painel e se encerra depois de algumas horas sem uso (8 horas, no padrão). Mudanças no seu papel ou nas suas permissões valem a partir da próxima página que você abrir.
+
+### Senha errada várias vezes
+
+Para proteger as contas, o altacs bloqueia temporariamente após muitas senhas erradas em 15 minutos (5 tentativas na mesma conta e no mesmo computador). A mensagem diz em quantos minutos tentar de novo. O bloqueio é registrado na auditoria.
+
+## Esqueci minha senha
+
+<Steps>
+1. Na tela de login, clique em **Esqueci minha senha**.
+2. Informe o e-mail do seu acesso e clique em **Enviar o link**.
+3. Abra o e-mail *Redefinir sua senha do altacs* (confira o spam). O link vale **30 minutos** e só pode ser usado uma vez.
+4. Crie a senha nova (mínimo 8 caracteres) e clique em **Salvar a senha nova**.
+</Steps>
+
+Ao trocar a senha pelo link, todas as sessões abertas com a sua conta são encerradas.
+
+<Aside type="note">
+Se a tela mostra *Esqueceu a senha? Peça ao administrador do provedor.*, a recuperação por e-mail não está disponível no seu ambiente: o administrador troca a senha em [Usuários](/administracao/usuarios/).
+</Aside>
+
+## Meu perfil
+
+Clique no seu nome, no canto superior direito.
+
+- **Seus dados**: e-mail, provedor, papel, data de criação e, em **O que você pode fazer**, a lista das suas permissões. Nome, e-mail, papel e permissões são alterados por um administrador.
+- **Aparência**: Claro, Escuro ou Automático (segue o sistema). Os botões de sol e lua no topo fazem o mesmo.
+- **Trocar senha**: senha atual, nova senha (mínimo 8 caracteres) e confirmação. A barra de força é só orientação. Ao trocar, as **outras** sessões da sua conta são encerradas; a atual continua.
+- **Sessões abertas**: navegador, sistema, IP e há quanto tempo cada sessão foi usada. **encerrar** derruba uma; **Encerrar as outras sessões** derruba todas menos a atual.
+
+<Aside type="caution">
+Não reconhece alguma sessão? Encerre e troque a senha na hora.
+</Aside>
+
+## Instalar como app
+
+O altacs pode ser instalado no celular ou no computador como um app, com ícone próprio e sem a barra do navegador:
+
+- **Android (Chrome)**: menu ⋮ → **Instalar app** (ou *Adicionar à tela inicial*).
+- **iPhone (Safari)**: botão Compartilhar → **Adicionar à Tela de Início**.
+- **Computador (Chrome ou Edge)**: ícone de instalar na barra de endereço.
+
+O app abre no Dashboard. Ele precisa de internet para funcionar: não há modo offline.

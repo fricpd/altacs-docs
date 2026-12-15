@@ -1,0 +1,55 @@
+---
+title: Central de Ajuda do altacs
+description: "Tudo sobre o altacs, do painel do parque à API: gestão remota dos equipamentos dos clientes do provedor."
+template: splash
+hero:
+  title: Como podemos ajudar?
+  tagline: Gestão remota dos equipamentos dos seus clientes, do painel do parque à API. Escolha um caminho ou use a busca (atalho <kbd>Ctrl</kbd> + <kbd>K</kbd>).
+  actions:
+    - text: Começar pelo básico
+      link: /comece-aqui/o-que-e-o-altacs/
+      icon: right-arrow
+      variant: primary
+    - text: Abrir o altacs
+      link: https://altacs.altsistemas.com.br
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## Encontre o seu caminho
+
+<CardGrid stagger>
+	<Card title="Atendo clientes" icon="comment">
+		A ficha do CPE: sinal, Wi-Fi, reiniciar, diagnósticos, histórico e o aviso ao cliente.
+
+		[Ver a ficha do CPE →](/ficha-do-cpe/)
+	</Card>
+	<Card title="Cuido da rede" icon="laptop">
+		Dashboard, eventos, mapa, alertas, higienização, plano de Wi-Fi e ações em massa.
+
+		[Ver a operação do parque →](/operacao/dashboard/)
+	</Card>
+	<Card title="Administro o altacs" icon="setting">
+		Usuários e permissões, servidores ACS, configuração do ACS, arquivos e auditoria.
+
+		[Ver a administração →](/administracao/usuarios/)
+	</Card>
+	<Card title="Quero integrar" icon="puzzle">
+		Tokens, status do CPE, Wi-Fi, diagnósticos e aviso ao cliente pela API.
+
+		[Ver integrações e API →](/integracoes/)
+	</Card>
+</CardGrid>
+
+## Mais procurados
+
+<CardGrid>
+	<LinkCard title="Trocar nome e senha do Wi-Fi" href="/ficha-do-cpe/wi-fi/" />
+	<LinkCard title="Por que a alteração ficou na fila?" href="/problemas/alteracao-nao-aplicou/" />
+	<LinkCard title="Faixas do sinal óptico" href="/ficha-do-cpe/resumo/#sinal-óptico" />
+	<LinkCard title="Teste de velocidade dentro do CPE" href="/ficha-do-cpe/diagnosticos/" />
+	<LinkCard title="Alertas de queda em massa" href="/alertas-e-avisos/alertas-da-equipe/" />
+	<LinkCard title="Perfis e permissões" href="/comece-aqui/perfis-e-permissoes/" />
+</CardGrid>

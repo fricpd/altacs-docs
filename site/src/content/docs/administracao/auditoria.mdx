@@ -1,0 +1,38 @@
+---
+title: Auditoria
+description: "Quem fez o quê, quando e de onde no altacs: filtros, ações registradas, o que nunca é gravado e exportação em CSV."
+sidebar:
+  order: 4
+---
+
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="admin" /> permissão *Ver a auditoria*
+
+Menu **Administração → Auditoria**. Registra tudo o que foi alterado pelo altacs, com quem fez, quando e de que IP. É somente leitura: ninguém apaga uma linha daqui. O administrador do provedor vê só as linhas do próprio provedor.
+
+## Filtros
+
+- **Buscar**: usuário, serial, detalhe ou IP.
+- **Ação**: os tipos de ação que existem no seu escopo.
+- **Período**: últimas 24 h, 7 dias (padrão), 30 dias, 90 dias ou tudo.
+
+Colunas: quando, quem, ação, alvo (o CPE, com link para a ficha, ou o servidor), detalhe e IP. 50 por página.
+
+## O que é registrado
+
+- **No CPE**: reinício (com o motivo), atualizações, alterações de Wi-Fi (nome antes → depois), canal, etiquetas, configuração protegida, diagnósticos (com os parâmetros), redirecionamento e DMZ, LAN, login PPPoE (antigo → novo), acesso web/Telnet/SSH, troca e **consulta** de senha de conta, linha VoIP, parâmetro gravado pela árvore, tarefa cancelada, falha removida, arquivo enviado, CPE removido do ACS.
+- **Em lote**: ação em massa criada, pausada, retomada e cancelada.
+- **Alertas e avisos**: alerta reconhecido, configuração e teste de alertas, aviso ao cliente ligado, alterado, desligado e testado, cliente que saiu pelo Telegram.
+- **Administração**: servidores, usuários e permissões (o que ganhou e o que perdeu), configuração do ACS, arquivos, tokens da API.
+- **Conta**: senha trocada pelo próprio usuário ou redefinida pelo e-mail, sessão encerrada, login bloqueado por senhas erradas, exportação da auditoria.
+
+Ações feitas pela [API](/integracoes/) aparecem com o usuário `api:<nome do token>`.
+
+**Senhas nunca são gravadas**: nem do Wi-Fi, nem do PPPoE, nem das contas do aparelho, nem dos usuários.
+
+## Exportar CSV
+
+Com os filtros aplicados, até 50 mil linhas: quando, usuário, ação, código da ação, CPE, detalhe, IP e servidor. A própria exportação fica registrada.
+
+Na ficha de cada CPE, o link **Ver na auditoria** abre a auditoria já filtrada por aquele aparelho.

@@ -1,0 +1,57 @@
+---
+title: Servidores ACS
+description: "Cadastrar, testar, tornar padrão e excluir os servidores ACS do provedor; tolerância de online; URLs do teste de velocidade."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="admin" /> permissão *Cadastrar servidores ACS*
+
+Menu **Administração → Servidores**. São os ACS que o altacs consulta. Cada servidor é de uma empresa; o **padrão** é o que as telas usam até alguém escolher outro no topo.
+
+A lista mostra nome, endereço da API, tolerância de online, **Saúde** (a última coleta: *coleta há N min*, *coleta parada*, o motivo da falha ou *sem coleta*) e estado.
+
+## Cadastrar um servidor
+
+<Steps>
+1. Clique em **Adicionar servidor**.
+2. Informe **Nome** e **URL da API do ACS**. É o endereço da API de gerência do ACS, que o altacs usa para consultar e comandar os aparelhos. **Não** é o endereço que vai configurado na ONU.
+3. Se a API exige, informe **Usuário** e **Senha** (a senha fica guardada cifrada).
+4. Ajuste **Online se informou há menos de (min)**: quanto tempo sem contato um aparelho pode ficar antes de contar como offline, quando o intervalo dele não é conhecido. Padrão 30.
+5. Marque **Habilitado** e, se for o principal, **Definir como padrão**.
+6. Preencha as URLs do [teste de velocidade](#teste-de-velocidade).
+7. Clique em **Adicionar** e depois em **Testar**.
+</Steps>
+
+A primeira coleta acontece em até 15 minutos. Até lá, o Dashboard e a lista de CPEs leem o ACS na hora.
+
+## Testar
+
+**Testar** pergunta à API do ACS agora, sem alterar nada, e mostra em quanto tempo respondeu, quantos CPEs há na última coleta, quantos arquivos guardados e se o teste de velocidade está cadastrado. Na falha, mostra o motivo (não respondeu, recusou a conexão, recusou usuário e senha, falhou no certificado…).
+
+## Teste de velocidade
+
+Os campos **URL do arquivo de download** e **URL de destino do upload** alimentam o [teste de velocidade](/ficha-do-cpe/diagnosticos/#velocidade-e-o-plano-do-cliente) da ficha e da API. Em branco, o teste não aparece.
+
+Hospede os dois **dentro da sua rede** (um servidor web com um arquivo grande para download e um destino que aceite upload). Medir contra servidor de fora mede o trânsito, não o acesso do cliente.
+
+## Servidor padrão
+
+Cada empresa tem um servidor padrão. **Tornar padrão** troca. Se a empresa tem mais de um servidor, cada usuário escolhe o servidor em uso na barra do topo.
+
+## Excluir
+
+<Perfil tipo="admin" /> permissão *Excluir servidores ACS*
+
+<Aside type="danger" title="Não tem volta">
+Excluir apaga do altacs o servidor **e todo o histórico dos CPEs dele**: estado, sinal, quedas, eventos, diagnósticos, alertas, tarefas, ações em massa, senhas guardadas e configuração protegida. O ACS em si não é alterado. A auditoria e o registro da API ficam.
+</Aside>
+
+O navegador pede que você digite o **nome** do servidor para confirmar. Se for o servidor padrão, a empresa fica sem ACS até cadastrar outro.
+
+<Aside type="note" title="Senhas protegidas">
+As senhas do ACS e do ERP ficam cifradas com uma chave do ambiente. Se a tela disser que uma senha *não pôde ser decifrada*, recadastre a senha do servidor (ou fale com o suporte).
+</Aside>

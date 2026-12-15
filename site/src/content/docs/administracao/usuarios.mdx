@@ -1,0 +1,48 @@
+---
+title: Usuários
+description: "Criar, editar, desativar e excluir usuários do altacs, escolher o papel e ajustar as permissões de cada pessoa."
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="admin" /> permissão *Gerenciar usuários*
+
+Menu **Administração → Usuários**. O administrador do provedor vê e gerencia só as pessoas do próprio provedor. Mudanças valem na próxima página que a pessoa abrir.
+
+## A lista
+
+Busca por nome ou e-mail e abas **Todos / Ativos / Inativos**. Colunas: nome, e-mail (login), papel, **Permissões** (*as do papel*, ou *ajustadas* com quantas foram dadas e tiradas; o tooltip lista todas), último acesso, estado e ações.
+
+*sem acesso* no lugar dos botões quer dizer que você não pode gerenciar aquela pessoa (ela tem permissões que você não tem).
+
+## Criar um usuário
+
+<Steps>
+1. Clique em **Adicionar usuário**.
+2. Preencha **Nome** e **E-mail** (é o login; único no altacs).
+3. Escolha o **Papel**: Administrador, Operador ou Somente leitura. As caixas de permissão são marcadas com o padrão do papel.
+4. Ajuste as **Permissões**, se precisar. Caixas travadas são permissões que você não tem e, por isso, não pode dar.
+5. Defina a **Senha** inicial (mínimo 8 caracteres) e oriente a pessoa a trocá-la em [Meu perfil](/comece-aqui/primeiro-acesso/#meu-perfil).
+6. Deixe **Ativo** marcado e clique em **Adicionar**.
+</Steps>
+
+O que cada papel e cada permissão liberam está em [Perfis e permissões](/comece-aqui/perfis-e-permissoes/). **voltar às do papel** desfaz os ajustes.
+
+## Editar, desativar, excluir
+
+- **Editar** abre o cadastro. Senha em branco mantém a atual; uma senha nova derruba as sessões abertas da pessoa (é assim que se recupera o acesso de quem esqueceu, quando não há recuperação por e-mail).
+- **Ativo** desmarcado bloqueia a entrada sem apagar nada. A pessoa cai na próxima página que abrir. É o jeito certo de tirar alguém da operação: a auditoria continua com o nome dela.
+- **Excluir** apaga o usuário.
+
+## Regras
+
+- Você não pode dar permissões que não tem, nem editar ou excluir quem tem mais permissões que você.
+- Ninguém altera o próprio papel ou as próprias permissões, nem se desativa ou se exclui: peça a outro administrador.
+- Toda criação, alteração de permissões (o que ganhou e o que perdeu) e exclusão vai para a [auditoria](/administracao/auditoria/). A senha nunca.
+
+<Aside type="tip">
+Mantenha ao menos dois administradores ativos no provedor, para um poder ajustar o outro.
+</Aside>

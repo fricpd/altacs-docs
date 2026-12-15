@@ -1,0 +1,83 @@
+---
+title: Aba Resumo
+description: "Os cartões da aba Resumo: sinal óptico e faixas de dBm, WAN, cliente no ERP, portas, Wi-Fi, hosts e o resumo dos últimos 7 dias."
+sidebar:
+  order: 2
+  label: Resumo
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" />
+
+A aba **Resumo** responde em segundos às perguntas de quem atende o cliente: o sinal está bom, a internet está conectada, quem é o cliente, quantos aparelhos estão ligados e como foi a semana.
+
+## Sinal óptico
+
+Para ONUs e ONTs (GPON). Mostra **RX** (sinal que chega ao aparelho) em destaque e **TX** (o que ele transmite), em dBm, e um selo com a faixa do RX:
+
+| Selo | Faixa do RX | O que fazer |
+|---|---|---|
+| **Ideal** | de -8 a -25 dBm | Nada. |
+| **No limite** | de -25 a -27 dBm | Acompanhar. Qualquer piora (conector sujo, curva na fibra) derruba o cliente. |
+| **Ruim** | abaixo de -27 dBm | Visita técnica: limpeza de conectores, emenda ou drop. |
+| **Forte demais** | acima de -8 dBm | Satura o receptor. Pode faltar atenuador. |
+
+O selo só aparece com o aparelho online. Abaixo vêm a régua colorida, o mini-gráfico **RX · últimos 7 dias** e uma frase pronta: *Estável na semana* (variou até 2 dB) ou *Variou N dB na semana*. Sinal que cai aos poucos é sinal de fibra se degradando: o altacs também gera o [alerta de sinal caindo](/alertas-e-avisos/alertas-da-equipe/).
+
+Quando o aparelho informa, aparece a linha do **módulo óptico**: temperatura, tensão, corrente do laser e temperatura do aparelho. Acima de 70 °C a ficha avisa: *quente: aparelho em lugar abafado ou módulo com defeito*.
+
+*Sem leitura óptica* quer dizer que o aparelho não é GPON (um roteador comum, por exemplo) ou que o parâmetro ainda não foi lido: use **Atualizar**.
+
+## WAN
+
+A conexão de internet principal: selo **Conectada** (ou o status, ou *Sem IP*), tipo (PPPoE ou IP), usuário PPPoE, **Conectada há**, IPv4, IPv6, gateway, DNS, VLAN e MTU. O link leva à seção [WAN da aba Conectividade](/ficha-do-cpe/internet-e-rede-local/#wan), com todas as conexões.
+
+<Aside type="caution" title="Confira a hora da leitura">
+**Conectada há** e **Uptime** valem para o momento em que foram lidos. Quando a leitura tem mais de 1 hora, a ficha mostra *(lido em … — desatualizado)*. Antes de concluir que a conexão caiu ou não caiu, clique em **Atualizar** ou confira a sessão no RADIUS do ERP.
+</Aside>
+
+## Cliente
+
+<Perfil tipo="leitura" /> com a permissão *Ver dados do cliente (ERP)*
+
+Dados do ERP achados pelo **login PPPoE** do aparelho: código do cliente, plano (com o valor mensal), situação, dia do vencimento, endereço e telefone. O link **Ver a localização no mapa** abre o Google Maps quando o endereço tem coordenadas.
+
+| Situação | Significado no ERP |
+|---|---|
+| **Ativo** | Contrato liberado. |
+| **Bloqueado** | Bloqueado (em geral por inadimplência). |
+| **Semibloqueado** | Bloqueio parcial (redução de velocidade). |
+| **Inativo** | Contrato inativo ou cancelado. |
+
+Mensagens que podem aparecer no lugar dos dados:
+
+- *Sem login PPPoE identificado (por exemplo, WAN em DHCP ou bridge).* O aparelho não tem PPPoE configurado; a autenticação é feita em outro equipamento.
+- *Login X não encontrado no ERP.* O login do aparelho não existe no ERP: erro de digitação na instalação ou cliente que foi trocado de login. Aparece também em [Higienização](/operacao/higienizacao/).
+- *Não foi possível consultar o ERP.* O altacs não alcançou o banco do ERP. Fale com o suporte.
+
+## Avisar o cliente
+
+Liga, para este cliente, o aviso automático pelo WhatsApp ou Telegram quando o equipamento fica sem comunicação. Está explicado em [Aviso ao cliente](/alertas-e-avisos/aviso-ao-cliente/).
+
+## Dispositivo
+
+Último contato com o ACS, uptime, último boot, número de série, firmware, hardware, fabricante e o **modelo de dados** (TR-098 ou TR-181, os dois padrões de árvore de parâmetros).
+
+## Portas e Wi-Fi
+
+Um quadradinho por porta: verde com a velocidade negociada (ex.: `1G`) quando há cabo, cinza quando desligada, borda azul na porta WAN. Uma porta que negocia 100M num computador de 1G costuma ser cabo ruim.
+
+- *Portas ainda não lidas do aparelho*: use **Atualizar**.
+- *O aparelho não expõe o estado das portas*: o firmware não informa; não há o que fazer pelo ACS.
+
+Embaixo, as redes Wi-Fi (sem as redes internas de mesh): banda, nome, canal, largura, número de clientes e o veredito do canal (*melhor no X* ou *canal ok*). **Gerenciar Wi-Fi** leva à [aba de Wi-Fi](/ficha-do-cpe/wi-fi/).
+
+## Hosts conectados
+
+Total de dispositivos, quantos por Wi-Fi e por cabo, e quantos *sem enlace* (o aparelho não disse por onde entram). Mostra os 4 primeiros; o link abre a lista completa em [Hosts conectados](/ficha-do-cpe/hosts-conectados/). O botão **Atualizar** do cartão pede a lista de hosts agora.
+
+## Últimos 7 dias
+
+Seis números calculados pelo [histórico](/ficha-do-cpe/historico/): **disponibilidade** (% das coletas em que estava online), **quedas**, **reinicializações**, **download** e **upload** (média por dia) e **hosts conectados** (média e pico). É o argumento para a conversa com o cliente: "nos últimos 7 dias seu equipamento ficou 100% online e reiniciou uma vez".

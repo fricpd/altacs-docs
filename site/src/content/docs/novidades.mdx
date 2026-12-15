@@ -1,0 +1,61 @@
+---
+title: Novidades
+description: "O que mudou no altacs, mês a mês: recursos novos, melhorias e correções."
+tableOfContents:
+  maxHeadingLevel: 2
+---
+
+As mudanças mais recentes ficam no topo. Recursos marcados com ✨ são novos; os demais são melhorias e correções.
+
+## Dezembro de 2026
+
+- ✨ **Aviso ao cliente**: quando o equipamento do cliente fica sem comunicação, o altacs pode avisá-lo pelo WhatsApp ou pelo Telegram. Antes de avisar, confere a sessão PPPoE no RADIUS do ERP, para não avisar quem só perdeu a gerência e continua navegando. Veja [Aviso ao cliente](/alertas-e-avisos/aviso-ao-cliente/).
+- ✨ **Alertas da equipe pelo Telegram** e por **template da API oficial do WhatsApp**, além do WhatsApp comum e do e-mail.
+- O tempo de conexão da ficha agora mostra **quando foi lido**; leituras com mais de 1 hora aparecem como *desatualizado*.
+- O celular do cliente vindo do ERP aparece formatado, e as listas do cartão de aviso não são mais cortadas.
+- Teste de upload: o tamanho padrão passou para 100 MB (1 MB era curto demais para medir).
+- Busca de CPEs com botão **Pesquisar**; a proteção contra reset de fábrica virou uma linha de status.
+- Logs do CPE mostram o valor que cada tarefa tenta gravar (senhas ocultas).
+- Auditoria do Wi-Fi registra o nome da rede anterior e o novo.
+- API: dá para editar o nome e as permissões de um token sem gerar outro.
+- Senha do Wi-Fi é gravada no campo do WPA (antes podia cair no do WEP em alguns modelos).
+- Coleta mais resistente em parques grandes: páginas menores, que encolhem sozinhas quando o ACS demora.
+- **Servidores**: o servidor padrão também pode ser excluído (com confirmação pelo nome e limpeza dos dados), com permissão própria. Botões de ação padronizados em todas as telas de administração.
+- Empresa sem servidor ACS cadastrado ganhou uma tela própria explicando o que fazer, no lugar de um erro.
+
+## Novembro de 2026
+
+**Identidade nova.** O painel inteiro foi redesenhado com a identidade altacs: menu lateral, barra do topo com seletor de provedor e sino de notificações, tema claro e escuro, Painel do parque, Lista de CPEs, Ficha do CPE em abas, Eventos, Mapa, Higienização, Plano de Wi-Fi e telas de administração.
+
+- ✨ **Alertas ativos**: queda em massa, sinal ruim, sinal caindo ao longo de 7 dias e CPE que cai com frequência, com reconhecimento e escalonamento.
+- ✨ **Mapa de clientes** com visões prontas e filtros (offline, sinal, eventos, modelo, situação no ERP).
+- ✨ **Ações em massa**: reiniciar, atualizar, varrer redes Wi-Fi vizinhas, trocar senha das contas do aparelho, desligar Telnet e SSH, aplicar canal; com pausar, retomar, repetir e exportação.
+- ✨ **Eventos do parque**: quedas, voltas, resets e trocas, com contador de eventos novos no menu.
+- ✨ **Permissões por usuário**: o papel (administrador, operador, leitura) é o ponto de partida e cada permissão pode ser ajustada; o administrador do provedor gerencia a própria equipe.
+- ✨ **Esqueci minha senha** por e-mail e **limite de tentativas** no login.
+- ✨ **Meu perfil**: troca de senha com medidor de força, sessões abertas (com encerrar) e aparência.
+- ✨ **Ficha do CPE** ganhou: trocar login e senha PPPoE, editar LAN e DHCP (com concessões e IPv6), redirecionamento de portas e DMZ, ligar e desligar redes Wi-Fi, canal e segurança no formulário de Wi-Fi, trocar a senha das contas de acesso, Telnet/SSH e lista de acesso do gerenciamento web, temperatura/tensão/corrente do módulo óptico, gravar um parâmetro pela árvore, histórico de tarefas, cancelar tarefa pendente, remover o CPE do ACS e a aba **Telefonia (VoIP)**.
+- ✨ **Teste de velocidade** mostra quanto do plano contratado o CPE alcançou; execuções anteriores de diagnóstico podem ser exportadas em CSV.
+- ✨ **Arquivos**: firmware de até 200 MB com versão, tamanho, data e quem enviou.
+- ✨ **Instalar como app** no celular (ícone e atalho na tela inicial).
+- ✨ **Dashboard**: quadro de Wi-Fi do parque, CPEs novos na semana, CPEs que ganham trocando de canal e logins sem cadastro no ERP.
+- O sino avisa quando o CPE executa uma tarefa que estava na fila; a ficha se recarrega sozinha quando a tarefa termina.
+- Situação no ERP passou a vir do login (status do contrato) e o IP mostrado é o IP real do cliente.
+- Aviso em todas as telas quando o ACS não responde ou a coleta está parada.
+- Ping não tenta IP privado ou CGNAT e explica por quê; portas distinguem "ainda não lidas" de "não expõe".
+
+## Outubro de 2026
+
+- ✨ **Multi-provedor**: cada provedor enxerga só o próprio parque; senhas cifradas; ERP configurado por provedor; sessão e auditoria por provedor.
+- ✨ **Diagnósticos dentro do CPE**: ping, traceroute e teste de velocidade executados pelo próprio aparelho.
+- ✨ **Plano de canal Wi-Fi**: o painel decide o melhor canal a partir do que o CPE mede.
+- ✨ **API do painel** para sistemas de terceiros (ERP, central do assinante, robôs de atendimento).
+- ✨ Enviar arquivo de configuração para o CPE.
+- Perfil com troca da própria senha; servidor ACS escolhido na barra lateral.
+- Nova interface com barra lateral e tema claro/escuro; tela de login em duas colunas.
+- Falhas do ACS mostram qual parâmetro o CPE recusou e podem ser limpas pelo painel.
+
+## Setembro de 2026
+
+- ✨ Primeira versão: Painel, lista e ficha do CPE em abas, histórico, servidores ACS (cadastrar e testar), relatórios de higienização e configuração do ACS.
+- Fabricante do dispositivo conectado aparece quando o CPE não envia o nome.

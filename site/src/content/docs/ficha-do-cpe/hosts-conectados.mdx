@@ -1,0 +1,44 @@
+---
+title: Hosts conectados
+description: "Quem está ligado no aparelho do cliente, por Wi-Fi ou cabo, com sinal, taxa, tráfego e há quanto tempo está conectado."
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" />
+
+Em **Conectividade → Hosts conectados**, a ficha mostra os dispositivos da casa do cliente (celulares, TVs, computadores, câmeras), separados em três tabelas:
+
+- **Conexões Wi-Fi**
+- **Conexões por cabo (LAN)**
+- **Enlace não informado**: o aparelho não disse por onde esses hosts entram. Use **⋮ → Atualizar hosts**, aguarde e recarregue; o mais provável é que sejam Wi-Fi.
+
+| Coluna | O que mostra |
+|---|---|
+| **Host** | Nome do dispositivo. Sem nome, o fabricante pelo MAC; sem isso, o MAC. |
+| **IP** e **MAC** | Endereços. *MAC aleatório* é comum em celulares com privacidade ligada. |
+| **Sinal** | RSSI em dBm, para Wi-Fi. |
+| **Taxa** | Velocidade negociada com o aparelho. *—* quando não negociada. |
+| **Tráfego (RX/TX)** | Bytes recebidos e enviados. |
+| **Conectado há** | Pela presença contínua nas coletas (a cada 15 minutos). |
+| **Estado** | ● ativo ou ● inativo. |
+
+## Sinal de cada dispositivo
+
+| Faixa | Sinal |
+|---|---|
+| Excelente | -50 dBm ou mais |
+| Bom | de -50 a -65 dBm |
+| Ruim | de -65 a -80 dBm |
+| Muito ruim | abaixo de -80 dBm |
+
+O gráfico **Sinal dos dispositivos · 7 dias** mostra a evolução. Abaixo de -75 dBm o dispositivo sofre: quedas, lentidão, vídeo travando. É o argumento para sugerir um ponto de acesso extra ou mesh, em vez de trocar o plano.
+
+<Aside type="tip" title="Leitura recente">
+Sinal e estado valem para a última leitura. Se o cliente está reclamando agora, clique em **Atualizar** no cartão de hosts (aba Resumo) ou em **⋮ → Atualizar hosts** antes de tirar conclusões.
+</Aside>
+
+*Sem histórico de sinal* quer dizer que o aparelho não informa o sinal por dispositivo, ou que ainda não houve coletas suficientes.

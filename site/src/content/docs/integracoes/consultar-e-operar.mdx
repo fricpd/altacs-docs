@@ -1,0 +1,97 @@
+---
+title: Consultar e operar o CPE
+description: "Endpoints de status, redes Wi-Fi, troca de nome e senha do Wi-Fi, dispositivos conectados, reinício e canal recomendado, com exemplos."
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Todos os exemplos usam a empresa `1` e o login `joao`. Troque pelo identificador que você tem (`serial`, `login` ou `cod_cliente`; veja [Como identificar o CPE](/integracoes/#como-identificar-o-cpe)).
+
+## Status — `GET /cpe`
+
+Permissão `leitura`.
+
+```bash
+curl -H "Authorization: Bearer acsn_…" \
+  "https://<altacs>/api/v1/cpe?empresa=1&login=joao"
+```
+
+```json
+{
+  "empresa": 1,
+  "cpe": {"id": "…", "serial": "ABCD12345678", "login": "joao",
+          "fabricante": "Huawei Technologies Co., Ltd", "modelo": "EG8145V5", "firmware": "V5R021C00S210"},
+  "online": true,
+  "ultimo_inform": "2026-12-15T17:30:04+00:00",
+  "uptime_s": 86400,
+  "uptime_lido_em": "2026-12-15T17:30:04+00:00",
+  "wan_ip": "100.67.3.175",
+  "sinal_optico": {"rx_dbm": -18.2, "tx_dbm": 2.1}
+}
+```
+
+`uptime_s` é o que o aparelho disse em `uptime_lido_em`, que pode ser antigo. Não some o tempo decorrido sem olhar essa data.
+
+## Redes Wi-Fi — `GET /cpe/wifi`
+
+Permissão `leitura`.
+
+```json
+{"redes": [
+  {"indice": 1, "ssid": "Familia", "banda": "2.4", "canal": 6, "habilitada": true, "seguranca": "WPAand11i",
+   "backhaul_mesh": false, "nome_editavel": true, "senha_editavel": true}
+]}
+```
+
+**A senha atual nunca é devolvida.** `backhaul_mesh: true` é o rádio que liga o roteador às extensões do mesh: não é rede do cliente e não pode ser alterado pela API.
+
+## Trocar nome e senha — `PUT /cpe/wifi`
+
+Permissão `wifi`.
+
+```bash
+curl -X PUT -H "Authorization: Bearer acsn_…" -H "Content-Type: application/json" \
+  -d '{"indice": 1, "ssid": "Casa Nova", "senha": "minhaSenha123"}' \
+  "https://<altacs>/api/v1/cpe/wifi?empresa=1&login=joao"
+```
+
+- `indice` vem de `GET /cpe/wifi`. Mande `ssid`, `senha` ou os dois (vão juntos numa tarefa só).
+- SSID: até **32 bytes** (letra acentuada conta dois). Senha: **8 a 63** caracteres, sem acento.
+- Resposta **200** (aplicou) ou **202** (aplica no próximo contato).
+- **422** para rede inexistente, backhaul do mesh, ou nome/senha fora das regras.
+
+A troca também passa a ser a [configuração protegida](/ficha-do-cpe/wi-fi/#proteção-contra-reset) do CPE: se o cliente resetar o aparelho, o altacs reaplica o nome e a senha **novos**.
+
+## Dispositivos conectados — `GET /cpe/hosts`
+
+Permissão `leitura`.
+
+```json
+{"dispositivos": [
+  {"nome": "Galaxy-S23", "ip": "192.168.1.10", "mac": "AA:BB:CC:DD:EE:01", "ativo": true, "wifi": true, "sinal_dbm": -58}
+]}
+```
+
+Conforme a última leitura do ACS.
+
+## Reiniciar — `POST /cpe/reboot`
+
+Permissão `reboot`. Resposta 200 ou 202. O cliente fica de 1 a 2 minutos sem internet.
+
+## Canal recomendado — `GET /cpe/canal`
+
+Permissão `leitura`. A partir da última varredura das redes vizinhas do CPE (peça uma com o diagnóstico `wifi_vizinhos`).
+
+```json
+{"varredura": {"id": 52, "em": "2026-12-15T16:02:11+00:00", "redes": 36},
+ "bandas": [{"banda": "5", "canal_atual": 149, "recomendado": 40, "trocar": true,
+             "motivo": "O canal 40 está livre de vizinhos conhecidos.", "vizinhos": 11}]}
+```
+
+Sem varredura, `varredura` vem `null` com a orientação de pedir uma.
+
+<Aside type="note">
+Toda gravação aparece na [auditoria](/administracao/auditoria/) com o usuário `api:<nome do token>`, e toda chamada no [registro de chamadas](/integracoes/tokens-e-registro/#registro-de-chamadas).
+</Aside>

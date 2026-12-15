@@ -1,0 +1,61 @@
+---
+title: Diagnósticos
+description: "Ping, traceroute, teste de velocidade de download e upload e varredura das redes Wi-Fi vizinhas, executados pelo próprio CPE; canal recomendado e execuções anteriores."
+sidebar:
+  order: 9
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="operador" /> permissão *Atualizar dados do CPE*
+
+Os testes da aba **Diagnósticos** rodam **dentro do aparelho do cliente**, não no altacs. Por isso funcionam mesmo com o cliente atrás de CGNAT, ao contrário do *Ping* do topo da ficha, que sai do servidor do altacs. Eles seguem o padrão TR-143 e só aparecem os testes que o aparelho oferece.
+
+## Como executar
+
+<Steps>
+1. No cartão do teste, confira os campos (já vêm com o padrão).
+2. Clique em **Executar**.
+3. Acompanhe: *Pedindo ao CPE…*, depois *Executando no CPE…* ou *Na fila: o CPE não atendeu agora e vai executar no próximo inform.*
+4. Quando terminar, o resultado aparece no cartão e o sino avisa.
+</Steps>
+
+A tela acompanha por até 25 minutos. Se passar disso, o resultado entra em **Execuções anteriores** assim que o aparelho responder. O altacs nunca mostra o resultado de um teste anterior como se fosse o novo.
+
+## Os testes
+
+| Teste | Campos (padrão) | Resultado |
+|---|---|---|
+| **Ping** | Destino (`8.8.8.8`), Repetições (4), Timeout em ms (2000), Bytes (64) | *X de Y responderam (Z% de perda), média de N ms.* |
+| **Traceroute** | Destino (`8.8.8.8`), Saltos máx. (20), Timeout em ms (3000), Bytes (38) | Resumo (se o destino foi alcançado e o último salto que respondeu) e a tabela salto a salto. |
+| **Velocidade — download** | URL do arquivo (do cadastro do servidor) | *Download de X Mbps* e quanto do plano o CPE alcançou. |
+| **Velocidade — upload** | URL de destino e bytes a enviar (100 MB) | *Upload de X Mbps* e quanto do plano. |
+| **Wi-Fi — redes vizinhas** | — | As redes que o aparelho enxerga no ar: SSID, BSSID, canal, sinal e banda. |
+
+### Velocidade e o plano do cliente
+
+O teste de velocidade compara o resultado com o plano contratado no ERP: **verde** a partir de 80% do plano, **amarelo** entre 50% e 80%, **vermelho** abaixo. O teste mede o acesso do aparelho até o servidor de teste, sem o Wi-Fi da casa no meio. Se o teste dá 95% do plano e o cliente reclama de lentidão, o problema está no Wi-Fi ou no dispositivo dele.
+
+<Aside type="caution" title="Falta cadastrar a URL do arquivo de teste">
+Sem URL cadastrada, o teste de velocidade não aparece. Um administrador cadastra as URLs de download e upload em [Servidores ACS](/administracao/servidores-acs/#teste-de-velocidade). Use um servidor **dentro da sua rede**: medir contra servidor de outra operadora mede o trânsito, não o acesso do cliente.
+</Aside>
+
+### Redes vizinhas e canal recomendado
+
+Depois de uma varredura, o quadro **Canal recomendado para este CPE** mostra, por banda, o canal atual, o recomendado (ou *manter*) e o motivo. **Usar canal N** aplica (o Wi-Fi da casa cai por alguns segundos). A recomendação considera todas as redes que o aparelho ouve no ar, de qualquer operadora. Atrás de CGNAT, a varredura leva de 15 a 20 minutos para voltar.
+
+Para recomendar canais no parque inteiro, veja [Plano de Wi-Fi](/operacao/plano-de-wi-fi/).
+
+## Quando o teste não conclui
+
+- *o CPE aceitou o pedido e não terminou em mais de seis ciclos de inform*: pode ser firmware que não implementa o teste. Vale repetir uma vez antes de concluir.
+- *o CPE zerou o pedido sem executar*: o aparelho recusou um dos parâmetros.
+- *o CPE não respondeu em 24 horas*: o aparelho ficou offline.
+- *Este CPE não publica nenhum objeto de diagnóstico*: em alguns firmwares os testes só aparecem depois de uma leitura completa. Clique em **Atualizar** no topo da ficha e volte.
+
+## Execuções anteriores
+
+As 20 últimas execuções: quando, teste, quem pediu e resultado. **Exportar** baixa até 500 em CSV (separador `;`, abre direto no Excel).
+
+Comparar a medição de hoje com a da semana passada transforma "o cliente diz que está lento" em evidência.

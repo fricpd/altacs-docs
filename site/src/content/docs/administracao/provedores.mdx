@@ -1,0 +1,50 @@
+---
+title: Provedores (operação central)
+description: "Para a equipe da Altarede Sistemas: cadastrar provedores, ligar o ERP de cada um, identidade visual, provedor em foco e o roteiro de implantação de um provedor novo."
+sidebar:
+  order: 5
+  label: Provedores
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="central" /> permissão *Cadastrar provedores*
+
+Esta página é da equipe interna da Altarede Sistemas, que atende vários provedores no mesmo altacs. Usuários de um provedor não veem estas telas: o altacs abre direto no parque deles.
+
+## Provedor em foco
+
+No topo, a equipe interna escolhe o **Provedor em foco** (com busca; *Todos os provedores* dá a visão da equipe). Cada provedor mostra quantos CPEs tem, o servidor padrão e um selo: *ACS ok*, *Sem resposta*, *Coleta parada*, *Sem coleta* ou *Sem servidor*. Trocar o foco muda os dados de todas as telas.
+
+## Cadastrar um provedor
+
+Menu **Equipe interna → Provedores**, **Adicionar provedor**.
+
+| Campo | O que informar |
+|---|---|
+| **Nome** e **Ativo** | Obrigatório. |
+| **Banco do ERP (Altarede)** | Servidor, porta (3306), banco, usuário e senha de **somente leitura**. Servidor em branco usa o ERP do ambiente. A senha fica cifrada. |
+| **Cor de destaque** | Hexadecimal, `#1A2B3C`. Vazio usa o azul do altacs. |
+| **Logo (URL)** | Endereço `https://` do logo, que aparece no topo do menu. |
+
+Ao editar, **Testar conexão com o ERP** confere o que já está gravado e conta os logins. A coluna **ERP** da lista mostra a situação de cada provedor (*ERP ok · N logins*, *ERP recusou a senha*, *ERP sem resposta*…).
+
+## Implantar um provedor novo
+
+<Steps>
+1. Cadastre o provedor, com o ERP, e teste a conexão.
+2. Em [Servidores](/administracao/servidores-acs/), cadastre o servidor ACS dele (escolha a empresa; ela não muda depois) e teste.
+3. Em [Usuários](/administracao/usuarios/), crie o administrador do provedor. Ele cria o resto da equipe.
+4. Em [Configuração do ACS](/administracao/configuracao-do-acs/), instale as métricas do histórico.
+5. Combine com o provedor os [alertas](/alertas-e-avisos/configurar-alertas/) e, se ele quiser, o [aviso ao cliente](/alertas-e-avisos/configurar-aviso-ao-cliente/).
+</Steps>
+
+## Desativar e excluir
+
+- **Ativo** desmarcado: os usuários do provedor não entram (e caem na próxima página), a API responde que a empresa está desativada e o provedor sai do seletor.
+- **Excluir** só funciona sem servidores e sem usuários: remova-os antes.
+
+<Aside type="note">
+A equipe interna também tem a própria [configuração de alertas](/alertas-e-avisos/configurar-alertas/), que recebe os alertas de todos os provedores, e pode criar tokens de API que atendem qualquer empresa.
+</Aside>

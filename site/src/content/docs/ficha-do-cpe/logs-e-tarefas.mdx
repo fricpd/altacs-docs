@@ -1,0 +1,51 @@
+---
+title: Logs e tarefas
+description: "O que foi pedido ao CPE e ficou na fila, ações feitas no painel, falhas do ACS e eventos; como cancelar uma tarefa pendente e limpar uma falha."
+sidebar:
+  order: 11
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" /> <Perfil tipo="operador" />
+
+A aba **Logs** responde "o que aconteceu com este aparelho e o que ainda está esperando".
+
+## Tarefas
+
+O que foi pedido ao CPE e ficou na fila do ACS (pela ficha ou por [ação em massa](/operacao/acoes-em-massa/)) até o aparelho executar. O que ele aplicou na hora aparece no log abaixo, como *Painel*.
+
+| Coluna | O que mostra |
+|---|---|
+| **Pedida** / **Concluída** | Datas. |
+| **Tarefa** | O que foi pedido (reiniciar, gravar Wi-Fi…). O valor gravado aparece, com senhas ocultas. |
+| **Quem** | Usuário (ou token da API). |
+| **Origem** | *ficha* ou *massa #N*. |
+| **Situação** | *na fila do ACS*, *na fila do painel*, *concluída*, *falhou*, *cancelada* ou *expirou*. |
+
+Mostra as 40 últimas. O altacs acompanha cada tarefa por até 3 dias e avisa no sino quando o aparelho executa.
+
+## Logs do dispositivo
+
+Junta tudo numa linha do tempo, com filtros **Todos / Eventos / Painel / ACS**:
+
+- **Eventos** da coleta: reinicialização, online, offline, firmware.
+- **Aviso ao cliente**: mensagens enviadas ao cliente.
+- **Ação no painel**: o que foi feito na ficha (até 100), com quem fez.
+- **Falha**: erro que o ACS registrou ao tentar configurar o aparelho, com código, mensagem, número de tentativas e, quando for o caso, o valor que tentou gravar.
+- **Tarefa pendente**: o que ainda está na fila.
+
+### Cancelar uma tarefa
+
+<Perfil tipo="operador" /> permissão *Etiquetas, configuração protegida e falhas*
+
+Na linha da tarefa pendente, clique em **cancelar** e confirme. A tarefa sai da fila (junto com a falha que deixou) e não roda mais. Útil quando alguém pediu algo errado para um aparelho offline.
+
+### Limpar uma falha
+
+Enquanto uma falha existe, o ACS pode parar de aplicar aquele tipo de configuração no aparelho, sem nenhum sintoma visível. **limpar falha** remove a falha e libera o aparelho para tentar de novo no próximo contato.
+
+<Aside type="tip">
+Se a mesma falha aparece em muitos aparelhos, o problema não é do aparelho. Veja **Falhas recentes** em [Configuração do ACS](/administracao/configuracao-do-acs/#falhas-recentes), que agrupa as falhas do parque e permite apagar várias de uma vez.
+</Aside>

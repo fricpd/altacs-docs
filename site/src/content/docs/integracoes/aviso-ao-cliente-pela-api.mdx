@@ -1,0 +1,59 @@
+---
+title: Aviso ao cliente pela API
+description: "Ligar, alterar, consultar e desligar o aviso de equipamento sem comunicação pela API, com os campos, a resposta e os links do Telegram."
+sidebar:
+  order: 5
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Permissão `avisos`. As regras do aviso (tempo para avisar, horário silencioso, limite de avisos, "instabilidade na rede" em queda em massa) são as da empresa; veja [Aviso ao cliente](/alertas-e-avisos/aviso-ao-cliente/). O aviso precisa estar ligado na empresa, senão a resposta é 422.
+
+Estas rotas usam o que o altacs já sabe do CPE pela coleta, sem falar com o ACS: o CPE precisa ter passado por pelo menos uma coleta.
+
+## Ligar ou alterar — `POST /cpe/aviso`
+
+Todos os campos são opcionais. Responde **201** quando liga e **200** quando altera.
+
+```json
+{"nome": "Matriz — Empresa X", "whatsapp": ["21999990000"], "telegram": ["-1001234567890"],
+ "validade_horas": 24, "ignora_silencio": true, "confirmar_min": 15, "avisar_voltou": true}
+```
+
+| Campo | Ausente |
+|---|---|
+| `nome` | Nome do cliente no ERP (ou o login). É como o cliente vê na mensagem. |
+| `whatsapp` | O celular do cliente no ERP. Sem nenhum número: 422. |
+| `telegram` | Nenhuma conversa (o cliente entra pelo link). |
+| `validade_horas` | Padrão da empresa (24 h). `0` = sem prazo. |
+| `ignora_silencio` | Respeita o horário silencioso. `true` = avisa 24 h. |
+| `confirmar_min` | Padrão da empresa (minutos sem comunicação antes de avisar). |
+| `avisar_voltou` | Padrão da empresa. |
+
+## Consultar — `GET /cpe/aviso`
+
+A mesma resposta do `POST`. Sem acompanhamento, `"aviso": null`.
+
+```json
+{"empresa": 1, "cpe": {"id": "…", "serial": "ABCD12345678", "login": "joao", "modelo": "HG8145V5"},
+ "aviso": {"ativo": true, "nome": "Matriz — Empresa X", "whatsapp": ["5521999990000"], "telegram": [],
+           "valido_ate": "2026-12-16T14:00:00+00:00", "ignora_silencio": true, "confirmar_min": 15,
+           "avisar_voltou": true, "situacao": "acompanhando", "criado_em": "…", "criado_por": "api:altchat",
+           "fim_em": null, "fim_motivo": null,
+           "telegram_links": {"pessoa": "https://t.me/SeuBot?start=…", "grupo": "https://t.me/SeuBot?startgroup=…",
+                              "expira_em": "…"}}}
+```
+
+`situacao` usa os mesmos textos da [tela](/alertas-e-avisos/aviso-ao-cliente/#situações).
+
+### Telegram
+
+O Telegram não deixa o bot escrever primeiro. Mande ao cliente o link `pessoa` (ou `grupo`, para o grupo de TI de um cliente corporativo). Ao tocar e apertar **Começar**, a conversa entra sozinha; `/sair` tira.
+
+## Desligar — `DELETE /cpe/aviso`
+
+Responde `{"desligado": true}`, ou 404 se não estava ligado.
+
+<Aside type="tip" title="Uso típico no robô do Altchat">
+O cliente pede "me avisa quando a internet voltar" → `POST`. O cliente responde *SAIR* → `DELETE`.
+</Aside>

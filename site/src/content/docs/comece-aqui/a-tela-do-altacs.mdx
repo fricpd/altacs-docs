@@ -1,0 +1,62 @@
+---
+title: A tela do altacs
+description: "Menu lateral, contadores, barra do topo, servidor ACS em uso, sino de notificações e a faixa vermelha de ACS sem resposta."
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" />
+
+## Menu lateral
+
+| Item | Para que serve |
+|---|---|
+| **Dashboard** | O painel do parque: online, offline, sinal, eventos, o que pede atenção. |
+| **CPEs** | A lista de equipamentos, com busca e filtros. |
+| **Eventos** | Quedas, reinícios, resets, trocas de firmware. O número azul conta os eventos novos desde a sua última visita (até 24 h). |
+| **Alertas** | Alertas enviados à equipe. O número vermelho conta os abertos nos últimos 7 dias. |
+| **Clientes avisados** | Clientes com aviso de equipamento sem comunicação ligado. |
+| **Ações em massa** | Operações em lote. |
+| **Mapa** | Clientes no mapa, com visões prontas e filtros. |
+| **Higienização** | Duplicidades e logins sem cadastro. Um ponto aparece quando há algo a corrigir. |
+| **Plano de Wi-Fi** | Canais do parque e quem ganha trocando de canal. |
+
+O grupo **Administração** (Servidores, Configuração ACS, Arquivos, Auditoria, API, Usuários) aparece só para quem tem permissão. Itens que você não pode usar não aparecem.
+
+No rodapé do menu, o estado da coleta do servidor em uso: **Coleta em dia**, **Última coleta falhou** ou **Coleta parada**, com há quanto tempo foi a última, o intervalo e quantos CPEs foram lidos.
+
+No celular, o menu abre pelo botão de três linhas, no canto superior esquerdo.
+
+## Barra do topo
+
+- **Servidor ACS em uso**: a bolinha fica verde (coleta ok), vermelha (falha ou parada) ou cinza (sem coleta). Com mais de um servidor, é uma lista para trocar. As telas de parque (CPEs, Mapa, Eventos, Dashboard) mostram o servidor escolhido; Alertas e Clientes avisados mostram todos os que você enxerga.
+- **Tema claro / escuro.**
+- **Sino**: notificações dos últimos 7 dias (abaixo).
+- **Seu nome e papel**: leva ao [Meu perfil](/comece-aqui/primeiro-acesso/#meu-perfil). *· ajustado* indica que suas permissões diferem do padrão do papel.
+- **Sair.**
+
+## Notificações (sino)
+
+O selo vermelho conta as não lidas; **marcar todas como lidas** limpa. Chegam aqui:
+
+- Alertas da equipe.
+- Ações em massa concluídas ou com falhas.
+- Diagnósticos que **você** pediu e terminaram.
+- Tarefas que **você** pediu na ficha e o aparelho executou depois (*Wi-Fi aplicado*, *Reinício feito*, *Login PPPoE aplicado*…) ou que falharam.
+- ACS sem resposta ou coleta parada.
+
+## Faixa vermelha: ACS sem resposta
+
+Quando a coleta do servidor em uso não está bem, **todas as telas** mostram uma faixa no topo:
+
+- *O ACS … não respondeu*, com o motivo traduzido (não respondeu em N segundos, recusou a conexão, recusou o usuário e a senha, falhou no certificado…).
+- *A coleta do ACS … está parada*: nenhuma coleta terminou no prazo.
+
+Enquanto a faixa estiver lá, **os números das telas são da última coleta boa** (a faixa diz o horário) e ações e diagnósticos podem falhar. **Tentar de novo** testa o ACS na hora. Veja [ACS sem resposta](/problemas/acs-sem-resposta/).
+
+<Aside type="note" title="Empresa sem servidor ACS">
+Se o seu provedor ainda não tem servidor ACS cadastrado, as telas de parque mostram *ainda não tem servidor ACS*. Quem tem permissão vê **Cadastrar servidor**; os demais devem pedir a um administrador. Veja [Servidores ACS](/administracao/servidores-acs/).
+</Aside>

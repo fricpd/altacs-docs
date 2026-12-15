@@ -1,0 +1,55 @@
+---
+title: Gerenciamento e senhas
+description: "Quem consegue abrir a interface web, o Telnet e o SSH do aparelho, pela casa e pela internet; lista de acesso; contas de fábrica; trocar e consultar a senha das contas."
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="admin" /> permissão *Liberar acesso ao aparelho*
+
+Em **Conectividade → Gerenciamento web**, a ficha mostra quem consegue abrir a interface web e a linha de comando (Telnet/SSH) do aparelho, de dentro da casa (**LAN**) e pela internet (**WAN**). É a tela para fechar portas que deixam o aparelho exposto.
+
+Se aparecer *ainda não foram lidas*, clique em **Ler do CPE**.
+
+## Acesso pela casa e pela internet
+
+A tabela **Acesso | Pela casa (LAN) | Pela internet (WAN)** mostra cada serviço (web, Telnet, SSH) como **liberado** (amarelo) ou **bloqueado** (verde). Os botões **liberar** e **bloquear** mudam um item por vez. Quando o aparelho tem lista de origens, a ficha mostra *Pela internet, só destas origens: …*.
+
+As linhas **Serviço Telnet** e **Serviço SSH** ligam e desligam o serviço em si. Ligado não quer dizer aberto: quem decide é a lista de acesso. Ao liberar Telnet ou SSH na lista, o altacs liga o serviço junto.
+
+A ficha avisa em cores o que encontrou, por exemplo:
+
+- ✅ *A interface do aparelho não abre pela internet: só de dentro da casa do assinante. É o recomendado.*
+- ⚠️ *A interface do aparelho abre pela internet (porta N)… Se não for usada pelo suporte, bloqueie.* Fica vermelho quando qualquer origem é aceita.
+- ⚠️ *Telnet aceita login pela internet / de dentro da casa, sem criptografia.*
+
+<Aside type="caution">
+Liberar a internet, o Telnet ou o SSH abre o aparelho. Bloqueie de novo quando terminar o atendimento. Para fechar o Telnet e o SSH do parque inteiro, use a ação em massa **Desligar Telnet e SSH** em [Ações em massa](/operacao/acoes-em-massa/).
+</Aside>
+
+## Contas do aparelho
+
+Cada conta de acesso aparece com nome, nível e se está ativa. Contas que costumam vir de fábrica (`admin`, `user`, `root`, `telecomadmin`, `support`, `useradmin` e outras) ganham o selo **conta de fábrica**: se a senha padrão não foi trocada, qualquer pessoa na rede da casa entra no aparelho. O selo é pelo nome da conta; o altacs não testa a senha.
+
+### Trocar a senha de uma conta
+
+<Steps>
+1. Na conta, clique em **Trocar senha**.
+2. Digite a senha nova (8 a 31 caracteres, com letras **e** números, sem espaço, aspas, barra invertida nem o nome da conta) ou clique em **Gerar forte**, que cria uma senha de 14 caracteres sem caracteres confusos (l, 1, O, 0).
+3. Clique em **Gravar no aparelho** e confirme.
+</Steps>
+
+A senha fica **guardada cifrada na ficha**. Quem entrava no aparelho com a senha antiga passa a precisar da nova. A auditoria registra a troca, nunca a senha.
+
+Para trocar a senha de uma conta em todo o parque, cada aparelho com uma senha diferente, use a ação em massa **Trocar a senha de uma conta**.
+
+### Ver a senha guardada
+
+O botão **Ver senha** aparece nas contas cuja senha foi trocada pelo altacs (o tooltip diz quando e por quem). Ao clicar, a senha aparece no botão. **Cada consulta fica na auditoria**, com quem viu e quando.
+
+<Aside type="note">
+Se a ficha disser que a senha precisa ficar guardada cifrada e não há chave, ou que a senha guardada *não abre mais*, a chave de cifragem do altacs não está configurada ou foi trocada. Fale com o suporte.
+</Aside>

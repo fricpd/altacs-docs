@@ -1,0 +1,70 @@
+---
+title: Configurar alertas
+description: "Quem recebe os alertas: WhatsApp pelo Altchat (conexão comum ou template da API oficial), Telegram, e-mail, escalonamento, endereço do painel e mensagem de teste."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="admin" /> permissão *Configurar alertas*
+
+Em **Alertas**, clique em **Configurar quem recebe**.
+
+## Geral
+
+- **Enviar alertas**: desligado, os alertas continuam aparecendo no altacs, só não são enviados.
+- **Tipos**: marque quais dos [quatro tipos](/alertas-e-avisos/alertas-da-equipe/#os-tipos) devem ser enviados.
+
+## WhatsApp pelo Altchat
+
+O altacs envia o WhatsApp pela API do **Altchat**.
+
+| Campo | O que informar |
+|---|---|
+| **Endereço da API do Altchat** | Padrão `https://api.altchat.com.br`. |
+| **Token da API** | O token do Altchat (fica guardado cifrado; em branco mantém o atual). |
+| **Conexão de envio (ID no Altchat)** | O número que envia. Vazio usa a conexão padrão. |
+| **Números que recebem** | Um por linha, com DDD. |
+
+### Conexão comum ou API oficial?
+
+- **Conexão comum (QR Code)**: deixe o template em branco. A mensagem vai como texto livre.
+- **Conexão da API oficial do WhatsApp**: informe um **template** aprovado. Texto livre pela API oficial só chega a quem conversou com a empresa nas últimas 24 horas, e a equipe nem sempre conversou.
+
+O template tem nome (minúsculas, números e `_`), idioma (padrão `pt_BR`) e o formato das variáveis:
+
+- **2 variáveis**: `{{1}}` = título do alerta, `{{2}}` = detalhe. Exemplo de corpo: *Alerta de rede: \{\{1\}\}. Detalhes: \{\{2\}\}.*
+- **1 variável**: a mensagem inteira.
+
+A Meta não aceita quebra de linha dentro de variável: a lista de CPEs vai separada por ` · `.
+
+## Telegram
+
+<Steps>
+1. Crie um bot no **@BotFather** do Telegram e copie o token (formato `123456:ABC...`).
+2. Cole em **Token do bot**.
+3. Peça a cada pessoa (ou ao grupo, com o bot adicionado) que mande qualquer mensagem ao bot. O bot não pode escrever primeiro.
+4. Clique em **Buscar conversas do bot** e escolha as conversas. Elas entram em **Conversas que recebem** (grupos têm ID negativo; canais podem ser `@canal`).
+</Steps>
+
+## E-mail
+
+**E-mails que recebem**, um por linha. Se o servidor do altacs não tiver e-mail configurado, a tela avisa e os envios ficam com falha até isso ser resolvido (fale com o suporte).
+
+## Escalonamento
+
+Só para alertas críticos: **Reenviar se ninguém reconhecer em N min** (padrão 15) e os números, e-mails e conversas do Telegram de quem recebe o reenvio. Ponha aqui o supervisor ou o plantão, não as mesmas pessoas dos contatos principais.
+
+## Endereço do painel nas mensagens
+
+Com o endereço do altacs (`https://…`), as mensagens trazem os links **Abrir no painel** e **Ver no mapa**.
+
+## Salvar e testar
+
+**Salvar** grava. **Enviar mensagem de teste** usa a configuração **salva** e manda para os contatos principais, mostrando o resultado de cada um. Faça o teste sempre que mudar token, conexão ou template.
+
+<Aside type="note">
+A equipe da Altarede Sistemas (operação central) pode ter a própria configuração de alertas, que recebe os alertas de todos os provedores que ela atende. Ela não interfere na sua.
+</Aside>

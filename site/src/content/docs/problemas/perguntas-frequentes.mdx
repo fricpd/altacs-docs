@@ -1,0 +1,54 @@
+---
+title: Perguntas frequentes
+description: "Respostas rápidas para as dúvidas mais comuns sobre o altacs."
+sidebar:
+  order: 8
+---
+
+### Por que o número do Dashboard é diferente da ficha?
+
+O Dashboard mostra a última coleta (até 15 minutos atrás); a ficha lê o ACS na hora. Veja [Como os dados chegam](/comece-aqui/como-os-dados-chegam/).
+
+### De quanto em quanto tempo os dados atualizam?
+
+A coleta roda a cada 15 minutos. A ficha, a lista de CPEs (status da página aberta) e as ações são na hora.
+
+### O histórico de um CPE novo está vazio.
+
+O ACS não guarda histórico: os gráficos começam a partir das próximas coletas. *Uso de dados* precisa de pelo menos 2.
+
+### O gráfico de uso de dados fica sempre em zero.
+
+O ACS não está relendo os contadores da WAN. Um administrador instala as [métricas do histórico](/administracao/configuracao-do-acs/#métricas-do-histórico).
+
+### Por que o ping do topo da ficha não responde?
+
+Ele sai do servidor do altacs e não alcança cliente com IP privado ou CGNAT. Use o ping da aba [Diagnósticos](/ficha-do-cpe/diagnosticos/), que roda dentro do aparelho.
+
+### O teste de velocidade não aparece.
+
+Falta cadastrar as URLs de teste em [Servidores ACS](/administracao/servidores-acs/#teste-de-velocidade).
+
+### O cliente resetou o aparelho e perdeu o Wi-Fi.
+
+Se a configuração estava [protegida](/ficha-do-cpe/wi-fi/#proteção-contra-reset), o altacs reaplica sozinho na coleta seguinte. Se não, troque nome e senha pela ficha e proteja em seguida.
+
+### Posso ver a senha atual do Wi-Fi do cliente?
+
+Não. O altacs não exibe senhas de Wi-Fi (nem na árvore de parâmetros) e nunca as grava na auditoria. Se o cliente esqueceu, defina uma nova.
+
+### Um colega fez uma alteração. Como sei o quê?
+
+[Auditoria](/administracao/auditoria/), ou o link **Ver na auditoria** na ficha do CPE.
+
+### Um menu ou botão sumiu para mim.
+
+O altacs só mostra o que as suas permissões permitem. Confira em **Meu perfil → O que você pode fazer** e peça a um administrador. Veja [Perfis e permissões](/comece-aqui/perfis-e-permissoes/).
+
+### Posso usar o altacs no celular?
+
+Sim. A tela se adapta e dá para [instalar como app](/comece-aqui/primeiro-acesso/#instalar-como-app).
+
+### Removi um CPE do ACS e ele voltou.
+
+Se o aparelho continua ligado, ele volta no próximo contato como aparelho novo. Remover é para equipamento fora de uso.

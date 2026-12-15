@@ -1,0 +1,45 @@
+---
+title: Arquivos
+description: "Subir firmwares e arquivos de configuração para o ACS, com modelo e versão, e enviá-los a um CPE ou a muitos."
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="operador" /> <Perfil tipo="admin" />
+
+Menu **Administração → Arquivos** (*Arquivos no ACS*). Guarda no ACS arquivos de configuração do fabricante e imagens de firmware, para serem enviados aos CPEs: suba uma vez e aplique em quantos aparelhos precisar.
+
+<Aside type="caution" title="Isto não é backup">
+O caminho é só do ACS para o aparelho: não dá para puxar a configuração de um CPE para cá. Para guardar e devolver o Wi-Fi de um aparelho, use a [configuração protegida](/ficha-do-cpe/wi-fi/#proteção-contra-reset).
+</Aside>
+
+## Subir um arquivo
+
+<Perfil tipo="admin" /> permissão *Subir e excluir arquivos*
+
+<Steps>
+1. Arraste o arquivo para a área **Subir arquivo** (até 200 MB).
+2. Confira o **Nome no ACS** (vazio usa o nome do arquivo; letras, números, espaço, ponto, hífen e sublinhado, até 80 caracteres).
+3. Escolha o **Tipo**: *Configuração do fabricante*, *Imagem de firmware* ou *Conteúdo web*. O altacs sugere pela extensão (`.bin`, `.img` → firmware; `.xml`, `.cfg`, `.conf` → configuração).
+4. Informe **OUI**, **Modelo** e **Versão**. São opcionais, mas são eles que fazem o altacs avisar quando alguém tentar mandar o arquivo para o modelo errado.
+5. Envie. A mensagem é *Arquivo "X" guardado no ACS.*
+</Steps>
+
+Cada fabricante espera o seu tipo de arquivo: confira a documentação do modelo antes de mandar para o parque inteiro.
+
+A tabela mostra arquivo, tipo, modelo, versão, tamanho, quando e por quem foi enviado. **Excluir** remove o arquivo do ACS.
+
+## Enviar a um CPE
+
+<Perfil tipo="operador" /> permissão *Enviar firmware ou arquivo ao CPE*
+
+O jeito mais seguro é pela ficha: **⋮ → Enviar arquivo ao CPE…** mostra só os arquivos compatíveis com o modelo (veja [Enviar arquivo ao CPE](/ficha-do-cpe/#enviar-arquivo-ao-cpe)). Pela tela Arquivos, **Enviar** pede o ID do CPE.
+
+A compatibilidade compara o começo do nome do modelo: o selo *não é deste modelo* é um aviso, não um bloqueio.
+
+## Enviar a muitos
+
+Use a ação **Enviar arquivo** em [Ações em massa](/operacao/acoes-em-massa/), que escolhe um arquivo desta tela.

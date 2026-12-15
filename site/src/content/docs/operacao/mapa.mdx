@@ -1,0 +1,45 @@
+---
+title: Mapa
+description: "Os clientes no mapa pela coordenada do ERP: visões prontas, filtros por situação, sinal, eventos, modelo e situação no ERP, lista, exportação e ação em massa."
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" /> com a permissão *Ver dados do cliente (ERP)*
+
+Menu **Mapa**. Cada ponto é um cliente do ERP com coordenada; o vínculo com o CPE é pelo login PPPoE. O cabeçalho diz quantos clientes têm coordenada e quantos não têm.
+
+É a tela para responder "onde é a queda?": vários pontos vermelhos juntos são a mesma caixa, o mesmo cabo ou a mesma OLT.
+
+## Visões prontas
+
+Botões de um clique: **Todos**, **Offline agora**, **Sinal ruim (< -27)**, **Sinal em atenção (de -27 a -25)**, **Sinal caindo**, **Reiniciaram**, **Caem com frequência (3 ou mais)**, **Resets de fábrica**, **Clientes sem CPE no ACS** e **Bloqueados no ERP**.
+
+Quando você chega por um link de queda em massa ou de alerta, aparece a visão **Em destaque** (*Caíram juntos às…* ou *Alerta #N*).
+
+## Filtros
+
+- **CPE**: todos, online, offline, sem CPE no ACS.
+- **Sinal óptico (dBm)**: de / até, e *só com sinal caindo (7 dias)*.
+- **Evento no período** (24 h, 7 ou 30 dias): ficou offline, reiniciou, reset de fábrica, sinal ficou ruim, sinal começou a cair, firmware trocado ou *quedas + reinícios + resets*, com *ao menos N vezes*.
+- **Modelo** e **Situação no ERP** (ativo, bloqueado, semibloqueado, inativo).
+- **Busca**: nome, login, endereço, cidade, serial, ID ou modelo.
+- **Colorir por**: situação do CPE, sinal óptico, quantidade de eventos ou situação no ERP.
+
+Os filtros ficam no endereço da página: copie o link para mandar exatamente aquela visão a um colega.
+
+Clique num ponto para ver nome, endereço, situação, RX, modelo, plano, situação no ERP, PPPoE e eventos, com **Abrir ficha**.
+
+## Lista do filtro
+
+Abaixo do mapa, a lista dos clientes que passaram no filtro (até 300 na tela), inclusive os sem coordenada.
+
+- **Exportar CSV** leva todos: cliente, login, situação no ERP, endereço, cidade, coordenadas, serial, modelo, situação do CPE, sinal, queda em 7 dias, quedas, reinícios, resets e ID.
+- **Ação em massa com estes** (até 500 CPEs) abre [Ações em massa](/operacao/acoes-em-massa/) com a lista preenchida. Exemplo: filtrar *Sinal ruim* numa cidade e atualizar todos antes da visita.
+
+<Aside type="note">
+Sem a permissão *Ver dados do cliente (ERP)* não há coordenadas: os filtros valem só para a lista. Clientes com coordenada muito fora da região (erro de cadastro) são ignorados no enquadramento. O mapa precisa de internet no navegador para carregar os mosaicos.
+</Aside>

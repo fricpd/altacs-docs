@@ -1,0 +1,39 @@
+---
+title: Telefonia (VoIP)
+description: "Linhas SIP do aparelho: estado do registro na central, número, estado da chamada, último erro de registro traduzido e como ligar ou desligar uma linha."
+sidebar:
+  order: 7
+---
+
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" /> <Perfil tipo="operador" />
+
+O item **Telefonia (VoIP)** da aba Conectividade só aparece em aparelhos com portas de telefone. Ele mostra as linhas SIP: se estão registradas na central, o número e o último erro de registro. Se a tela pedir, clique em **Ler do CPE** para buscar só esses dados.
+
+Para cada perfil SIP, a ficha mostra nome, servidor de registro, proxy, proxy de saída e domínio. Para cada linha:
+
+| Coluna | O que mostra |
+|---|---|
+| **Linha** | Número da linha e se está habilitada. |
+| **Registro** | *registrada*, *registrando*, *erro de registro*, *em repouso*, *desabilitada*, *não lido* etc. |
+| **Chamada** | *livre*, *discando*, *tocando*, *em ligação*, *em espera*… |
+| **Número**, **Usuário SIP**, **Descrição** | Dados da conta. |
+
+## Último erro de registro
+
+Quando a linha não registra, o altacs traduz o erro e diz o que conferir. Os mais comuns:
+
+| Código | Significado provável |
+|---|---|
+| 401 / 407 | Usuário ou senha SIP recusados pela central. |
+| 403 | A central recusou a conta (bloqueada ou não autorizada). |
+| 404 | Conta inexistente na central. |
+| 408 / 504 | A central não respondeu a tempo: rede ou endereço do servidor. |
+| 480 / 503 | Central indisponível no momento. |
+
+O código original aparece em letra pequena embaixo, para repassar ao fornecedor da telefonia.
+
+## Ligar e desligar uma linha
+
+Com a permissão *Redirecionar portas, DMZ e LAN*, cada linha tem **Desligar/Ligar**. Desligar faz o telefone do cliente parar de fazer e receber ligações. A ação fica na auditoria.

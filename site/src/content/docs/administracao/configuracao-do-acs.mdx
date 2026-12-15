@@ -1,0 +1,51 @@
+---
+title: Configuração do ACS
+description: "As regras e scripts que o ACS aplica automaticamente em todos os aparelhos, as métricas do histórico, a correção do contato periódico e as falhas recentes do parque."
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="admin" /> permissão *Configurar o ACS*
+
+Menu **Administração → Configuração ACS**. Esta tela mexe na configuração do próprio ACS do servidor em uso: as **regras** e os **scripts** que o ACS executa sozinho a cada contato dos aparelhos, e os **parâmetros calculados** (valores que juntam caminhos diferentes de cada fabricante num nome só, como a potência óptica).
+
+<Aside type="danger" title="Vale para o parque inteiro">
+Tudo o que se salva aqui vale para **todos** os CPEs do servidor, a partir do próximo contato de cada um. Um script com erro pode gerar falha no parque inteiro. Para testar, use uma condição que limite a regra a poucos aparelhos (por exemplo, uma etiqueta de bancada) e só depois amplie.
+</Aside>
+
+## Abas
+
+- **Regras**: decidem *quando* rodar um script (em quais eventos, para quais aparelhos, em que ordem). Cada regra roda num *canal*: uma falha num canal não trava os outros.
+- **Scripts**: o que roda. O editor confere a sintaxe enquanto você digita, e a lista mostra qual regra usa cada script e quem editou por último.
+- **Parâmetros calculados**: valores derivados, iguais para todos os fabricantes.
+
+Para criar ou editar, use **+ Nova…** e **Editar**; **Salvar no ACS** grava. Renomear cria o item novo e apaga o antigo.
+
+## Métricas do histórico
+
+O ACS guarda só o último valor que leu de cada aparelho. Sem uma releitura periódica, os contadores de bytes da WAN congelam e o gráfico **Uso de dados** do [histórico](/ficha-do-cpe/historico/) fica em zero.
+
+O quadro de métricas do histórico mostra se o recurso está instalado e se está na versão atual.
+
+<Steps>
+1. Clique em **Instalar** (ou **Reinstalar**, quando a tela avisa que a versão é anterior).
+2. Confirme. A partir daí, o ACS relê os contadores e o tempo de conexão de cada WAN a cada contato dos aparelhos.
+3. O gráfico de consumo sai do zero depois de 2 coletas.
+</Steps>
+
+## Correção do contato periódico
+
+Alguns aparelhos (há modelos Huawei assim) recusam um dos valores que o ACS grava no contato periódico. Nada é gravado, a regra trava, e **Atualizar** na ficha deixa de funcionar nesses aparelhos.
+
+Quando o servidor tem esse problema, o quadro mostra quantos CPEs estão com falha e o botão **Corrigir**: ele desliga só a gravação opcional que causa a recusa e guarda o original. Deixe marcado *apagar as falhas atuais*, para os aparelhos tentarem de novo já. **Voltar ao original** desfaz.
+
+## Falhas recentes
+
+As 15 falhas mais recentes do parque: CPE, canal, código, mensagem, tentativas e desde quando. Enquanto uma falha existe, o ACS não roda aquele canal no aparelho. **Apagar** faz o aparelho tentar de novo no próximo contato.
+
+Quando 3 ou mais CPEs falham no mesmo canal com a mesma mensagem, a tela avisa que o problema deve estar na regra ou no script, não nos aparelhos, e oferece **Apagar as do canal**. Corrija a regra antes de apagar, senão as falhas voltam.
+
+Tudo o que se faz aqui vai para a [auditoria](/administracao/auditoria/).

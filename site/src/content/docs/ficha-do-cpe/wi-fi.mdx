@@ -1,0 +1,85 @@
+---
+title: Wi-Fi do cliente
+description: "Trocar nome, senha, canal e segurança da rede Wi-Fi, ligar e desligar redes, proteger a configuração contra reset de fábrica e ler as redes vizinhas."
+sidebar:
+  order: 3
+  label: Wi-Fi
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="operador" />
+
+Na ficha, abra **Conectividade → Interfaces Wi-Fi**. Cada rede do aparelho aparece num cartão com número (`#1`, `#2`…), banda, canal (e se é automático), largura, número de clientes, segurança e o selo **habilitada** ou **desabilitada**.
+
+<Aside type="note" title="Na hora ou no próximo contato">
+A tela diz que as alterações aplicam no próximo contato do aparelho. Na prática, o altacs tenta aplicar na hora; só fica para o próximo contato quando o aparelho não atende (CGNAT, offline). Veja [Na hora ou no próximo contato?](/ficha-do-cpe/#na-hora-ou-no-próximo-contato). Senhas nunca vão para a auditoria.
+</Aside>
+
+## Trocar nome e senha da rede
+
+<Steps>
+1. No cartão da rede, preencha só o que vai mudar:
+   - **Nome da rede (SSID)**: até 32 bytes (letras acentuadas e emojis ocupam mais de um). Só é regravado se for diferente do atual.
+   - **Nova senha (mín. 8)**: de 8 a 63 caracteres, **sem acentos**. Em branco, mantém a atual.
+2. Clique em **Aplicar na rede #N** e confirme.
+3. Aguarde a mensagem *WiFi alterado (…) em SSID #N*. O altacs avisa quando o aparelho confirmar.
+</Steps>
+
+Se a rede estiver desabilitada, os campos ficam bloqueados: ligue a rede primeiro (abaixo).
+
+### Canal
+
+O campo **Canal** vale para o **rádio inteiro** daquela banda: trocar o canal da rede de 2,4 GHz muda todas as redes de 2,4 GHz do aparelho. Opções: **Manter**, **Automático** (quando o aparelho permite) e os canais. O canal que o altacs recomenda aparece com *— recomendado*.
+
+Quando há uma varredura recente das redes vizinhas, a faixa **Canal recomendado: N** explica o motivo e oferece **Usar canal N**, que aplica direto. Trocar de canal derruba o Wi-Fi da casa por alguns segundos. Ao aplicar um canal, o altacs desliga o canal automático (senão o aparelho voltaria sozinho para outro).
+
+### Segurança
+
+**Manter** ou um dos modos que o aparelho oferece. Nos aparelhos TR-098: **WPA2-PSK (AES)** ou **WPA/WPA2-PSK (misto)**. Nos TR-181, os modos WPA pessoais que o aparelho lista. Redes abertas e WEP não são oferecidas. *Este aparelho não publica a segurança como gravável* quer dizer que o firmware não deixa trocar pelo ACS.
+
+## Ligar e desligar uma rede
+
+O botão **Desligar** / **Ligar** do cartão liga ou desliga só aquela rede. Quem está conectado nela cai. Para voltar, use **Ligar** no mesmo lugar.
+
+<Aside type="danger" title="Backhaul do mesh">
+Uma rede marcada **backhaul do mesh** é o rádio que liga o roteador aos satélites (extensores) do mesh. Não é rede de cliente. Mudar o nome, a senha ou desligar essa rede faz os satélites pararem de repetir o sinal, e eles só voltam se forem reconfigurados no local. A ficha pede confirmação reforçada; a [API](/integracoes/) nem deixa alterar.
+</Aside>
+
+## Proteção contra reset
+
+Quando o cliente aperta o botão de reset, o aparelho volta ao Wi-Fi de fábrica e alguém precisa ir até lá só para redigitar nome e senha. A **configuração protegida** evita essa visita.
+
+<Steps>
+1. No topo de **Interfaces Wi-Fi**, clique em **Proteger configuração**. O altacs guarda o nome e a senha atuais (a senha, cifrada).
+2. Pronto. Se o aparelho for resetado, a coleta seguinte detecta o reset e **reaplica sozinha** o que está guardado. O evento *Configuração reaplicada* aparece no histórico.
+</Steps>
+
+Depois de protegida, a faixa mostra quantos parâmetros estão guardados, quando e por quem, e três ações:
+
+- **Atualizar cópia**: guarda de novo os valores de agora.
+- **Restaurar agora**: reaplica o que está guardado, sem esperar um reset.
+- **esquecer**: apaga a cópia deste aparelho.
+
+Toda alteração de Wi-Fi feita pela ficha ou pela API atualiza a cópia sozinha. Proteja **antes** de enviar um arquivo de configuração de fábrica (ver [Enviar arquivo ao CPE](/ficha-do-cpe/#enviar-arquivo-ao-cpe)).
+
+*Nada a proteger* quer dizer que o aparelho não expõe nome e senha do Wi-Fi ao ACS.
+
+## Redes vizinhas e Alterações
+
+A coluna da direita tem dois quadros:
+
+- **Redes vizinhas**: o resultado da última varredura feita pelo próprio aparelho, por banda. No gráfico por canal, azul é o canal atual, verde o recomendado e cinza os vizinhos. Para varrer, use **Wi-Fi — redes vizinhas** na aba [Diagnósticos](/ficha-do-cpe/diagnosticos/), ou [Varrer em massa](/operacao/acoes-em-massa/).
+- **Alterações**: as últimas 5 mudanças de Wi-Fi (troca de rede, canal, proteção, reaplicação), registradas na auditoria. Senhas nunca aparecem.
+
+## Quando o Wi-Fi não aparece
+
+*Este aparelho não expõe SSID/senha de Wi-Fi…* aparece em dois casos:
+
+1. Os dados ainda não foram lidos: use **⋮ → Atualizar Wi-Fi**, espere o aparelho responder e recarregue.
+2. O firmware não permite gerenciar o Wi-Fi pelo ACS. É o caso de alguns roteadores que só expõem canal e potência. Não há o que fazer pelo altacs; a troca precisa ser feita na interface do próprio aparelho.
+
+Alguns aparelhos não publicam a lista de redes, mas aceitam a gravação: nesse caso a ficha mostra um formulário simples **Alterar Wi-Fi (perfil: fabricante)** com SSID e senha.
+
+Para trocar o canal de muitos aparelhos de uma vez, use o [Plano de Wi-Fi](/operacao/plano-de-wi-fi/).

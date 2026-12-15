@@ -1,0 +1,50 @@
+---
+title: Tokens e registro de chamadas
+description: "Criar, copiar, editar e revogar tokens da API do altacs, e acompanhar cada chamada no registro: filtros, erros, recusas e exportação."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="admin" /> permissão *Tokens da API*
+
+Menu **Administração → API**, aba **Tokens**.
+
+## Criar um token
+
+<Steps>
+1. Em **Nome (quem vai usar)**, identifique o sistema (ex.: *Central do Assinante*, *Robô do Altchat*). É o nome que aparece na auditoria como `api:<nome>`.
+2. Marque as **Permissões** (a lista está na [visão geral](/integracoes/#autenticação)). Só o necessário.
+3. Clique para criar. O cartão **Token criado** mostra o token completo (`acsn_` + 48 caracteres) e o botão **copiar**.
+</Steps>
+
+<Aside type="caution" title="Copie agora">
+O token aparece **uma única vez**. O altacs guarda só uma impressão dele, que não dá para reverter. Se perder, revogue e crie outro.
+</Aside>
+
+## A lista
+
+Nome, permissões, o começo do token, **Chamadas 24 h** (com quantas deram erro; o número abre o registro filtrado), último uso (quando e de qual IP) e ações:
+
+- **Editar**: muda o nome e as permissões, sem trocar o token. Vale na próxima chamada.
+- **Revogar**: quem usa o token para de funcionar **na hora**. Não há como reativar.
+
+O painel **Como chamar** traz um exemplo pronto com `curl`.
+
+## Registro de chamadas
+
+<Perfil tipo="admin" /> permissão *Tokens da API* ou *Ver a auditoria*
+
+Aba **Registro de chamadas**. **Toda** chamada fica registrada: consultas, gravações e recusas (token inválido, sem permissão, CPE não encontrado). O corpo da chamada não é guardado, porque na troca de Wi-Fi ele traz a senha. Retenção de 90 dias.
+
+- **Período**: 24 h (padrão), 7, 30 ou 90 dias.
+- **Cartões**: chamadas, com sucesso, com erro, **recusadas (token/permissão)** e tempo médio. Clique para filtrar.
+- **Filtros**: token e busca por serial, login, código do cliente, CPE, IP ou rota.
+- **Colunas**: quando, token, chamada (método e rota), pedido (ex.: `login=joao`), CPE achado (link para a ficha), resposta (status e erro), IP e tempo.
+- **Exportar CSV**: até 100 mil linhas.
+
+<Aside type="tip">
+É o primeiro lugar para olhar quando um integrador diz "a API não funciona". Um 401 é token errado; 403, falta de permissão; 404 ou 409, identificador que não acha (ou acha mais de um) CPE.
+</Aside>

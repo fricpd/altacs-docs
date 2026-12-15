@@ -1,0 +1,45 @@
+---
+title: Higienização
+description: "Logins PPPoE duplicados, seriais e MACs repetidos e logins sem cadastro no ERP: o que cada um causa, como corrigir e como remover registros antigos do ACS."
+sidebar:
+  order: 6
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" />
+
+Menu **Higienização**. Confere os CPEs do servidor com o ERP e entre si. O ponto no menu e o quadro do Dashboard avisam quando há algo a corrigir.
+
+## PPPoE duplicado
+
+O mais grave. Dois equipamentos com o mesmo login competem pela autenticação e derrubam um ao outro: é o clássico "cai e volta" que não aparece em teste. Quase sempre é um aparelho antigo que ficou na casa do cliente, ou um login reaproveitado sem baixa.
+
+A tabela mostra, por login, cada CPE com modelo, último contato e status, e marca o **aparelho antigo?**. Quando um registro parou de fazer contato há 7 dias ou mais e outro do mesmo login fez contato nas últimas 48 horas, o antigo é candidato a exclusão: o botão **Remover do ACS** aparece para quem tem a permissão (ver [Remover do ACS](/ficha-do-cpe/#remover-do-acs)).
+
+Se os dois estão online, não remova: descubra com o cliente qual aparelho está em uso e troque o login do outro.
+
+## Serial duplicado
+
+Mesmo serial em mais de um registro do ACS: aparelho clonado, cadastro errado ou registro fantasma de uma troca.
+
+## MAC da WAN duplicado
+
+Dois CPEs anunciando o mesmo MAC na WAN: um rouba a concessão do outro. Quase sempre é firmware clonado ou aparelho recondicionado.
+
+## PPPoE sem cadastro no ERP
+
+O CPE autentica com um login que não existe no ERP: alguém usando a rede fora do controle comercial, ou login digitado diferente do contrato. A tela mostra 12; **Ver os N** abre todos.
+
+<Aside type="note">
+Se o ERP não responde, ou seu usuário não tem a permissão *Ver dados do cliente (ERP)*, essa conferência fica de fora, para não acusar todos os logins como sem cadastro.
+</Aside>
+
+## O que não entra
+
+CPEs sem login PPPoE identificado (WAN em DHCP ou bridge, ou ainda não lidos) não entram na conferência com o ERP. O rodapé conta quantos são. Não é erro por si só.
+
+## Exportar CSV
+
+Todos os problemas encontrados, com tipo, valor repetido, serial, login, modelo, cliente no ERP, último contato e ID do CPE. Bom para mandar ao comercial ou ao financeiro conferirem os contratos.

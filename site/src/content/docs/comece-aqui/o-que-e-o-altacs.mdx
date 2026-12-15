@@ -1,0 +1,50 @@
+---
+title: O que é o altacs
+description: "O altacs é o painel da Altarede Sistemas para gerenciar à distância as ONUs, ONTs e roteadores dos clientes do provedor, integrado ao ERP."
+sidebar:
+  order: 1
+---
+
+import { CardGrid, Card } from '@astrojs/starlight/components';
+
+O **altacs** é o painel de operação de rede da Altarede Sistemas para provedores de internet. Ele gerencia à distância os equipamentos instalados na casa dos clientes (ONUs, ONTs e roteadores, chamados de **CPE**) por meio de um **ACS**, o servidor que conversa com esses aparelhos pelo protocolo TR-069.
+
+Com o altacs, o suporte resolve sem visita técnica boa parte dos chamados: trocar a senha do Wi-Fi, reiniciar o aparelho, ver o sinal da fibra, medir a velocidade de dentro da casa do cliente, descobrir que o Wi-Fi está num canal congestionado.
+
+## O que dá para fazer
+
+<CardGrid>
+	<Card title="Enxergar o parque" icon="laptop">
+		Quantos CPEs estão online e offline, sinal óptico de cada um, quedas em massa, modelos e firmwares, no [Dashboard](/operacao/dashboard/) e no [Mapa](/operacao/mapa/).
+	</Card>
+	<Card title="Atender um cliente" icon="comment">
+		A [ficha do CPE](/ficha-do-cpe/) junta o aparelho, o cliente do ERP, o histórico e as ações remotas numa tela só.
+	</Card>
+	<Card title="Agir em escala" icon="rocket">
+		[Ações em massa](/operacao/acoes-em-massa/) para reiniciar, atualizar firmware, trocar canal ou fechar o Telnet de milhares de aparelhos, no ritmo que você escolher.
+	</Card>
+	<Card title="Ser avisado antes do cliente ligar" icon="warning">
+		[Alertas](/alertas-e-avisos/alertas-da-equipe/) de queda em massa e sinal ruim para a equipe, e o [aviso ao cliente](/alertas-e-avisos/aviso-ao-cliente/) quando o equipamento dele fica sem comunicação.
+	</Card>
+	<Card title="Manter a base limpa" icon="approve-check">
+		[Higienização](/operacao/higienizacao/) acha logins PPPoE duplicados, seriais repetidos e logins sem cadastro no ERP.
+	</Card>
+	<Card title="Integrar" icon="puzzle">
+		A [API](/integracoes/) deixa o ERP, a central do assinante e os robôs de atendimento consultarem e alterarem o CPE do cliente.
+	</Card>
+</CardGrid>
+
+## Integração com o ERP
+
+O altacs liga cada CPE ao cliente do ERP da Altarede pelo **login PPPoE** configurado no aparelho. É assim que a ficha mostra o nome, o plano, a situação (ativo, bloqueado), o endereço e as coordenadas do cliente, e que o teste de velocidade sabe quanto do plano o aparelho alcançou. Aparelho sem PPPoE (bridge, DHCP) aparece só pelos dados técnicos.
+
+## Para quem é
+
+O altacs é usado pela equipe do provedor: NOC, suporte técnico, supervisores e administradores. Cada provedor enxerga **só o próprio parque**. O que cada pessoa pode fazer depende do papel e das permissões dela; veja [Perfis e permissões](/comece-aqui/perfis-e-permissoes/).
+
+Ao longo desta central, cada página traz no topo o perfil a que se destina:
+
+- 👁️ **Leitura**: consulta, sem alterar nada.
+- 🛠️ **Operador**: o dia a dia do suporte (reiniciar, Wi-Fi, diagnósticos).
+- 🔑 **Administrador**: configurações, usuários, servidores e ações sensíveis.
+- 🛰️ **Operação central**: a equipe da Altarede Sistemas que atende os provedores.

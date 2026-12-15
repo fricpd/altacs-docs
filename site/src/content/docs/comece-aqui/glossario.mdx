@@ -1,0 +1,32 @@
+---
+title: Glossário
+description: "Os termos usados no altacs e nesta central: ACS, CPE, inform, coleta, CGNAT, RX, TR-069, configuração protegida e outros."
+sidebar:
+  order: 6
+---
+
+| Termo | Significado |
+|---|---|
+| **ACS** | O servidor de gerência que conversa com os aparelhos dos clientes pelo protocolo TR-069. O altacs fala com o ACS; o ACS fala com os aparelhos. |
+| **Backhaul do mesh** | Rede Wi-Fi interna que liga o roteador principal aos satélites (extensores) de um sistema mesh. Não é rede de cliente. |
+| **CGNAT** | Quando vários clientes saem para a internet pelo mesmo IP público. Com CGNAT, o ACS não consegue chamar o aparelho na hora e as ações esperam o próximo contato; redirecionamento de portas não funciona de fora. |
+| **Coleta** | Leitura de todos os CPEs que o altacs faz no ACS a cada 15 minutos (padrão). Alimenta o histórico, os eventos, os alertas e as telas do parque. |
+| **Configuração protegida** | Cópia do nome e da senha do Wi-Fi guardada pelo altacs, reaplicada sozinha se o aparelho for resetado. |
+| **CPE** | *Customer Premises Equipment*: o equipamento na casa do cliente (ONU, ONT, roteador). |
+| **dBm** | Unidade de potência de sinal. Quanto mais perto de zero, mais forte: -18 dBm é melhor que -26 dBm. |
+| **DMZ** | Regra que manda todo o tráfego de fora para um único aparelho da casa. |
+| **Escalonamento** | Reenvio de um alerta crítico a outros contatos quando ninguém o reconhece a tempo. |
+| **Etiqueta** | Marcador livre gravado no aparelho (ex.: `bancada`, `piloto-firmware`), usado para filtrar e para ações em massa. |
+| **Falha** | Erro registrado pelo ACS ao tentar configurar um aparelho. Enquanto existe, pode impedir novas tentativas. |
+| **Higienização** | Conferência da base: logins PPPoE duplicados, seriais e MACs repetidos, logins sem cadastro no ERP. |
+| **Host** | Qualquer dispositivo ligado ao CPE do cliente (celular, TV, computador). |
+| **Inform** | Contato periódico que o aparelho faz com o ACS, em geral a cada 5 a 30 minutos. Tarefas na fila são entregues nele. |
+| **OUI** | Os primeiros dígitos do MAC, que identificam o fabricante. |
+| **PPPoE** | O login e a senha com que o aparelho autentica a internet do cliente. O altacs usa o login PPPoE para achar o cliente no ERP. |
+| **Queda em massa** | 5 ou mais CPEs ficando offline na mesma coleta. Indica fibra, energia ou OLT. |
+| **RADIUS** | O servidor de autenticação do ERP. Mostra se a sessão PPPoE do cliente está aberta. |
+| **RX / TX** | Sinal óptico recebido e transmitido pela ONU, em dBm. O RX ideal fica entre -8 e -25 dBm. |
+| **Servidor ACS** | Cada ACS cadastrado no altacs. Um provedor pode ter mais de um. |
+| **Tarefa** | Pedido feito ao aparelho (reiniciar, gravar Wi-Fi) que fica na fila do ACS até o aparelho executar. |
+| **TR-069** | O protocolo padrão de gerência remota de CPEs. TR-098 e TR-181 são os dois formatos de árvore de parâmetros; TR-143 é o padrão dos testes de diagnóstico. |
+| **Varredura** | Leitura, feita pelo próprio aparelho, das redes Wi-Fi vizinhas. Base do canal recomendado. |

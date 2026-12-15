@@ -1,0 +1,78 @@
+---
+title: Aviso ao cliente
+description: "Avisar o cliente pelo WhatsApp ou Telegram quando o equipamento dele fica sem comunicação e quando volta: como ligar na ficha, links do Telegram, situações e quando o aviso não é enviado."
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="operador" /> permissão *Avisar o cliente*
+
+O **aviso ao cliente** manda uma mensagem ao próprio cliente quando o equipamento de internet dele fica sem comunicação, e outra quando volta. É útil para clientes corporativos, condomínios, comércios com câmeras e alarmes: eles ficam sabendo antes de perceber.
+
+Só a falta de comunicação vai ao cliente. Sinal ruim e instabilidade **não**: esses são assunto da equipe ([alertas](/alertas-e-avisos/alertas-da-equipe/)).
+
+A mensagem padrão é parecida com esta:
+
+> Olá! Identificamos que o equipamento de internet de **Matriz — Empresa X** está sem comunicação desde 14:32. Se ele foi desligado, desconsidere esta mensagem. Se não, confira se está ligado na tomada. Se precisar, fale com o suporte da *sua empresa*.
+
+## Ligar para um cliente
+
+O aviso é ligado cliente a cliente, na ficha do CPE (aba **Resumo**, cartão **Avisar o cliente**) ou pela [API](/integracoes/aviso-ao-cliente-pela-api/). Antes, um administrador precisa ligar o recurso para a empresa em [Configurar o aviso ao cliente](/alertas-e-avisos/configurar-aviso-ao-cliente/).
+
+<Steps>
+1. Abra a ficha do CPE e, no cartão **Avisar o cliente**, clique em **Ligar o aviso para este cliente**.
+2. Preencha **Nome no aviso**: é o nome que o cliente lê na mensagem (ex.: *Matriz — Empresa X*).
+3. Informe o **WhatsApp** (um por linha, com DDD) e/ou deixe o **Telegram** para o cliente entrar pelo link.
+4. Ajuste, se quiser:
+   - **Validade**: padrão da empresa (24 h), 7 dias, 30 dias ou sem prazo. Conta a partir de agora; vencida, o acompanhamento sai sozinho.
+   - **Avisar após**: quantos minutos sem comunicação antes de avisar.
+   - **Quando voltar**: avisa ou não avisa.
+   - **Avisar 24 h**: ignora o horário silencioso. Para cliente corporativo.
+5. Clique em **Ligar aviso**.
+</Steps>
+
+**Enviar teste** manda uma mensagem de teste agora (sai em até 20 segundos; o resultado aparece em **Últimos avisos**). **Desligar** encerra o acompanhamento.
+
+### Telegram do cliente
+
+O cartão mostra dois links: **Para uma pessoa** e **Para um grupo (cliente corporativo)**. Copie e mande ao cliente. Ele toca no link e aperta **Começar** (no grupo, escolhe o grupo): a conversa entra sozinha no aviso. Os links valem 7 dias; **Novos links do Telegram** gera outros.
+
+### Cliente pediu para sair
+
+No Telegram, o cliente envia `/sair` e sai sozinho. No WhatsApp, a resposta *SAIR* chega ao **Altchat** como um atendimento: o atendente desliga o aviso na ficha (ou o sistema, pela API).
+
+## Situações
+
+O cartão da ficha e a tela **Clientes avisados** mostram em que pé está cada cliente:
+
+| Situação | Significado |
+|---|---|
+| *acompanhando* | Equipamento comunicando; nada a fazer. |
+| *sem comunicação — aguardando a confirmação* | Caiu, e o altacs está esperando o tempo de *Avisar após* passar. |
+| *cliente avisado: equipamento sem comunicação* | A mensagem saiu. |
+| *aviso guardado para depois do horário silencioso* | Caiu (ou voltou) de madrugada; o aviso sai no fim do horário silencioso se ainda valer. |
+| *sem aviso (já avisado nas últimas horas)* | Já foi avisado de uma queda no intervalo mínimo (padrão 24 h). |
+| *aviso descartado (horário silencioso)* | A empresa escolheu descartar avisos do horário silencioso. |
+| *sem comunicação com o ACS, mas a sessão PPPoE segue conectada — sem aviso* | Caiu só a gerência; a internet do cliente está funcionando. |
+
+## Quando o aviso não é enviado
+
+- O recurso está desligado na empresa, ou o acompanhamento do cliente venceu ou foi desligado.
+- O equipamento ficou sem comunicação por menos tempo que o *Avisar após* (padrão 30 minutos): reinícios e quedas curtas não geram aviso.
+- O cliente já foi avisado de uma queda dentro do intervalo mínimo (padrão 24 h).
+- É horário silencioso (padrão 22h às 7h) e o cliente não tem *Avisar 24 h*.
+- **A internet está funcionando de verdade**: antes de avisar, o altacs consulta o RADIUS do ERP. Se a sessão PPPoE está aberta desde antes da queda e continua sendo atualizada, caiu só a gerência do aparelho, e o cliente não é avisado. Se o RADIUS não responde, o aviso segue.
+- O cliente pediu para sair, ou não tem nenhum destino.
+
+O aviso de "voltou" só vai para quem recebeu o de queda.
+
+<Aside type="tip" title="Queda em massa">
+Se a empresa ligou a opção, numa queda em massa (5 ou mais CPEs na mesma coleta) o cliente recebe *Instabilidade na rede* em vez de *seu equipamento está sem comunicação*. Evita que ele saia mexendo na tomada à toa.
+</Aside>
+
+## Clientes avisados
+
+Menu **Clientes avisados**: a lista dos clientes com aviso ligado (filtros **Ligados**, **Desligados**, **Todos**), com destinos, situação, validade, último aviso e quem ligou. **Desligar** encerra o aviso de um cliente direto da lista.

@@ -1,0 +1,60 @@
+---
+title: Alertas da equipe
+description: "Os quatro tipos de alerta (queda em massa, sinal ruim, sinal caindo, CPE que cai com frequência), como reconhecer e como funciona o escalonamento."
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" /> <Perfil tipo="operador" />
+
+A cada coleta, o altacs procura situações que pedem ação e manda um **alerta** para a equipe pelo WhatsApp, Telegram ou e-mail. Todos ficam no menu **Alertas** (o número vermelho conta os abertos dos últimos 7 dias).
+
+## Os tipos
+
+| Alerta | Nível | Quando dispara |
+|---|---|---|
+| **Queda em massa** | 🔴 Crítico | 5 ou mais CPEs ficam offline na mesma coleta. É fibra, energia ou OLT. É o único que **escalona**. |
+| **Sinal óptico ruim** | 🟠 Alerta | CPEs cujo RX cruzou para abaixo de -27 dBm nessa coleta. Só avisa na passagem, não a cada coleta. |
+| **Sinal óptico caindo** | 🟠 Alerta | CPEs que entraram na tendência de queda dos últimos 7 dias, ainda antes de -27 dBm. O detalhe mostra a queda (ex.: *3,1 dB em 6 dias*). |
+| **CPE que cai com frequência** | 🟠 Alerta | O CPE caiu, reiniciou ou resetou agora e já soma 3 ou mais em 7 dias. No máximo 1 aviso por CPE a cada 24 h. Não dispara numa coleta com queda em massa. |
+
+Vários CPEs da mesma situação viram **um** alerta com a lista (até 10 na mensagem; o resto, *… e mais N no painel*). A mesma coleta nunca gera dois alertas iguais.
+
+## A tela Alertas
+
+Filtros **Abertos** (padrão), **Reconhecidos** e **Todos**, e o período (24 h a 90 dias). Cada alerta mostra:
+
+- Nível, título, número, data e servidor.
+- **Ver no mapa**: abre o [Mapa](/operacao/mapa/) com os CPEs do alerta em destaque.
+- A situação do envio por canal (enviado, com falha, na fila, cancelado).
+- A tabela dos CPEs: login, modelo, situação agora e sinal.
+- Quem reconheceu e quando, e se foi escalonado.
+
+Se não há nenhum destino configurado, a tela avisa: os alertas aparecem aqui, mas não chegam a ninguém. Veja [Configurar alertas](/alertas-e-avisos/configurar-alertas/).
+
+## Reconhecer
+
+<Perfil tipo="operador" /> permissão *Reconhecer alertas*
+
+**Reconhecer** diz à equipe que alguém está cuidando. **Reconhecer todos da lista** reconhece de uma vez os filtrados. O reconhecimento fica registrado (quem e quando) e **cancela o escalonamento** que ainda não saiu.
+
+## Escalonamento
+
+Só para alertas **críticos** (hoje, a queda em massa): se ninguém reconhecer em N minutos (padrão 15), o altacs reenvia **uma vez** para os contatos de escalonamento (o supervisor, o plantão), com o aviso *Ainda sem reconhecimento no painel há N min*. Sem contatos de escalonamento cadastrados, não há reenvio.
+
+```mermaid
+flowchart LR
+  A[Queda em massa] --> B[Alerta para os<br/>contatos principais]
+  B --> C{Reconhecido em<br/>15 min?}
+  C -- sim --> D[Escalonamento cancelado]
+  C -- não --> E[Reenvio para os contatos<br/>de escalonamento]
+```
+
+<Aside type="note" title="Entrega">
+Cada envio é tentado até 5 vezes, com espera crescente entre as tentativas. Depois disso fica *com falha*: passe o mouse para ver o erro.
+</Aside>
+
+Os alertas também chegam no **sino** do topo, para quem está com o altacs aberto.

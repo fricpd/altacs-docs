@@ -1,0 +1,55 @@
+---
+title: Lista de CPEs
+description: "Buscar um CPE por cliente, serial, PPPoE, IP ou SSID; abas, filtros, ordenação, colunas, exportação e a consulta direto no ACS."
+sidebar:
+  order: 2
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" />
+
+Menu **CPEs**. É o caminho mais rápido para chegar ao aparelho de um cliente.
+
+## Buscar
+
+Digite no campo **Cliente, serial, PPPoE, IP ou SSID** e clique em **Pesquisar** (o **×** limpa). A busca também acha pelo ID do CPE e por etiqueta. Com 3 letras ou mais, procura também pelo **nome do cliente** no ERP.
+
+## Abas, filtros e ordem
+
+- **Abas**: Todos, Online, Offline, Sinal ruim e, quando houver, Sinal caindo. Cada uma mostra a contagem.
+- **Filtros**: Modelo, Firmware e Etiqueta (com a quantidade de cada). **Limpar** tira todos.
+- **Ordenar**: por login, último contato, pior sinal ou modelo.
+
+## Colunas
+
+| Coluna | O que mostra |
+|---|---|
+| **Cliente** | Nome no ERP (ou o login), a situação no ERP quando não é ativo, as etiquetas (clique para filtrar) e o login. |
+| **Equipamento** | Modelo e serial. |
+| **IP WAN** | IP da conexão de internet. |
+| **Sinal RX** | Verde acima de -25 dBm, amarelo de -25 a -27, vermelho abaixo de -27; *caindo* quando há tendência de queda. Vazio quando offline. |
+| **Wi-Fi** | Nome da rede. |
+| **Último inform** | Há quanto tempo o aparelho fez contato. |
+| **Status** | Online, Offline ou Sinal ruim. |
+
+Clique na linha para abrir a [ficha do CPE](/ficha-do-cpe/). A lista mostra 50 por página.
+
+## Dados da coleta, status de agora
+
+A lista vem da [última coleta](/comece-aqui/como-os-dados-chegam/), mas o altacs confere **na hora**, no ACS, o último contato das linhas da página que você está vendo: quem voltou depois da coleta já aparece online. Quando o ACS não responde, a lista avisa *dados de HH:MM · podem estar desatualizados*.
+
+## Exportar CSV
+
+Exporta **com os filtros aplicados**, todas as páginas (até 50 mil linhas): serial, login PPPoE, modelo, firmware, IP WAN, RX, SSID, etiquetas, último contato, situação (online/offline) e ID do CPE.
+
+O botão **Ações em massa** (quando você tem permissão) leva a [Ações em massa](/operacao/acoes-em-massa/).
+
+## Direto no ACS
+
+Um CPE recém-instalado pode ainda não ter passado por uma coleta. Se a busca não acha, use o link **procure direto no ACS**: a consulta **CPEs · direto no ACS** lê o ACS na hora (até 500 CPEs), inclusive os que a coleta ainda não leu. **Voltar à lista do parque** retorna.
+
+<Aside type="note">
+Essa consulta também abre sozinha enquanto o servidor ainda não tem nenhuma coleta. As colunas *Product class* e *Software* são, respectivamente, o modelo e a versão de firmware.
+</Aside>

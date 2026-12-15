@@ -1,0 +1,58 @@
+---
+title: Histórico
+description: "Uso de dados, sinal óptico, hosts conectados, disponibilidade e eventos do CPE em 24 horas, 7, 14 ou 30 dias, gravados pela coleta do altacs."
+sidebar:
+  order: 8
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" />
+
+O ACS guarda só o estado **atual** de cada aparelho. O histórico existe porque o altacs tira uma "foto" de cada CPE a cada coleta (padrão: 15 minutos) e guarda por 90 dias. Por isso um CPE recém-instalado começa sem gráficos: eles aparecem a partir das próximas coletas. Veja [Como os dados chegam](/comece-aqui/como-os-dados-chegam/).
+
+Escolha o período no topo: **24 h**, **7 dias**, **14 dias** ou **30 dias** (a escolha fica lembrada no navegador). A linha de status diz quando foi a última coleta.
+
+## Uso de dados
+
+Download e upload no período, por hora (em 24 h) ou por dia. É calculado pela diferença dos contadores de bytes da WAN entre uma coleta e a seguinte; reinícios do aparelho e estouro de contador são tratados.
+
+*Sem dados de consumo ainda* aparece quando há menos de 2 coletas com contador. Se o gráfico ficar sempre em zero, o ACS não está relendo os contadores: um administrador precisa instalar as **métricas do histórico** em [Configuração do ACS](/administracao/configuracao-do-acs/).
+
+## Sinal óptico
+
+RX e TX em dBm no período. Uma linha que desce devagar ao longo dos dias indica degradação na fibra (conector, emenda, curva): resolva antes de o cliente cair.
+
+## Hosts conectados
+
+Total de dispositivos e quantos por Wi-Fi, ao longo do tempo.
+
+## Disponibilidade
+
+A porcentagem de coletas em que o aparelho estava online e uma grade com um quadradinho por coleta:
+
+- 🟩 online
+- 🟥 offline
+- 🟦 reiniciou
+- ⬜ sem coleta
+
+Também mostra o número de reinicializações no período.
+
+## Eventos do CPE
+
+Até 50 eventos, do mais novo para o mais antigo:
+
+| Evento | Significado |
+|---|---|
+| **Ficou offline** | Parou de fazer contato. Mostra quando voltou e quanto tempo ficou fora. |
+| **Voltou a informar** | Fez contato de novo. |
+| **Reiniciou** | O tempo ligado do aparelho zerou. Reinícios provocados pela OLT ao regravar o perfil, sem desligar o aparelho, não contam. |
+| **Reset de fábrica** | O aparelho voltou às configurações de fábrica (ou foi reconfigurado do zero). |
+| **Firmware trocado** | Versão antiga → nova. |
+| **Configuração reaplicada** | O altacs reaplicou a [configuração protegida](/ficha-do-cpe/wi-fi/#proteção-contra-reset). |
+| **Sinal óptico ficou ruim / normalizou / caindo** | Ver [faixas de sinal](/ficha-do-cpe/resumo/#sinal-óptico). |
+
+<Aside type="tip">
+Muitos reinícios em poucos dias com sinal bom costumam ser energia instável na casa ou fonte do aparelho com defeito. Muitas quedas sem reinício apontam para a rede (fibra, OLT, energia do poste).
+</Aside>

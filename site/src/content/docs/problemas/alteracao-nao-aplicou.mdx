@@ -1,0 +1,41 @@
+---
+title: A alteração não foi aplicada
+description: "Por que uma troca de Wi-Fi, reinício, PPPoE ou outra ação ficou na fila, como acompanhar, cancelar e o que fazer com falhas."
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+## Ficou na fila
+
+A mensagem *enfileirado* ou *na fila* quer dizer que o aparelho não atendeu o pedido de conexão imediata em 6 segundos. As causas comuns:
+
+- **CGNAT ou IP privado**: o ACS não alcança o aparelho. A tarefa sai no próximo contato periódico (em geral de 5 a 30 minutos). É o caso mais comum e não é defeito.
+- **Aparelho offline**: a tarefa espera ele voltar.
+- **Aparelho ocupado** ou lento para responder.
+
+O que fazer: nada. A ficha recarrega sozinha quando a tarefa termina, e o **sino** avisa mesmo que você tenha fechado a ficha. Para ver o que está esperando, abra a aba [Logs](/ficha-do-cpe/logs-e-tarefas/) → **Tarefas**.
+
+## Pedido errado na fila
+
+Na aba **Logs**, na linha da tarefa pendente, clique em **cancelar**. Ela sai da fila e não roda mais.
+
+## Falhou
+
+Se a tarefa aparece como **falhou**, ou o log mostra uma **Falha**, o aparelho recusou. A mensagem costuma dizer qual parâmetro foi recusado. Causas comuns:
+
+- O firmware não aceita aquele valor (por exemplo, um modo de segurança ou canal que o rádio não suporta).
+- O parâmetro existe na árvore, mas o fabricante o trata como só leitura.
+
+Depois de corrigir, use **limpar falha** no log: enquanto a falha existe, o ACS pode parar de tentar configurar aquele aparelho.
+
+<Aside type="tip" title="Mesma falha em muitos aparelhos">
+Se a mesma falha aparece em vários CPEs, o problema é de configuração do ACS, não dos aparelhos. Um administrador confere em [Configuração do ACS → Falhas recentes](/administracao/configuracao-do-acs/#falhas-recentes). Em alguns modelos Huawei, **Atualizar** para de funcionar até a [correção do contato periódico](/administracao/configuracao-do-acs/#correção-do-contato-periódico) ser aplicada.
+</Aside>
+
+## Aplicou, mas o cliente não vê
+
+- **Wi-Fi**: os dispositivos da casa guardam a rede antiga e precisam ser reconectados com a senha nova.
+- **LAN/DHCP**: os dispositivos só pegam o endereço novo quando renovam a concessão.
+- **Canal**: trocar o canal derruba o Wi-Fi por alguns segundos e os dispositivos voltam sozinhos.

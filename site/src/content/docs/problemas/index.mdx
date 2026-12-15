@@ -1,0 +1,19 @@
+---
+title: Solução de problemas
+description: "Os problemas mais comuns no altacs e no atendimento remoto, com causa e caminho de solução."
+sidebar:
+  order: 1
+  label: Visão geral
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+	<LinkCard title="CPE aparece offline" description="O aparelho sumiu do ACS, mas o cliente diz que tem internet (ou não tem)." href="/problemas/cpe-offline/" />
+	<LinkCard title="A alteração não foi aplicada" description="Wi-Fi, reinício ou PPPoE ficaram na fila." href="/problemas/alteracao-nao-aplicou/" />
+	<LinkCard title="ACS sem resposta ou coleta parada" description="A faixa vermelha no topo das telas." href="/problemas/acs-sem-resposta/" />
+	<LinkCard title="O Wi-Fi do aparelho não aparece" description="Sem redes na ficha, ou sem poder alterar." href="/problemas/wi-fi-nao-aparece/" />
+	<LinkCard title="Cliente reclama de lentidão" description="Do teste de velocidade ao canal do Wi-Fi." href="/problemas/cliente-reclama-de-lentidao/" />
+	<LinkCard title="Cliente não aparece na ficha" description="Sem login PPPoE ou login não encontrado no ERP." href="/problemas/cliente-nao-aparece/" />
+	<LinkCard title="Perguntas frequentes" description="Respostas rápidas para as dúvidas mais comuns." href="/problemas/perguntas-frequentes/" />
+</CardGrid>

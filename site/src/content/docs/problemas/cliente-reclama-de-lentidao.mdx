@@ -1,0 +1,23 @@
+---
+title: Cliente reclama de lentidão
+description: "Roteiro para separar problema de acesso, de Wi-Fi e de dispositivo usando a ficha do CPE: sinal óptico, teste de velocidade, canal e sinal dos dispositivos."
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+Um roteiro de 5 minutos, todo na [ficha do CPE](/ficha-do-cpe/):
+
+<Steps>
+1. **Sinal óptico** (aba Resumo). Fora da faixa ideal (abaixo de -25 dBm ou acima de -8 dBm) é problema físico: visita técnica. Veja também se o sinal vem caindo na semana.
+2. **Reinícios e quedas** (cartão *Últimos 7 dias*). Muitos reinícios = energia ou fonte. Muitas quedas = rede.
+3. **Teste de velocidade** (aba [Diagnósticos](/ficha-do-cpe/diagnosticos/)). Ele mede de dentro do aparelho, sem o Wi-Fi da casa. Se der perto do plano (verde), o acesso está bom e a lentidão está dentro da casa.
+4. **Canal do Wi-Fi.** Rode **Wi-Fi — redes vizinhas** e veja o **canal recomendado**. Canal congestionado é a causa mais comum de "a internet está lenta no Wi-Fi".
+5. **Sinal dos dispositivos** ([Hosts conectados](/ficha-do-cpe/hosts-conectados/)). Dispositivo abaixo de -75 dBm está longe demais do roteador: a solução é um ponto de acesso ou mesh, não mais velocidade.
+6. **Quantos dispositivos?** Muitos dispositivos ativos ao mesmo tempo dividem a banda.
+</Steps>
+
+<Aside type="tip" title="Guarde a evidência">
+As medições ficam em **Execuções anteriores** e podem ser exportadas. Comparar o teste de hoje com o da semana passada mostra ao cliente (e ao técnico) se algo mudou.
+</Aside>

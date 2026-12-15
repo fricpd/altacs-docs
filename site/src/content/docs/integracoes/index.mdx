@@ -1,0 +1,92 @@
+---
+title: Visão geral da API
+description: "Para que serve a API do altacs, como autenticar, como identificar o CPE (empresa + serial, login ou código do cliente), respostas 200 e 202 e códigos de erro."
+sidebar:
+  order: 1
+  label: Visão geral
+---
+
+import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+A API do altacs deixa outros sistemas consultarem e operarem o CPE de um cliente: o atendimento do ERP, a central do assinante, os robôs de atendimento do Altchat. O ACS de cada provedor fica dentro da rede dele; quem está fora fala com o altacs, e o altacs repassa ao ACS certo.
+
+```
+https://<endereço do altacs>/api/v1
+```
+
+Respostas em JSON (UTF-8). Horários em **UTC**, formato ISO 8601.
+
+<CardGrid>
+	<LinkCard title="Tokens e registro de chamadas" description="Criar, editar e revogar tokens; acompanhar cada chamada." href="/integracoes/tokens-e-registro/" />
+	<LinkCard title="Consultar e operar o CPE" description="Status, Wi-Fi, dispositivos, reinício e canal recomendado." href="/integracoes/consultar-e-operar/" />
+	<LinkCard title="Diagnósticos pela API" description="Ping, traceroute, velocidade e redes vizinhas." href="/integracoes/diagnosticos-pela-api/" />
+	<LinkCard title="Aviso ao cliente pela API" description="Ligar, consultar e desligar o aviso de equipamento sem comunicação." href="/integracoes/aviso-ao-cliente-pela-api/" />
+</CardGrid>
+
+## Autenticação
+
+Crie um token em **Administração → API** (veja [Tokens e registro](/integracoes/tokens-e-registro/)) e envie em um destes cabeçalhos:
+
+```http
+Authorization: Bearer acsn_…
+X-Api-Key: acsn_…
+```
+
+O segundo existe porque alguns servidores intermediários não repassam o `Authorization`. Não há sessão nem cookie.
+
+Cada token tem permissões:
+
+| Permissão | Libera |
+|---|---|
+| `leitura` | Status, redes Wi-Fi, dispositivos conectados, resultado de diagnósticos e canal recomendado. |
+| `wifi` | Trocar nome e senha do Wi-Fi. |
+| `reboot` | Reiniciar o CPE. |
+| `diagnostico` | Pedir ping, traceroute, teste de velocidade e varredura de Wi-Fi. |
+| `avisos` | Ligar, consultar e desligar o aviso ao cliente. |
+
+Dê só o necessário. Uma central do assinante precisa de `leitura` e `wifi`, não de `reboot`.
+
+## Como identificar o CPE
+
+Toda chamada sobre um CPE leva, na query:
+
+| Parâmetro | Obrigatório | O quê |
+|---|---|---|
+| `empresa` | sim | O ID do provedor no altacs (informado pela Altarede Sistemas). |
+| `serial`, `login` **ou** `cod_cliente` | exatamente um | `serial` do CPE; `login` PPPoE (maiúsculas não importam); ou `cod_cliente` no ERP daquela empresa, que o altacs converte nos logins do cliente. |
+
+Quando mais de um CPE corresponde (cliente com dois logins, serial repetido), a resposta é **409** com a lista de `candidatos`: repita usando o `serial`. A API nunca escolhe "o primeiro".
+
+Um token de empresa só fala pela empresa dele; outra empresa devolve 403.
+
+## 200 ou 202: aplicou ou ficou na fila?
+
+Atrás de CGNAT, o ACS não alcança o aparelho na hora: o pedido fica na fila e o aparelho aplica no próximo contato periódico (em geral de 5 a 30 minutos).
+
+- **200** `{"aplicado": true}`: o CPE aplicou na hora.
+- **202** `{"aplicado": false, "pendente": true, "mensagem": "…"}`: aceito, aplica no próximo contato.
+
+A API não finge que aplicou. Para conferir depois, leia de novo. Mostre ao cliente final uma mensagem honesta, como *"Pedido enviado. Seu equipamento aplica em alguns minutos."*
+
+## Erros
+
+Sempre `{"erro": "mensagem em português"}`, às vezes com campos extras.
+
+| Código | Quando |
+|---|---|
+| 400 | Faltou `empresa`, identificador ausente ou duplicado, `cod_cliente` não numérico, JSON inválido. |
+| 401 | Sem token, token inválido ou revogado. |
+| 403 | Token sem a permissão, de outra empresa, ou empresa desativada. |
+| 404 | Empresa, CPE, diagnóstico ou rota inexistente. |
+| 409 | Mais de um CPE corresponde (`candidatos`). |
+| 422 | Pedido válido, mas impossível (rede de mesh, senha curta, teste indisponível). |
+| 502 | O ACS da empresa não respondeu. |
+| 503 | O ERP da empresa não respondeu (ao procurar por `cod_cliente`). |
+
+## Saúde
+
+`GET /saude` não exige token e responde `{"ok": true, "versao": "1"}`. Use no monitoramento. Não entra no registro de chamadas.
+
+<Aside type="caution" title="Central do assinante e aplicativos">
+O token fica **no servidor** da central, nunca no aplicativo do cliente. O servidor autentica o cliente e só então chama a API passando o `cod_cliente` ou o `login` **dele**. Sem isso, quem extraísse o token do aplicativo poderia mexer no Wi-Fi de qualquer assinante.
+</Aside>

@@ -1,0 +1,56 @@
+---
+title: Dashboard
+description: "O painel do parque: total, online, offline, sinal ruim, gráfico de CPEs offline, o que pede atenção agora, sinal, modelos, eventos, Wi-Fi e firmware do parque."
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" />
+
+O **Painel do parque** é a primeira tela depois do login. Mostra o servidor em uso, há quanto tempo foi a última coleta e o intervalo. No topo, escolha o período (**24 h**, **7 dias**, **30 dias**), recarregue ou **Exportar CSV**.
+
+## Os quatro números
+
+| Cartão | O que mostra |
+|---|---|
+| **Total de CPEs** | Quantos foram lidos na última coleta e quantos são novos na semana. |
+| **Online** | Quantos estão fazendo contato, e a porcentagem do parque. |
+| **Offline** | Quantos estão sem contato, e quantos caíram nas últimas 24 h. |
+| **Sinal óptico ruim** | Quantos estão com RX abaixo de -27 dBm agora. |
+
+## CPEs offline
+
+Gráfico do número de CPEs offline no período, com o valor de **agora**, o **pico** (dia e hora) e a **disponibilidade média**. Picos estreitos e altos são quedas em massa; uma linha que sobe devagar costuma ser aparelhos abandonados (cliente cancelado que deixou o aparelho desligado).
+
+## Pede atenção agora
+
+O que a última coleta encontrou, com o atalho para resolver:
+
+- **Queda em massa**: *N CPEs caíram juntos às HH:MM. Fibra, energia ou OLT.* → **Ver os N CPEs no mapa**, para enxergar a região.
+- **Alertas abertos**: alertas que ninguém reconheceu.
+- **Sinal óptico ruim**: → mapa.
+- **Sinal caindo**: piorando há dias, ainda acima de -27 dBm. É a manutenção preventiva: dá para resolver antes de o cliente cair.
+- **Caem com frequência**: 3 ou mais quedas ou reinícios em 7 dias. Candidatos a visita.
+- **Higienização da base**: logins PPPoE em mais de um CPE e logins sem cadastro no ERP.
+
+*Nada pedindo atenção agora* é o estado que se quer ver.
+
+## Os outros quadros
+
+- **Sinal óptico do parque**: quantos CPEs em cada faixa (Ideal, No limite, Ruim, Forte demais, Sem leitura). Veja as [faixas](/ficha-do-cpe/resumo/#sinal-óptico).
+- **CPEs por modelo**: os 5 modelos mais comuns.
+- **Eventos · período**: quedas, reinícios, resets de fábrica, sinal que ficou ruim, trocas de firmware e configurações reaplicadas. Cada número abre a tela [Eventos](/operacao/eventos/) já filtrada.
+- **Últimos eventos**: os mais recentes, agrupando quedas da mesma coleta (*+N na mesma coleta*).
+- **Wi-Fi do parque**: quantos CPEs estão nos canais certos (1, 6 e 11 em 2,4 GHz; 36 a 48 e 149 a 161 em 5 GHz) e quantos **ganham trocando de canal**, com atalho para o [Plano de Wi-Fi](/operacao/plano-de-wi-fi/).
+- **Firmware do parque**: as 5 combinações de modelo e versão mais comuns, com atalho para atualizar um grupo em [Ações em massa](/operacao/acoes-em-massa/).
+
+## Exportar CSV
+
+Baixa o parque inteiro (`parque-<servidor>-<data>.csv`, separador `;`): serial, login PPPoE, modelo, firmware, situação, RX, faixa de sinal, se o sinal está caindo, último contato, intervalo de contato e ID do CPE.
+
+<Aside type="note" title="Servidor novo, sem coleta">
+Enquanto o servidor não tem nenhuma coleta, o Dashboard lê o ACS na hora e mostra só Total, Online e Offline. Sinal, eventos e o gráfico aparecem depois da primeira coleta (até 15 minutos).
+</Aside>

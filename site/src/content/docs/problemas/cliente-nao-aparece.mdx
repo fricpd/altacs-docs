@@ -1,0 +1,17 @@
+---
+title: Cliente não aparece na ficha
+description: "Por que a ficha não mostra o nome, plano e situação do cliente: sem login PPPoE, login não encontrado no ERP, sem permissão ou ERP sem resposta."
+sidebar:
+  order: 7
+---
+
+O altacs acha o cliente no ERP pelo **login PPPoE** configurado no aparelho. O cartão **Cliente** da aba Resumo diz qual é o caso:
+
+| Mensagem | Causa | O que fazer |
+|---|---|---|
+| *Sem login PPPoE identificado* | O aparelho está em bridge ou com WAN em DHCP: a autenticação é feita em outro equipamento. | Nada no altacs. Procure o cliente pelo serial no ERP. |
+| *Login X não encontrado no ERP* | O login do aparelho não existe no ERP: erro de digitação na instalação, login antigo ou uso fora do contrato. | Corrija o login no aparelho ([Trocar login PPPoE](/ficha-do-cpe/internet-e-rede-local/#trocar-o-login-pppoe)) ou no ERP. A [Higienização](/operacao/higienizacao/) lista todos os casos. |
+| *Seu usuário não tem permissão para ver os dados do cliente* | Falta a permissão *Ver dados do cliente (ERP)*. | Peça a um administrador. |
+| *Não foi possível consultar o ERP* | O altacs não alcançou o banco do ERP. | Fale com o suporte. |
+
+O mesmo vale para o **Mapa**: o ponto do cliente vem das coordenadas do endereço no ERP. Cliente sem coordenada no ERP aparece só na lista abaixo do mapa.

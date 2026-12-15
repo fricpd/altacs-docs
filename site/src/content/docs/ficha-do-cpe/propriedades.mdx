@@ -1,0 +1,38 @@
+---
+title: Propriedades
+description: "A árvore completa de parâmetros do aparelho, a busca, as senhas ocultas e como gravar um valor em qualquer parâmetro gravável."
+sidebar:
+  order: 10
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" /> <Perfil tipo="admin" />
+
+A aba **Propriedades** mostra a **árvore de parâmetros**: todos os valores que o aparelho informou ao ACS na última leitura, no formato TR-069 (por exemplo `InternetGatewayDevice.DeviceInfo.SoftwareVersion`). O ✎ marca os parâmetros graváveis.
+
+- **Pesquisar caminho ou valor…** filtra a árvore (até 300 resultados).
+- Senhas aparecem como *•••••• oculto pelo painel*. A ocultação é feita no servidor: nem o código da página traz o valor.
+- Clique numa linha para ver o painel **Parâmetro selecionado**: caminho, tipo, se é gravável, quando foi lido e o valor atual.
+- **Ler do CPE** relê o parâmetro (ou o ramo) selecionado.
+
+## Gravar um valor
+
+<Perfil tipo="admin" /> permissão *Gravar parâmetro pela árvore*
+
+É a ferramenta para ajustes que não têm tela própria. Valor errado pode deixar o cliente sem internet: use com cuidado e prefira as telas da aba Conectividade, que conferem o aparelho e guardam a configuração protegida.
+
+<Steps>
+1. Selecione o parâmetro na árvore.
+2. Em **Novo valor**, digite o valor. Para verdadeiro/falso, use `true` ou `false` (também aceita `1`/`0`, `sim`/`não`, `ligado`/`desligado`).
+3. Clique em **Gravar valor** e confirme.
+</Steps>
+
+A resposta é *Gravado no CPE.* ou *Na fila: o CPE grava no próximo contato.* A página recarrega sozinha.
+
+O altacs confere o tipo (inteiro, inteiro sem sinal, texto até 1024 caracteres), se o parâmetro existe e se é gravável.
+
+<Aside type="danger" title="Parâmetros bloqueados">
+Endereço, usuário e senha que ligam o aparelho ao ACS não podem ser gravados por aqui: um valor errado tira o aparelho do altacs para sempre (só com visita técnica). A mensagem é *Este parâmetro liga o CPE ao ACS*.
+</Aside>

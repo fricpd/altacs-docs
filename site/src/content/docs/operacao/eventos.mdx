@@ -1,0 +1,63 @@
+---
+title: Eventos
+description: "Quedas, reinícios, resets de fábrica, sinal ruim ou caindo, trocas de firmware e quedas em massa do parque, com gráfico por dia, listas de atenção e exportação."
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" />
+
+Menu **Eventos**. A cada coleta, o altacs compara cada CPE com a coleta anterior e registra o que mudou. Abrir a tela zera o contador azul do menu.
+
+Escolha o período no topo: **24 h**, **7 dias**, **30 dias** ou **90 dias**.
+
+## Os tipos de evento
+
+| Evento | Quando é registrado |
+|---|---|
+| **Queda** (ficou offline) | O CPE parou de fazer contato no prazo dele. |
+| **Voltou a informar** | Fez contato de novo. |
+| **Reinício** | O tempo ligado do aparelho zerou. Regravações de perfil pela OLT, sem desligar o aparelho, não contam. |
+| **Reset de fábrica** | O aparelho voltou às configurações de fábrica ou foi reconfigurado do zero. |
+| **Sinal ficou ruim** | O RX cruzou -27 dBm para baixo. |
+| **Sinal normalizado** | O RX voltou para acima de -25 dBm (a diferença evita avisos indo e voltando). |
+| **Sinal começou a cair** | Tendência de queda nos últimos 7 dias (abaixo). |
+| **Troca de firmware** | Versão antiga → nova. |
+| **Config. reaplicada** | O altacs reaplicou a configuração protegida depois de um reset. |
+
+Os cartões do topo contam cada tipo; clique para filtrar a lista.
+
+## Quedas em massa
+
+Quando **5 ou mais** CPEs caem entre duas coletas, é fibra rompida, energia ou OLT. O quadro mostra as 4 últimas com a situação:
+
+- **Em aberto**: nenhum voltou.
+- **Parcial**: alguns voltaram.
+- **Normalizada**: todos voltaram.
+
+**ver no mapa** mostra a região afetada.
+
+## Listas de atenção
+
+- **Caem ou reiniciam com frequência**: 3 ou mais quedas, reinícios ou resets no período. Os 20 principais.
+- **Sinal óptico ruim agora**: RX abaixo de -27 dBm na última coleta. Os 20 piores.
+- **Sinal caindo**: piora consistente nos últimos 7 dias, com a queda em dB e o RX atual.
+
+Clique num CPE para abrir o histórico dele.
+
+### Como o altacs decide que o sinal está caindo
+
+Pelas médias diárias de RX: pelo menos 4 dias com leitura, o último dia 2 dB ou mais abaixo do primeiro, uma descida de pelo menos 0,25 dB por dia, e o sinal ainda acima de -27 dBm (abaixo disso já é *sinal ruim*). O CPE sai da lista quando a queda fica menor que 1 dB.
+
+## Todos os eventos
+
+A lista completa, com filtro por **Evento** e busca por serial, login PPPoE ou ID do CPE. Colunas: quando, evento, CPE, cliente e detalhe. 100 por página. Quedas que fizeram parte de uma queda em massa aparecem como *Queda em massa (N CPEs)*.
+
+**Exportar CSV** respeita o filtro (até 50 mil linhas).
+
+<Aside type="note">
+Se a tela disser que a coleta está desligada, nada novo será registrado até ela voltar. Fale com o suporte.
+</Aside>

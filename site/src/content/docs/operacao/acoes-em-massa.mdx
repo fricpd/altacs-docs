@@ -1,0 +1,69 @@
+---
+title: Ações em massa
+description: "Reiniciar, atualizar firmware, varrer Wi-Fi, trocar canal, desligar Telnet e SSH, trocar senhas e etiquetar muitos CPEs de uma vez, com ritmo, pausa, cancelamento e repetição das falhas."
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="operador" /> <Perfil tipo="admin" />
+
+Menu **Ações em massa**. Aplica uma ação em muitos CPEs, no ritmo que você escolher, e acompanha aparelho por aparelho.
+
+## As ações
+
+| Ação | Permissão | O que faz |
+|---|---|---|
+| **Atualizar todos os parâmetros** | atualizar e etiquetas | Relê tudo de cada aparelho. |
+| **Atualizar hosts conectados** / **Atualizar Wi-Fi** | atualizar e etiquetas | Relê só essa parte. |
+| **Varrer redes Wi-Fi vizinhas** | atualizar e etiquetas | Cada aparelho varre o ar; o resultado vai para o [Plano de Wi-Fi](/operacao/plano-de-wi-fi/). |
+| **Trocar para o canal recomendado** | atualizar e etiquetas | Aplica o canal do Plano de Wi-Fi, refazendo a conta na hora. |
+| **Desligar Telnet e SSH** | atualizar e etiquetas | Fecha a linha de comando do aparelho. O cliente não percebe. |
+| **Trocar a senha de uma conta** | atualizar e etiquetas | Cada aparelho recebe uma senha forte **diferente**, guardada cifrada (veja na ficha, em [Gerenciamento e senhas](/ficha-do-cpe/gerenciamento-e-senhas/)). |
+| **Adicionar etiqueta** / **Remover etiqueta** | atualizar e etiquetas | Aplicadas na hora. |
+| **Reiniciar** | reiniciar e firmware | Os clientes ficam alguns minutos sem internet. |
+| **Enviar arquivo** | reiniciar e firmware | Firmware ou configuração da tela [Arquivos](/operacao/arquivos/). |
+
+A tela só oferece as ações que você pode executar.
+
+## Criar uma operação
+
+<Steps>
+1. **Quais CPEs**: filtre por **Modelo**, **Firmware**, **Etiqueta** e **Situação** (todos, só online, só offline), ou cole uma lista (serial, login PPPoE ou ID, um por linha). Clique em **Ver CPEs**.
+2. **Conferir**: veja quantos entraram e quantos ficaram de fora. CPEs sem contato há mais de 2 dias ficam de fora (a tarefa só acumularia na fila). Limite de 5.000 CPEs por operação: acima disso, divida por modelo ou etiqueta.
+3. **O que fazer**: escolha a **Ação** e os campos dela (arquivo, etiqueta ou conta), o **Ritmo** (10, 30, 60 ou 120 CPEs por minuto; a tela estima a duração) e se quer **Acordar cada CPE na hora**.
+4. Clique em **Aplicar em N CPEs** e confirme. Em **Reiniciar** e **Enviar arquivo**, digite a quantidade de CPEs para confirmar.
+</Steps>
+
+Se o parque mudou entre a conferência e o envio, o altacs recusa e pede para conferir de novo.
+
+Também dá para chegar aqui com a lista pronta, pelo [Mapa](/operacao/mapa/) (**Ação em massa com estes**) ou pelo [Plano de Wi-Fi](/operacao/plano-de-wi-fi/).
+
+### Acordar cada CPE na hora?
+
+- **Desligado** (padrão): cada CPE executa no próximo contato dele. Espalha a carga e funciona atrás de CGNAT. Conte de 5 a 10 minutos para aparelhos com contato a cada 5 minutos.
+- **Ligado**: o altacs tenta conexão imediata com cada CPE. É mais rápido, mas concentra a carga.
+
+<Aside type="danger" title="Firmware em massa">
+Firmware interrompido pode inutilizar o CPE. Se a versão ainda não foi testada, comece por um **grupo-piloto** marcado com uma etiqueta, aplique de madrugada e só depois estenda ao resto do modelo.
+</Aside>
+
+## Acompanhar
+
+A coluna da direita mostra a operação **Em andamento** (barra de progresso, quantos aplicaram, estão na fila e falharam) e as **Operações recentes**. **Acompanhar** abre o detalhe:
+
+- Cada CPE passa por **Na fila** → **Aguardando o CPE** → **Aplicado**, **Falhou** ou **Cancelado**, com o detalhe (*concluída na hora*, *concluída no CPE*, *o aparelho não tem a conta X*, *já estavam desligados*…).
+- Os contadores filtram a lista. A tela se atualiza sozinha.
+- **Exportar CSV** baixa o resultado por CPE.
+
+Um CPE que nunca faz contato fica em *Aguardando o CPE* enquanto a operação existir: cancele para encerrar.
+
+## Pausar, cancelar, repetir
+
+- **Pausar**: para de enviar novos. O que já está na fila do ACS segue. **Retomar** continua no mesmo ritmo.
+- **Cancelar**: tira da fila do ACS o que ainda não foi executado. O que já foi aplicado não é desfeito.
+- **Repetir as N falhas** (com a operação encerrada): cria uma operação nova só com os CPEs que falharam, no mesmo ritmo.
+
+Toda operação fica na auditoria (quem criou, ação, quantidade e critério), assim como pausar, retomar e cancelar. O sino avisa quando termina.

@@ -1,0 +1,85 @@
+---
+title: Internet e rede local
+description: "Conexões WAN e troca do login PPPoE, LAN e servidor DHCP, redirecionamento de portas e DMZ, e o que muda quando o cliente está atrás de CGNAT."
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="operador" /> <Perfil tipo="admin" />
+
+Tudo fica na aba **Conectividade**, nos itens **WAN**, **LAN** e **Redirecionamento**. Em várias seções há o botão **Ler do CPE**, que pede ao aparelho só aquele pedaço de configuração, sem a leitura completa.
+
+## WAN
+
+**Conexões de internet** lista um cartão por conexão (PPP ou IP) que o aparelho informa: IPv4, usuário, status, o selo **principal** na conexão usada pelo cliente e os detalhes (máscara, gateway, DNS, serviços, IPv6 e prefixo, VLAN, MTU, **Conectada há** e MAC).
+
+É comum um aparelho ter duas ou mais conexões: a de internet do cliente e uma de **gerência** (usada só para falar com o ACS, às vezes chamada TR069). O altacs identifica a principal pelo nome e pelo tipo de IP.
+
+### Trocar o login PPPoE
+
+<Perfil tipo="admin" /> permissão *Trocar o login PPPoE*
+
+Útil para corrigir login digitado errado na instalação ou migrar o cliente de contrato sem visita.
+
+<Steps>
+1. No cartão da conexão de internet, abra **Trocar login PPPoE**.
+2. Preencha **novo login** e **repita o login**. A senha é opcional: em branco, mantém a atual.
+3. Clique em **Gravar no aparelho** e confirme. O cliente reconecta com o login novo.
+</Steps>
+
+- Login com até 64 caracteres: letras, números, `.`, `-`, `_` e `@`.
+- Senha com até 64 caracteres, sem aspas nem barra invertida.
+- A opção não aparece em conexões só de gerência nem quando o aparelho não deixa gravar. Alguns aparelhos deixam trocar o login, mas não a senha.
+
+<Aside type="caution">
+Login errado deixa o cliente sem internet até corrigir. Como o ACS fala com o aparelho pela conexão de gerência, dá para desfazer daqui mesmo. A auditoria registra o login antigo e o novo; da senha, só que foi trocada.
+</Aside>
+
+## LAN
+
+**Rede local** mostra o servidor DHCP (estado, gateway, faixa de IPs, máscara, tempo de concessão), o IP da LAN, o DNS entregue aos aparelhos da casa e, quando o aparelho informa, o IPv6 da LAN.
+
+A tabela **Concessões** lista quem recebeu IP do aparelho na última leitura dos hosts: dispositivo, IP, MAC, origem (cabo e porta, ou Wi-Fi e rede) e quando a concessão expira.
+
+### Editar LAN e DHCP
+
+<Perfil tipo="operador" /> permissão *Redirecionar portas, DMZ e LAN*
+
+<Steps>
+1. Clique em **Editar LAN e DHCP**.
+2. Ajuste **IP do aparelho na LAN**, **Máscara**, **Servidor DHCP ligado**, **Faixa — primeiro IP**, **Faixa — último IP**, **Concessão (segundos)** e **DNS entregue** (até 3, separados por vírgula; vazio entrega o próprio aparelho).
+3. Confirme. Só é gravado o que mudou.
+</Steps>
+
+Regras: o IP da LAN precisa ser IPv4 privado; máscara entre /8 e /30; a faixa precisa estar dentro da rede, na ordem certa, e não pode conter o IP do aparelho; concessão entre 60 segundos e 7 dias.
+
+<Aside type="note">
+Os aparelhos da casa só pegam o endereço novo quando renovarem a concessão (ou ao reiniciar o Wi-Fi). Regras de redirecionamento que apontam para a rede antiga param de funcionar.
+</Aside>
+
+## Redirecionamento de portas e DMZ
+
+<Perfil tipo="operador" /> permissão *Redirecionar portas, DMZ e LAN*
+
+A tabela mostra as regras do aparelho: estado (ativa/inativa), nome, protocolo, porta externa e destino na LAN. Cada linha tem **Desligar/Ligar** e **Excluir**.
+
+### Criar uma regra
+
+<Steps>
+1. Em **Nova regra**, informe **Nome** (até 32 caracteres, ex.: `câmera`, `DVR`), **Porta externa**, **IP na casa**, **Porta interna** e **Protocolo** (TCP, UDP ou *TCP e UDP*, que cria duas regras).
+2. Se o aparelho tiver mais de uma conexão, escolha a conexão.
+3. Clique em **Criar regra**.
+</Steps>
+
+Portas de 1 a 65535; o destino precisa ser um IP da rede da casa (o da câmera ou do DVR).
+
+### DMZ
+
+Manda **todo** o tráfego que chega de fora para um único aparelho da casa. Use só para quem precisa (servidor de jogo, central de alarme) e desligue depois. Informe o **IP do aparelho na casa** e clique em **Ligar DMZ**.
+
+<Aside type="caution" title="CGNAT">
+Se o cliente está atrás de CGNAT ou com IP privado, a ficha avisa: redirecionamento e DMZ **não** fazem as portas chegarem de fora. Quando o cliente reclama que a câmera não abre no celular, a causa é o CGNAT, não a regra. A solução é IP público (ou IPv6) para esse cliente.
+</Aside>

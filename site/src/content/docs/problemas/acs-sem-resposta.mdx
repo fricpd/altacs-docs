@@ -1,0 +1,31 @@
+---
+title: ACS sem resposta ou coleta parada
+description: "O que significa a faixa vermelha no topo das telas, os motivos mais comuns e o que fazer."
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+A faixa vermelha no topo de todas as telas aparece quando a coleta do servidor em uso não está bem:
+
+- **O ACS … não respondeu**: a última coleta deu erro.
+- **A coleta do ACS … está parada**: nenhuma coleta terminou em 2,5 intervalos (cerca de 37 minutos, com a coleta a cada 15).
+
+Enquanto isso, as telas mostram a **última coleta boa** (a faixa diz o horário), e ações e diagnósticos podem falhar.
+
+## O que fazer
+
+<Steps>
+1. Clique em **Tentar de novo**. Se aparecer *O ACS respondeu agora*, foi uma instabilidade: os números se atualizam na próxima coleta.
+2. Leia o motivo na faixa:
+   - *não respondeu em N s* ou *fora de alcance da rede do painel*: o servidor do ACS está fora do ar, sobrecarregado, ou o caminho de rede até ele caiu.
+   - *recusou a conexão* ou *endereço não encontrado*: o serviço do ACS está parado, ou o endereço cadastrado mudou.
+   - *recusou o usuário e a senha cadastrados*: a senha da API do ACS mudou. Um administrador atualiza em [Servidores ACS](/administracao/servidores-acs/).
+   - *falhou na conexão segura (certificado)*: o certificado do ACS venceu ou não confere.
+3. Se o problema é no servidor do ACS do seu provedor, acione quem administra esse servidor. Se não souber, fale com o suporte da Altarede Sistemas.
+</Steps>
+
+<Aside type="note">
+A faixa é por servidor. Se o seu provedor tem mais de um, trocar o servidor em uso no topo pode mostrar que só um deles está com problema.
+</Aside>

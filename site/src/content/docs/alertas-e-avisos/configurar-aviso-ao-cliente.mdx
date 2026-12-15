@@ -1,0 +1,49 @@
+---
+title: Configurar o aviso ao cliente
+description: "Parâmetros da empresa para o aviso ao cliente: canais, tempo para avisar, intervalo mínimo, validade, horário silencioso, templates do WhatsApp, bot do Telegram e textos."
+sidebar:
+  order: 4
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="admin" /> permissão *Configurar alertas*
+
+Em **Clientes avisados**, clique em **Configurar o aviso ao cliente**. Estes parâmetros valem para a empresa toda; alguns podem ser trocados cliente a cliente na ficha.
+
+## Parâmetros
+
+| Parâmetro | Padrão | O que faz |
+|---|---|---|
+| **Aviso ao cliente ligado** | desligado | Desligado, nada é enviado, nem para quem já está cadastrado. |
+| **Canais** | — | WhatsApp e/ou Telegram. |
+| **Avisar depois de N min sem comunicação** | 30 min (mínimo 15) | Evita avisar de reinício e queda curta. |
+| **No máximo 1 aviso de queda a cada N h por cliente** | 24 h | Evita avisar o dia todo o cliente que cai e volta. |
+| **Validade padrão do acompanhamento** | 24 h | 24 h, 3 dias, 7 dias, 30 dias ou sem prazo. |
+| **Avisar quando voltar** | — | Só para quem recebeu o aviso de queda. |
+| **Em queda em massa, mandar "instabilidade na rede"** | — | No lugar de "seu equipamento". |
+| **Horário silencioso** | 22h às 7h | No fim: **avisar o que ainda vale** (quem continua sem comunicação às 7h é avisado) ou **descartar**. |
+
+<Aside type="tip" title="Validade">
+Com a validade padrão de 24 horas, o acompanhamento ligado durante um atendimento sai sozinho no dia seguinte. Para clientes corporativos acompanhados sempre, escolha *sem prazo* na ficha.
+</Aside>
+
+## WhatsApp
+
+Usa o endereço e o token do Altchat cadastrados em [Configurar alertas](/alertas-e-avisos/configurar-alertas/#whatsapp-pelo-altchat).
+
+- **Conexão de envio (ID no Altchat)**: vazio usa a mesma dos alertas. Para o cliente, use o número oficial de atendimento.
+- **Templates da API oficial**: um para cada mensagem (*Equipamento sem comunicação*, *Instabilidade na rede*, *Conexão restabelecida*), cada um com 2 variáveis: `{{1}}` nome do cliente e `{{2}}` hora. Em branco, vai texto livre (conexão comum, QR Code). Exemplo de corpo: *O equipamento de internet de \{\{1\}\} está sem comunicação desde \{\{2\}\}. Se foi desligado, desconsidere.* O teste da ficha usa o template de "voltou".
+
+## Telegram
+
+Um bot próprio ou, vazio, o bot dos alertas. O cliente entra pelos links da ficha e sai com `/sair`.
+
+## Textos
+
+Para conexão comum e Telegram, use o texto padrão ou personalize cada mensagem. Variáveis: `{nome}`, `{hora}`, `{login}` e `{empresa}`; `*texto*` sai em negrito. O rodapé *Para não receber mais estes avisos, responda SAIR* é acrescentado sozinho nos avisos de queda.
+
+## Conferência no RADIUS
+
+A tela mostra se o altacs alcança o RADIUS do ERP (**ligada**, com o tempo de resposta, ou **indisponível**). Com ela ligada, cliente com a sessão PPPoE funcionando não é avisado à toa. Se estiver indisponível, fale com o suporte.
