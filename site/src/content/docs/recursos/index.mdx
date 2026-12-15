@@ -1,0 +1,49 @@
+---
+title: Onde o altacs dá retorno
+description: "Os recursos do altacs que mais trazem resultado para o provedor: menos visita técnica, menos ligação no suporte, menos cancelamento, base limpa e parque seguro."
+sidebar:
+  order: 0
+  label: Visão geral
+---
+
+import { Card, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
+
+Num provedor, o equipamento do cliente é onde a maior parte do dinheiro se perde sem aparecer no relatório. Uma visita para redigitar a senha do Wi-Fi depois de um reset. Uma hora de telefone tocando sem parar numa queda de fibra. Um cliente que cancela porque a internet "cai toda noite", quando o problema era o canal do Wi-Fi. Um login que navega sem existir no ERP.
+
+O altacs existe para fechar esses ralos. Os artigos desta seção mostram **onde** cada recurso devolve dinheiro e **como usar** no dia a dia.
+
+## Os cinco ralos
+
+| Onde o provedor perde | O que o altacs faz | Artigo |
+|---|---|---|
+| **Visita técnica** que não precisava | Mostra sinal, Wi-Fi, dispositivos e velocidade de dentro do aparelho, e corrige à distância. Depois de um reset, devolve o Wi-Fi sozinho. | [Resolver sem mandar técnico](/recursos/resolver-sem-visita/) |
+| **Ligações no suporte** | Avisa a equipe da queda antes do telefone tocar e avisa o próprio cliente pelo WhatsApp. O cliente resolve parte dos pedidos sozinho, pelo app ou pelo robô. | [Queda em massa](/recursos/queda-em-massa/), [Aviso ao cliente](/recursos/aviso-proativo/), [Autoatendimento](/recursos/autoatendimento/) |
+| **Cancelamento** por "internet ruim" | Acha a fibra degradando antes de o cliente perceber e arruma o Wi-Fi da casa, que é a causa de muita reclamação de lentidão. | [Fibra antes da reclamação](/recursos/sinal-optico-preventivo/), [Wi-Fi sem reclamação](/recursos/wifi-sem-reclamacao/) |
+| **Receita que vaza** | Encontra login navegando sem cadastro no ERP, logins duplicados e clientes ativos sem equipamento gerenciado. | [Base limpa](/recursos/base-limpa/) |
+| **Risco de segurança** | Fecha Telnet e SSH, troca as senhas de fábrica por senhas únicas e atualiza firmware em lote, com registro de tudo. | [Segurança em escala](/recursos/seguranca-em-escala/) |
+
+## Como saber se está funcionando
+
+O retorno aparece no próprio painel. Combine com o que você já mede no suporte:
+
+- **Visitas evitadas**: na [Auditoria](/administracao/auditoria/), conte reinícios, alterações de Wi-Fi e de canal feitos à distância. Cada um é um atendimento que poderia ter virado visita. Multiplique pelo custo médio de uma visita do seu provedor.
+- **Quedas resolvidas antes da reclamação**: em [Eventos](/operacao/eventos/), compare os alertas de sinal com os chamados abertos pelos mesmos clientes.
+- **Disponibilidade do parque**: o [Dashboard](/operacao/dashboard/) mostra a disponibilidade média e os CPEs offline por coleta. Acompanhe mês a mês.
+- **Atendimentos que o cliente resolveu sozinho**: o [registro de chamadas da API](/integracoes/tokens-e-registro/#registro-de-chamadas) conta cada troca de Wi-Fi e reinício feitos pelo app ou pelo robô.
+
+<Aside type="tip" title="Comece pelo que dói mais">
+Não precisa ligar tudo de uma vez. Se o suporte vive lotado, comece pelos [alertas de queda em massa](/recursos/queda-em-massa/) e pela [ficha do CPE no atendimento](/recursos/resolver-sem-visita/). Se o problema é cancelamento, comece pelo [sinal óptico](/recursos/sinal-optico-preventivo/) e pelo [Wi-Fi](/recursos/wifi-sem-reclamacao/).
+</Aside>
+
+## Os artigos
+
+<CardGrid>
+	<LinkCard title="Resolver sem mandar técnico" description="Roteiro de atendimento pela ficha do CPE e proteção do Wi-Fi contra reset." href="/recursos/resolver-sem-visita/" />
+	<LinkCard title="Consertar a fibra antes da reclamação" description="Sinal ruim, sinal caindo e o mapa para agrupar as visitas." href="/recursos/sinal-optico-preventivo/" />
+	<LinkCard title="Queda em massa: saber primeiro" description="Alerta crítico, mapa da queda e aviso aos clientes afetados." href="/recursos/queda-em-massa/" />
+	<LinkCard title="Wi-Fi sem reclamação de lentidão" description="Teste de velocidade no aparelho, sinal dos dispositivos e plano de canal." href="/recursos/wifi-sem-reclamacao/" />
+	<LinkCard title="Aviso ao cliente" description="O cliente fica sabendo da queda antes de ligar." href="/recursos/aviso-proativo/" />
+	<LinkCard title="Base limpa" description="Login sem cadastro, duplicados e clientes sem equipamento gerenciado." href="/recursos/base-limpa/" />
+	<LinkCard title="Segurança em escala" description="Telnet, SSH, senhas de fábrica e firmware em lote." href="/recursos/seguranca-em-escala/" />
+	<LinkCard title="Autoatendimento pela API" description="O cliente troca o Wi-Fi e reinicia sozinho pelo app ou pelo robô." href="/recursos/autoatendimento/" />
+</CardGrid>

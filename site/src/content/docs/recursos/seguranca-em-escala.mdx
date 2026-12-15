@@ -1,0 +1,49 @@
+---
+title: Segurança em escala
+description: "Fechar Telnet e SSH, trocar as senhas de fábrica por senhas únicas e atualizar firmware no parque inteiro, com ritmo, grupo-piloto e registro de tudo."
+sidebar:
+  order: 7
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="operador" /> <Perfil tipo="admin" />
+
+**O problema:** muitos aparelhos saem de fábrica com a linha de comando (Telnet e SSH) ligada e com contas de acesso que têm senha padrão, igual em milhares de unidades. Um aparelho assim é porta aberta: alguém de dentro da casa, ou de fora se a gerência estiver exposta, muda a configuração, desvia o tráfego ou coloca o aparelho numa rede de ataques. Corrigir um por um, com técnico, é inviável.
+
+**O que o altacs faz:** as [Ações em massa](/operacao/acoes-em-massa/) aplicam a correção no parque inteiro, no ritmo que você escolher, aparelho por aparelho, com o resultado de cada um. O cliente não percebe.
+
+![Gerenciamento web: Telnet, SSH e contas do aparelho](../../../assets/telas/ficha-gerenciamento.png)
+
+## Três correções que valem para todo provedor
+
+| Ação em massa | O que resolve |
+|---|---|
+| **Desligar Telnet e SSH** | Fecha a linha de comando do aparelho. Nada muda para o cliente. |
+| **Trocar a senha de uma conta** | Cada aparelho recebe uma senha forte **diferente**, guardada cifrada no altacs. Quem tiver permissão vê a senha na ficha quando precisar, e cada consulta fica registrada. |
+| **Enviar arquivo** (firmware) | Atualiza o aparelho para a versão que corrige falhas conhecidas. |
+
+## Como fazer
+
+<Steps>
+1. **Veja o tamanho do problema.** Na ficha de um aparelho, **Conectividade → Gerenciamento web** mostra se Telnet e SSH estão ligados e quais contas vêm de fábrica.
+2. **Comece por um grupo-piloto.** Em **Ações em massa**, filtre por modelo, aplique a uma etiqueta com poucos clientes e confira o resultado.
+3. **Estenda ao modelo inteiro.** Filtre por **Modelo** e **Firmware**, escolha o ritmo e acompanhe na tela: cada aparelho passa por *na fila*, *aguardando o CPE* e *aplicado* ou *falhou*.
+4. **Repita as falhas.** Com a operação encerrada, **Repetir as N falhas** cria uma nova operação só com os aparelhos que falharam.
+</Steps>
+
+![Ações em massa: escolha dos CPEs e operações recentes](../../../assets/telas/acoes-em-massa.png)
+
+<Aside type="danger" title="Firmware: piloto primeiro, sempre">
+Firmware interrompido pode inutilizar o aparelho, e aí a visita é certa. Teste a versão num grupo-piloto, aplique de madrugada e só depois estenda. Reiniciar e enviar arquivo em massa pedem que você digite a quantidade de CPEs para confirmar.
+</Aside>
+
+## Quem pode fazer o quê
+
+As ações em massa que derrubam o cliente (reiniciar e enviar firmware) têm permissão própria. Dê a quem decide, e deixe as demais (Wi-Fi, etiquetas, Telnet e SSH, senhas) com a operação. Veja [Perfis e permissões](/comece-aqui/perfis-e-permissoes/). Tudo fica na [Auditoria](/administracao/auditoria/): quem criou, quando e em quantos aparelhos.
+
+## Como medir
+
+- Em **Ações em massa**, cada operação mostra quantos aplicaram e quantos falharam. O objetivo é chegar a zero aparelhos com Telnet ou SSH ligados e com a senha de fábrica.
+- Na [Lista de CPEs](/operacao/lista-de-cpes/), filtre por **Firmware** para ver quantos ainda estão na versão antiga.

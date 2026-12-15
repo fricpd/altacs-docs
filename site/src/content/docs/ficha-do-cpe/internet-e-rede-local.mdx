@@ -16,6 +16,8 @@ Tudo fica na aba **Conectividade**, nos itens **WAN**, **LAN** e **Redirecioname
 
 **Conexões de internet** lista um cartão por conexão (PPP ou IP) que o aparelho informa: IPv4, usuário, status, o selo **principal** na conexão usada pelo cliente e os detalhes (máscara, gateway, DNS, serviços, IPv6 e prefixo, VLAN, MTU, **Conectada há** e MAC).
 
+![Conexões de internet (WAN) do CPE](../../../assets/telas/ficha-internet.png)
+
 É comum um aparelho ter duas ou mais conexões: a de internet do cliente e uma de **gerência** (usada só para falar com o ACS, às vezes chamada TR069). O altacs identifica a principal pelo nome e pelo tipo de IP.
 
 ### Trocar o login PPPoE
@@ -42,6 +44,8 @@ Login errado deixa o cliente sem internet até corrigir. Como o ACS fala com o a
 
 **Rede local** mostra o servidor DHCP (estado, gateway, faixa de IPs, máscara, tempo de concessão), o IP da LAN, o DNS entregue aos aparelhos da casa e, quando o aparelho informa, o IPv6 da LAN.
 
+![Rede local: servidor DHCP e concessões](../../../assets/telas/ficha-lan.png)
+
 A tabela **Concessões** lista quem recebeu IP do aparelho na última leitura dos hosts: dispositivo, IP, MAC, origem (cabo e porta, ou Wi-Fi e rede) e quando a concessão expira.
 
 ### Editar LAN e DHCP
@@ -63,6 +67,8 @@ Os aparelhos da casa só pegam o endereço novo quando renovarem a concessão (o
 ## Redirecionamento de portas e DMZ
 
 <Perfil tipo="operador" /> permissão *Redirecionar portas, DMZ e LAN*
+
+![Redirecionamento de portas do CPE](../../../assets/telas/ficha-nat.png)
 
 A tabela mostra as regras do aparelho: estado (ativa/inativa), nome, protocolo, porta externa e destino na LAN. Cada linha tem **Desligar/Ligar** e **Excluir**.
 

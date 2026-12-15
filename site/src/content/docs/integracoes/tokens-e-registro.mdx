@@ -28,6 +28,8 @@ O token aparece **uma única vez**. O altacs guarda só uma impressão dele, que
 
 Nome, permissões, o começo do token, **Chamadas 24 h** (com quantas deram erro; o número abre o registro filtrado), último uso (quando e de qual IP) e ações:
 
+![Tela API com a lista de tokens](../../../assets/telas/api-tokens.png)
+
 - **Editar**: muda o nome e as permissões, sem trocar o token. Vale na próxima chamada.
 - **Revogar**: quem usa o token para de funcionar **na hora**. Não há como reativar.
 
@@ -36,6 +38,8 @@ O painel **Como chamar** traz um exemplo pronto com `curl`.
 ## Registro de chamadas
 
 <Perfil tipo="admin" /> permissão *Tokens da API* ou *Ver a auditoria*
+
+![Registro de chamadas da API](../../../assets/telas/api-registro.png)
 
 Aba **Registro de chamadas**. **Toda** chamada fica registrada: consultas, gravações e recusas (token inválido, sem permissão, CPE não encontrado). O corpo da chamada não é guardado, porque na troca de Wi-Fi ele traz a senha. Retenção de 90 dias.
 

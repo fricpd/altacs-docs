@@ -1,0 +1,65 @@
+---
+title: Resolver sem mandar técnico
+description: "Roteiro de atendimento pela ficha do CPE: em poucos minutos o atendente vê sinal, Wi-Fi, dispositivos e velocidade, corrige à distância e só manda técnico quando o problema é físico."
+sidebar:
+  order: 1
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" /> <Perfil tipo="operador" />
+
+**O problema:** sem enxergar o equipamento, o atendente pede ao cliente para "desligar e ligar o roteador", e quando isso não resolve abre uma visita. Muitas dessas visitas terminam com o técnico trocando o canal do Wi-Fi, redigitando uma senha ou explicando que o celular está longe do roteador.
+
+**O que o altacs faz:** a [ficha do CPE](/ficha-do-cpe/) mostra, de dentro do aparelho, tudo o que o técnico veria na casa. O atendente separa em poucos minutos o que se resolve por telefone do que precisa de alguém na rua.
+
+![Aba Resumo da ficha do CPE](../../../assets/telas/ficha-resumo.png)
+
+## O roteiro do atendimento
+
+<Steps>
+1. **Ache o cliente.** Em [CPEs](/operacao/lista-de-cpes/), busque pelo nome, login PPPoE, serial, IP ou nome da rede Wi-Fi. A ficha abre com o nome do cliente, o plano e a situação no ERP.
+
+2. **O aparelho está falando com o ACS?** No topo da ficha, veja **Online** ou **Offline** e há quanto tempo foi o último contato. Offline há muito tempo, com sinal bom antes da queda, costuma ser energia ou aparelho desligado: peça ao cliente para conferir a tomada antes de qualquer coisa.
+
+3. **A fibra está boa?** No cartão **Sinal óptico** da aba Resumo, a régua mostra a faixa (ideal, no limite, ruim). Abaixo de -27 dBm, ou caindo semana a semana, o problema é físico: **essa é a visita que vale a pena**. Veja [Consertar a fibra antes da reclamação](/recursos/sinal-optico-preventivo/).
+
+4. **A internet chega no aparelho?** Na aba **Diagnósticos**, rode o **teste de velocidade**. Ele mede do aparelho até o servidor de teste, sem o Wi-Fi da casa no meio, e compara com o plano do ERP. Verde (80% do plano ou mais) prova que o acesso está entregue.
+
+5. **O problema é o Wi-Fi?** Em **Conectividade → Hosts conectados**, veja o sinal de cada dispositivo. Abaixo de -75 dBm o dispositivo sofre, por melhor que seja o plano. Em **Diagnósticos**, a varredura de redes vizinhas diz se vale trocar o canal. Veja [Wi-Fi sem reclamação de lentidão](/recursos/wifi-sem-reclamacao/).
+
+6. **Corrija à distância.** Troque nome e senha do Wi-Fi, mude o canal ou **Reinicie** com o motivo registrado. A ficha avisa se a alteração foi aplicada na hora ou se ficou na fila para o próximo contato do aparelho.
+</Steps>
+
+![Aba Diagnósticos: ping, redes vizinhas e canal recomendado](../../../assets/telas/ficha-diagnosticos.png)
+
+## Quando mandar técnico
+
+| O que a ficha mostra | Causa provável | Ação |
+|---|---|---|
+| Sinal abaixo de -27 dBm, ou caindo há dias | Fibra, conector ou emenda | Visita, com o histórico do sinal em mãos |
+| Offline, vários vizinhos offline juntos | Caixa, cabo ou OLT | Equipe de rede, não visita na casa. Veja [Queda em massa](/recursos/queda-em-massa/) |
+| Online, teste de velocidade verde, dispositivos com sinal ruim | Cobertura do Wi-Fi | Orientar o cliente ou oferecer ponto de acesso extra ou mesh |
+| Online, teste de velocidade baixo, sinal óptico bom | Rede do provedor ou aparelho | Equipe de rede; se persistir, troca do aparelho |
+| Reinicia sozinho várias vezes na semana | Energia ou aparelho com defeito | Visita para trocar a fonte ou o aparelho |
+
+## Reset de fábrica sem visita
+
+Quando o cliente aperta o botão de reset, o aparelho volta ao Wi-Fi de fábrica e ninguém em casa sabe a senha nova. É uma das visitas mais comuns e mais evitáveis.
+
+Na ficha, em **Conectividade → Interfaces Wi-Fi**, clique em **Proteger configuração**. O altacs guarda nome e senha do Wi-Fi e, se o aparelho for resetado, **reaplica sozinho** na coleta seguinte. O cliente volta a navegar sem ligar para ninguém. Detalhes em [Proteção contra reset](/ficha-do-cpe/wi-fi/#proteção-contra-reset).
+
+<Aside type="tip" title="Proteja na instalação">
+Inclua **Proteger configuração** no roteiro de instalação e de troca de aparelho. Quem proteger só depois do primeiro reset já perdeu a visita.
+</Aside>
+
+## Venda que nasce no atendimento
+
+O gráfico **Sinal dos dispositivos** e o teste de velocidade dão ao atendente um argumento concreto: "o seu plano chega inteiro no roteador; o quarto é que está longe dele". É a hora de oferecer um ponto de acesso extra ou mesh, em vez de um técnico para "ver a internet" ou um upgrade de plano que não vai resolver.
+
+## Como medir
+
+- Na [Auditoria](/administracao/auditoria/), filtre por **Reboot solicitado**, **Alteração de Wi-Fi** e **Canal Wi-Fi alterado**: cada linha é um atendimento resolvido à distância.
+- Em [Eventos](/operacao/eventos/), o contador **Config. reaplicada** mostra quantos resets foram desfeitos sem visita.
+- Compare com o número de visitas do mês anterior ao uso da ficha no atendimento.

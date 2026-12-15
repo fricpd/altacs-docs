@@ -1,0 +1,56 @@
+---
+title: Wi-Fi sem reclamação de lentidão
+description: "Grande parte das reclamações de lentidão está no Wi-Fi da casa. Como provar que o plano chega inteiro, achar o dispositivo com sinal fraco e trocar o canal do parque inteiro pelo plano de Wi-Fi."
+sidebar:
+  order: 4
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" /> <Perfil tipo="operador" />
+
+**O problema:** "a internet está lenta" é uma das reclamações mais comuns, e muitas vezes a fibra e o plano estão perfeitos. O que atrapalha é o Wi-Fi: o roteador no mesmo canal de cinco vizinhos, o celular dois cômodos longe, a TV ligada no 2,4 GHz. Sem enxergar isso, o provedor troca o aparelho, manda técnico ou dá desconto, e a reclamação volta.
+
+**O que o altacs faz:** mostra, de dentro do aparelho, se a velocidade chega, como está o sinal de cada dispositivo da casa e quais redes vizinhas disputam o mesmo canal. E troca o canal à distância, de um cliente ou do parque inteiro.
+
+## Um cliente reclamando
+
+<Steps>
+1. **Prove o plano.** Na ficha, aba **Diagnósticos**, rode o **teste de velocidade (download)**. O resultado sai comparado com o plano do ERP. Verde quer dizer que o acesso entrega o contratado até o roteador.
+
+2. **Ache o dispositivo que sofre.** Em **Conectividade → Hosts conectados**, cada aparelho da casa aparece com o sinal. Abaixo de -75 dBm o dispositivo sofre: quedas, vídeo travando, chamada cortando.
+
+3. **Veja o ar.** Em **Diagnósticos**, rode **Wi-Fi — redes vizinhas**. O quadro **Canal recomendado para este CPE** diz, por banda, se vale trocar e para qual canal.
+
+4. **Corrija.** **Usar canal N** troca na hora (o Wi-Fi da casa cai por alguns segundos). Se o problema é distância, oriente o cliente a usar a rede de 5 GHz perto do roteador, ou ofereça um ponto de acesso extra.
+</Steps>
+
+![Hosts conectados: sinal dos dispositivos e conexões Wi-Fi](../../../assets/telas/ficha-hosts.png)
+
+## O parque inteiro
+
+O [Plano de Wi-Fi](/operacao/plano-de-wi-fi/) faz a mesma conta para todos os clientes de uma vez.
+
+<Steps>
+1. Em **Plano de Wi-Fi**, clique em **Varrer em massa**. Cada aparelho varre o ar no próximo contato (atrás de CGNAT, leva de 15 a 20 minutos).
+2. Os quadros **Seus CPEs em 2,4 GHz** e **em 5 GHz** mostram como o parque está distribuído. Em 2,4 GHz, só os canais 1, 6 e 11 não se sobrepõem.
+3. **Vale trocar o canal** lista os clientes que ganham com a troca, com a interferência de hoje e a do canal recomendado.
+4. **Aplicar** troca um cliente; **Aplicar em massa** troca todos os da lista, no ritmo das [Ações em massa](/operacao/acoes-em-massa/).
+</Steps>
+
+![Plano de canal Wi-Fi: canais do parque e CPEs que ganham com a troca](../../../assets/telas/plano-wifi.png)
+
+<Aside type="tip" title="De madrugada">
+Trocar o canal derruba o Wi-Fi da casa por alguns segundos. Em massa, prefira aplicar fora do horário de pico.
+</Aside>
+
+## O que dizer ao cliente
+
+Com os números na tela, a conversa muda. Em vez de "vamos mandar um técnico", o atendente diz: "a sua internet chega com 290 Mega no roteador; o celular do quarto está pegando um sinal fraco. Já troquei o canal do seu Wi-Fi, e se o quarto continuar ruim, temos um ponto de acesso que resolve". É o atendimento que evita a visita, evita o cancelamento e pode virar venda.
+
+## Como medir
+
+- Na [Auditoria](/administracao/auditoria/), conte as linhas **Canal Wi-Fi alterado**: cada troca feita é uma reclamação tratada sem visita.
+- No [Plano de Wi-Fi](/operacao/plano-de-wi-fi/), acompanhe quantos clientes ainda aparecem em **Vale trocar o canal** depois de cada rodada.
+- Compare as reclamações de lentidão dos clientes que tiveram o canal trocado, no mês anterior e no seguinte.

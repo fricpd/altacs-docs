@@ -1,0 +1,46 @@
+---
+title: "Autoatendimento: o cliente resolve sozinho"
+description: "Pela API do altacs, o app do assinante, a central do assinante e o robô do Altchat deixam o cliente trocar o Wi-Fi, reiniciar o equipamento e ver o status sem falar com ninguém."
+sidebar:
+  order: 8
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="admin" />
+
+**O problema:** "qual é a senha do meu Wi-Fi?", "quero trocar o nome da rede", "minha internet caiu, o que eu faço?". São pedidos simples que ocupam o atendente o dia inteiro, e de madrugada ficam sem resposta.
+
+**O que o altacs faz:** a [API](/integracoes/) deixa os seus sistemas fazerem pelo cliente o que o atendente faria na ficha. O cliente resolve pelo app, pela central do assinante ou conversando com o robô no WhatsApp, a qualquer hora.
+
+## O que dá para oferecer ao cliente
+
+| O cliente pede | A API faz | Escopo do token |
+|---|---|---|
+| "Minha internet está funcionando?" | Status do equipamento: online, sinal, último contato | leitura |
+| "Quero trocar o nome ou a senha do Wi-Fi" | Troca nome e senha da rede, com a proteção contra reset atualizada sozinha | wifi |
+| "Minha internet travou" | Reinicia o equipamento | reboot |
+| "Quem está usando a minha internet?" | Lista os dispositivos conectados | leitura |
+| "Meu Wi-Fi está ruim" | Diz o canal recomendado para o aparelho dele | leitura |
+| Abertura de chamado | Liga o [aviso ao cliente](/recursos/aviso-proativo/) enquanto o chamado está aberto | avisos |
+
+## Como começar
+
+<Steps>
+1. Em **API**, crie um token para cada sistema (ex.: *Aplicativo do assinante*, *Robô do Altchat*), só com os escopos que ele usa. Veja [Tokens e registro](/integracoes/tokens-e-registro/).
+2. O sistema identifica o cliente pelo login PPPoE, pelo código do cliente no ERP ou pelo serial do equipamento. Veja [Consultar e operar](/integracoes/consultar-e-operar/).
+3. Comece pelo que mais ocupa o atendimento, normalmente a troca de senha do Wi-Fi e o reinício.
+4. Acompanhe no **Registro de chamadas**: cada pedido aparece com o resultado, o tempo e o motivo das recusas.
+</Steps>
+
+![Tela API com a lista de tokens](../../../assets/telas/api-tokens.png)
+
+<Aside type="tip" title="Token com o mínimo">
+O app do assinante não precisa de permissão para rodar diagnósticos nem para ligar avisos. Um token por sistema, com o mínimo necessário, limita o estrago se um deles vazar, e o registro mostra quem fez cada chamada.
+</Aside>
+
+## Como medir
+
+- No [registro de chamadas](/integracoes/tokens-e-registro/#registro-de-chamadas), filtre por token e conte as trocas de Wi-Fi e os reinícios do mês. Cada um é um atendimento que não passou pela equipe.
+- Os erros mais comuns (senha curta demais, cliente não encontrado) mostram onde o app ou o robô precisam explicar melhor.

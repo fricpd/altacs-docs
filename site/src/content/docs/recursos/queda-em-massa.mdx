@@ -1,0 +1,51 @@
+---
+title: "Queda em massa: saber primeiro"
+description: "Como o altacs detecta a queda em massa, avisa a equipe com escalonamento, mostra no mapa onde ela está e avisa os clientes afetados antes de eles ligarem."
+sidebar:
+  order: 3
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" /> <Perfil tipo="operador" /> <Perfil tipo="admin" />
+
+**O problema:** uma caixa, um cabo ou uma OLT cai e dezenas de clientes ficam sem internet ao mesmo tempo. A equipe fica sabendo pelo telefone, que toca sem parar. Cada atendente repete a mesma explicação, e ninguém sabe ainda onde é o problema.
+
+**O que o altacs faz:** quando **5 ou mais** aparelhos ficam offline na mesma coleta, ele abre um alerta **crítico** de queda em massa e manda para a equipe na hora. O alerta leva direto ao mapa com os clientes afetados.
+
+![Lista de alertas abertos](../../../assets/telas/alertas.png)
+
+## Antes da queda: deixe pronto
+
+<Steps>
+1. Em [Configurar alertas](/alertas-e-avisos/configurar-alertas/), marque **Queda em massa** e cadastre quem recebe: WhatsApp (pelo Altchat), Telegram ou e-mail.
+2. Configure o **escalonamento**: se ninguém reconhecer o alerta crítico em alguns minutos, o altacs reenvia para uma segunda lista (o supervisor ou o plantão).
+3. Ligue o [aviso ao cliente](/recursos/aviso-proativo/) para os clientes que mais ligam numa queda: empresas, condomínios, quem tem câmera ou alarme.
+</Steps>
+
+## Durante a queda
+
+<Steps>
+1. **O alerta chega.** O título já diz quantos caíram juntos e a hora (ex.: *Queda em massa: 7 CPEs ficaram offline juntos*).
+2. **Reconheça.** Clicar em **Reconhecer** avisa ao resto da equipe que alguém assumiu, e para o escalonamento.
+3. **Veja onde é.** **Ver no mapa** abre os afetados em destaque. Pontos vermelhos juntos na mesma rua apontam a caixa ou o cabo; espalhados pela cidade apontam a OLT ou o link.
+4. **Os clientes avisados ficam sabendo.** Quem tem o aviso ligado recebe uma mensagem de **instabilidade na rede**, e não de problema no próprio equipamento. Ninguém precisa ligar para descobrir.
+5. **Prepare o atendimento.** Com o mapa aberto, o atendente responde quem ligar com informação: "sabemos, é na sua região, a equipe já está lá".
+</Steps>
+
+## Depois da queda
+
+Em [Eventos](/operacao/eventos/), o quadro **Quedas em massa** mostra cada uma com a hora, quantos caíram e quantos já voltaram (*Normalizada* quando todos voltaram). Clientes que tiveram queda e ainda não voltaram são os que precisam de atenção: o aparelho pode ter queimado na volta da energia.
+
+![Eventos do parque: contadores por tipo, eventos por dia e quedas em massa](../../../assets/telas/eventos.png)
+
+<Aside type="caution" title="Não é visita na casa">
+Numa queda em massa, mandar técnico para a casa de cada cliente é desperdício. O problema está na rede. Use a lista do alerta para conferir depois se todos voltaram.
+</Aside>
+
+## Como medir
+
+- Compare a hora do alerta com a hora da primeira ligação do suporte sobre a mesma queda: é o tempo de vantagem que a equipe ganhou.
+- Em [Alertas](/alertas-e-avisos/alertas-da-equipe/), veja quanto tempo cada queda levou para ser **reconhecida**.
+- Conte as ligações durante quedas antes e depois de ligar o aviso ao cliente nos clientes que mais ligam.

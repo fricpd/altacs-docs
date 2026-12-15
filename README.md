@@ -3,6 +3,7 @@
 Documentação do altacs (painel de gestão remota de CPEs da Altarede Sistemas), gerada com [Astro Starlight](https://starlight.astro.build), no mesmo formato da Central de Ajuda do Altchat (`../altchat-docs`).
 
 - `site/` — o site (conteúdo em `site/src/content/docs`, em Markdown/MDX).
+- `site/src/assets/telas/` — capturas de tela, tiradas de um ambiente de demonstração com dados fictícios pelo roteiro `tests/capturas` do repositório do painel. Para refazer, rode o roteiro de lá; não edite as imagens à mão.
 
 ## Regra de texto
 

@@ -1,0 +1,46 @@
+---
+title: "Base limpa: receita e quedas escondidas"
+description: "Login navegando sem cadastro no ERP, PPPoE duplicado derrubando cliente, clientes ativos sem equipamento gerenciado: como a Higienização e o Mapa acham o que o relatório não mostra."
+sidebar:
+  order: 6
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" /> <Perfil tipo="operador" />
+
+**O problema:** com o tempo, o cadastro e a rede se afastam. Um login fica ativo depois do cancelamento, um aparelho antigo continua na casa do cliente disputando o mesmo login com o novo, um cliente é instalado e o equipamento dele nunca aparece no ACS. Nada disso gera alarme: aparece como "internet que cai e volta", como receita que não fecha ou como cliente que ninguém consegue atender à distância.
+
+**O que o altacs faz:** cruza o que o ACS vê com o ERP e mostra as diferenças na [Higienização](/operacao/higienizacao/) e no [Mapa](/operacao/mapa/).
+
+![Higienização da base: PPPoE, serial e MAC duplicados e logins sem cadastro no ERP](../../../assets/telas/higienizacao.png)
+
+## O que procurar e o que fazer
+
+| Onde | O que significa | O que fazer |
+|---|---|---|
+| **PPPoE sem cadastro no ERP** | Um aparelho navega com um login que não existe no ERP. É acesso fora do controle comercial, ou um login digitado diferente do contrato. | Conferir com o comercial: regularizar o cadastro ou bloquear o login. |
+| **PPPoE duplicado** | Dois aparelhos com o mesmo login derrubam um ao outro. É o "cai e volta" que não aparece em teste. | Remover o aparelho antigo do ACS ou trocar o login do outro. |
+| **Serial ou MAC duplicado** | Aparelho clonado, recondicionado ou cadastro fantasma de uma troca. | Conferir o aparelho; MAC duplicado faz um roubar o IP do outro. |
+| **Clientes sem CPE no ACS** (visão do Mapa) | Cliente com endereço no ERP cujo equipamento não fala com o ACS. | Configurar o aparelho para o ACS: sem isso, ele não tem ficha, alerta nem aviso. |
+| **Bloqueados no ERP** (visão do Mapa) | Clientes bloqueados ou semibloqueados no ERP. | Conferir se o equipamento continua navegando normalmente e se o bloqueio está funcionando. |
+
+## Rotina do mês
+
+<Steps>
+1. Abra a **Higienização**. Os quatro cartões do topo mostram quanto há de cada coisa. Um ponto ao lado do menu avisa quando há algo a corrigir.
+2. Comece pelo **PPPoE duplicado**: é o que derruba cliente pagante. A tabela marca o **aparelho antigo?** e oferece **Remover do ACS** quando é seguro.
+3. Passe a lista de **PPPoE sem cadastro no ERP** para o comercial. **Exportar CSV** leva tudo de uma vez.
+4. No **Mapa**, abra a visão **Clientes sem CPE no ACS** e mande a lista para a equipe de instalação.
+</Steps>
+
+<Aside type="note">
+A conferência com o ERP precisa do ERP respondendo e da permissão *Ver dados do cliente (ERP)*. Sem isso, a Higienização não acusa nenhum login, para não marcar todos como sem cadastro.
+</Aside>
+
+## Como medir
+
+- Os números dos cartões da Higienização devem cair mês a mês. Anote no fechamento.
+- Cada login sem cadastro regularizado é uma mensalidade a mais. Some na planilha do comercial.
+- Cada cliente que sai de **Clientes sem CPE no ACS** passa a ter ficha, alertas e aviso: é um cliente a menos atendido no escuro.

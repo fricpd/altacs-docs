@@ -1,0 +1,57 @@
+---
+title: "Aviso ao cliente: ele sabe antes de ligar"
+description: "Quem ligar no aviso ao cliente, como ligar pela ficha ou automaticamente pela API, e por que avisar primeiro reduz ligações e cancelamentos."
+sidebar:
+  order: 5
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="operador" /> <Perfil tipo="admin" />
+
+**O problema:** o cliente descobre a queda sozinho, normalmente na pior hora. Para uma empresa, é o caixa parado. Para um condomínio, são dez moradores ligando. Para quem tem câmera ou alarme, é a segurança desligada sem ninguém saber. A primeira impressão é de descaso, mesmo que a equipe já esteja trabalhando.
+
+**O que o altacs faz:** o [aviso ao cliente](/alertas-e-avisos/aviso-ao-cliente/) manda uma mensagem pelo WhatsApp ou pelo Telegram quando o equipamento do cliente fica sem comunicação, e outra quando volta. O cliente sabe que o provedor sabe.
+
+![Lista de clientes avisados](../../../assets/telas/avisos.png)
+
+## Para quem ligar
+
+O aviso é ligado cliente a cliente, de propósito. Vale mais onde uma queda custa mais:
+
+| Cliente | Por quê |
+|---|---|
+| **Empresas e comércios** | Caixa, maquininha e sistema param. Avisar primeiro é o que segura o contrato. Use **Avisar 24 h** para ignorar o horário silencioso. |
+| **Condomínios** | Uma queda vira dezenas de ligações. Um aviso para o síndico ou o grupo do prédio responde a todos. |
+| **Câmeras e alarmes** | O cliente precisa saber que o monitoramento caiu, mesmo que não esteja usando a internet. |
+| **Quem está com chamado aberto** | Ligue por alguns dias depois de um reparo: se cair de novo, o cliente e a equipe ficam sabendo juntos. |
+| **Quem cai com frequência** | Enquanto a causa não é resolvida, o aviso evita a ligação repetida. Veja a visão **Caem com frequência** no [Mapa](/operacao/mapa/). |
+
+## Como ligar
+
+<Steps>
+1. Um administrador liga o recurso para a empresa em [Configurar o aviso ao cliente](/alertas-e-avisos/configurar-aviso-ao-cliente/): canais, depois de quantos minutos avisar, horário silencioso e os modelos de mensagem.
+2. Na ficha do cliente, aba **Resumo**, cartão **Avisar o cliente**, clique em **Ligar o aviso para este cliente**, informe o nome que aparece na mensagem e o WhatsApp.
+3. Escolha a validade: o acompanhamento sai sozinho quando vence.
+4. **Enviar teste** confirma que a mensagem chega.
+</Steps>
+
+<Aside type="tip" title="Automático, pelo sistema de chamados">
+Pela [API](/integracoes/aviso-ao-cliente-pela-api/), o seu sistema de chamados pode ligar o aviso sozinho quando um chamado é aberto e desligar quando é fechado. Ninguém precisa lembrar.
+</Aside>
+
+## O aviso não incomoda à toa
+
+O altacs segura o aviso quando não faz sentido mandar:
+
+- Espera alguns minutos sem comunicação antes de avisar (o padrão é 30), para um reinício rápido não virar mensagem.
+- Antes de avisar, confere no RADIUS do ERP se a sessão PPPoE do cliente continua aberta. Se a internet está no ar e só a gerência caiu, ninguém é avisado.
+- Respeita o horário silencioso da empresa e o limite de um aviso de queda por cliente no período configurado.
+- Numa queda em massa, a mensagem fala em **instabilidade na rede**, e não em problema no equipamento do cliente.
+
+## Como medir
+
+- Em **Clientes avisados**, a coluna **Último aviso** mostra quantos foram avisados e quando.
+- Compare as ligações dos clientes avisados durante as quedas, antes e depois de ligar o aviso.
+- Acompanhe os cancelamentos dos clientes corporativos com aviso ligado.

@@ -1,0 +1,55 @@
+---
+title: Consertar a fibra antes da reclamação
+description: "Sinal óptico ruim e sinal caindo: como o altacs acha a fibra degradando antes de o cliente perceber, e como usar o mapa para agrupar as visitas por região."
+sidebar:
+  order: 2
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" /> <Perfil tipo="operador" />
+
+**O problema:** fibra não quebra de uma vez. Um conector sujo, uma emenda mal feita ou uma curva apertada vão tirando sinal aos poucos, e a internet só começa a falhar quando passa do limite. Aí o cliente liga, a visita é de urgência e, se acontecer de novo, ele cancela.
+
+**O que o altacs faz:** a cada coleta (de 15 em 15 minutos) ele lê o sinal óptico de cada aparelho e guarda o histórico. Com isso, avisa em duas situações, antes de o cliente sentir:
+
+- **Sinal óptico ruim**: o sinal cruzou para abaixo de -27 dBm.
+- **Sinal óptico caindo**: o sinal vem caindo de forma consistente nos últimos 7 dias, ainda **acima** de -27 dBm. É o aviso mais valioso, porque chega enquanto a internet do cliente ainda funciona.
+
+![Aba Histórico de um CPE com o sinal óptico caindo ao longo da semana](../../../assets/telas/ficha-historico.png)
+
+## As faixas do sinal
+
+| Faixa | RX (dBm) | O que fazer |
+|---|---|---|
+| Ideal | de -8 a -25 | Nada. |
+| No limite | de -25 a -27 | Acompanhar; entra na próxima rota da região. |
+| Ruim | abaixo de -27 | Visita. O cliente já tem ou vai ter quedas. |
+| Forte demais | acima de -8 | Também é problema: pode queimar o receptor. Falta atenuador. |
+
+## Rotina da semana
+
+<Steps>
+1. **Receba os alertas.** Em [Configurar alertas](/alertas-e-avisos/configurar-alertas/), deixe marcados **Sinal óptico ruim** e **Sinal óptico caindo** e cadastre o WhatsApp ou o Telegram de quem cuida da rede.
+
+2. **Veja a lista do dia.** Em [Eventos](/operacao/eventos/), os quadros **Sinal óptico ruim agora** e **Sinal caindo** listam os clientes com o valor e a queda (ex.: *-5,2 dB em 7 dias*).
+
+3. **Agrupe no mapa.** No [Mapa](/operacao/mapa/), use as visões **Sinal ruim**, **Sinal em atenção** e **Sinal caindo**, ou **Colorir por → sinal óptico**. Vários pontos ruins juntos são a mesma caixa ou o mesmo cabo: uma visita só resolve todos.
+
+4. **Monte a rota.** Copie o link do mapa filtrado e mande à equipe de campo. Quem estiver no limite na mesma rua entra na mesma rota, antes de virar chamado.
+
+5. **Confira depois.** Na ficha do cliente, aba **Histórico**, o gráfico do sinal mostra se o reparo voltou o RX para a faixa ideal.
+</Steps>
+
+![Mapa de clientes com visões prontas e filtros](../../../assets/telas/mapa.png)
+
+<Aside type="tip" title="Visita com diagnóstico pronto">
+O técnico que sai com o histórico do sinal já sabe se procura um problema na casa (só aquele cliente caiu) ou na rede (a rua inteira caiu junto). Isso encurta a visita e evita a segunda.
+</Aside>
+
+## Como medir
+
+- Em [Eventos](/operacao/eventos/), acompanhe o contador **Sinal ficou ruim** e o quadro **Sinal caindo**, semana a semana. A tendência é diminuir conforme as rotas preventivas acontecem.
+- Cruze os clientes que estavam em **Sinal caindo** com os chamados de "internet caindo" do mês: os que foram atendidos antes não deveriam aparecer lá.
+- No [Dashboard](/operacao/dashboard/), o cartão **Sinal óptico ruim** mostra quantos estão abaixo de -27 dBm agora.

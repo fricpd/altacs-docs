@@ -6,10 +6,14 @@ hero:
   title: Como podemos ajudar?
   tagline: Gestão remota dos equipamentos dos seus clientes, do painel do parque à API. Escolha um caminho ou use a busca (atalho <kbd>Ctrl</kbd> + <kbd>K</kbd>).
   actions:
+    - text: Onde o altacs dá retorno
+      link: /recursos/
+      icon: rocket
+      variant: primary
     - text: Começar pelo básico
       link: /comece-aqui/o-que-e-o-altacs/
       icon: right-arrow
-      variant: primary
+      variant: secondary
     - text: Abrir o altacs
       link: https://altacs.altsistemas.com.br
       icon: external
@@ -17,6 +21,48 @@ hero:
 ---
 
 import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## O que o altacs faz pelo seu provedor
+
+Cada recurso abaixo fecha um ralo de dinheiro do provedor: visita que não precisava, telefone tocando numa queda, cliente que cancela por causa do Wi-Fi, login navegando sem cobrança. [Veja onde cada um dá retorno →](/recursos/)
+
+<CardGrid>
+	<Card title="Menos visita técnica" icon="approve-check">
+		Sinal, Wi-Fi, dispositivos e teste de velocidade de dentro do aparelho. O Wi-Fi volta sozinho depois de um reset.
+
+		[Resolver sem mandar técnico →](/recursos/resolver-sem-visita/)
+	</Card>
+	<Card title="Fibra consertada antes da reclamação" icon="warning">
+		O alerta de sinal caindo chega enquanto a internet do cliente ainda funciona. O mapa agrupa as visitas por região.
+
+		[Sinal óptico preventivo →](/recursos/sinal-optico-preventivo/)
+	</Card>
+	<Card title="Queda em massa: saber primeiro" icon="information">
+		Alerta crítico com escalonamento, o mapa da queda e os clientes avisados antes de ligarem.
+
+		[Como agir numa queda →](/recursos/queda-em-massa/)
+	</Card>
+	<Card title="Fim do “internet lenta” que é Wi-Fi" icon="star">
+		Prova que o plano chega inteiro, acha o dispositivo com sinal fraco e troca o canal do parque inteiro.
+
+		[Wi-Fi sem reclamação →](/recursos/wifi-sem-reclamacao/)
+	</Card>
+	<Card title="Cliente avisado antes de ligar" icon="comment-alt">
+		WhatsApp ou Telegram para empresas, condomínios e câmeras quando o equipamento fica sem comunicação.
+
+		[Aviso ao cliente →](/recursos/aviso-proativo/)
+	</Card>
+	<Card title="Receita que não vaza" icon="document">
+		Login navegando sem cadastro no ERP, PPPoE duplicado e clientes sem equipamento gerenciado.
+
+		[Base limpa →](/recursos/base-limpa/)
+	</Card>
+</CardGrid>
+
+<CardGrid>
+	<LinkCard title="Segurança em escala" description="Telnet, SSH, senhas de fábrica e firmware no parque inteiro." href="/recursos/seguranca-em-escala/" />
+	<LinkCard title="Autoatendimento pela API" description="O cliente troca o Wi-Fi e reinicia sozinho pelo app ou pelo robô." href="/recursos/autoatendimento/" />
+</CardGrid>
 
 ## Encontre o seu caminho
 

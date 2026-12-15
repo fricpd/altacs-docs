@@ -54,6 +54,10 @@ export default defineConfig({
 					items: [{ autogenerate: { directory: 'comece-aqui' } }],
 				},
 				{
+					label: 'Recursos que dão resultado',
+					items: [{ autogenerate: { directory: 'recursos' } }],
+				},
+				{
 					label: 'Operação do parque',
 					items: [{ autogenerate: { directory: 'operacao' } }],
 				},
