@@ -1,6 +1,6 @@
 ---
 title: Ações em massa
-description: "Reiniciar, atualizar firmware, varrer Wi-Fi, trocar canal, desligar Telnet e SSH, trocar senhas e etiquetar muitos CPEs de uma vez, com ritmo, pausa, cancelamento e repetição das falhas."
+description: "Reiniciar, atualizar firmware, varrer Wi-Fi, trocar canal, desligar Telnet e SSH, trocar senhas e etiquetar muitos CPEs de uma vez, agora ou agendado, com ritmo, pausa, cancelamento e repetição das falhas."
 sidebar:
   order: 7
 ---
@@ -10,7 +10,7 @@ import Perfil from '../../../components/Perfil.astro';
 
 <Perfil tipo="operador" /> <Perfil tipo="admin" />
 
-Menu **Ações em massa**. Aplica uma ação em muitos CPEs, no ritmo que você escolher, e acompanha aparelho por aparelho.
+Menu **Ações em massa**. Aplica uma ação em muitos CPEs, no ritmo que você escolher, e acompanha aparelho por aparelho. Dá para rodar na hora ou [agendar](#agendar): uma vez numa data, ou repetindo em dias da semana.
 
 ![Ações em massa: escolha dos CPEs e operações recentes](../../../assets/telas/acoes-em-massa.png)
 
@@ -36,7 +36,8 @@ A tela só oferece as ações que você pode executar.
 1. **Quais CPEs**: filtre por **Modelo**, **Firmware**, **Etiqueta** e **Situação** (todos, só online, só offline), ou cole uma lista (serial, login PPPoE ou ID, um por linha). Clique em **Ver CPEs**.
 2. **Conferir**: veja quantos entraram e quantos ficaram de fora. CPEs sem contato há mais de 2 dias ficam de fora (a tarefa só acumularia na fila). Limite de 5.000 CPEs por operação: acima disso, divida por modelo ou etiqueta.
 3. **O que fazer**: escolha a **Ação** e os campos dela (arquivo, etiqueta ou conta), o **Ritmo** (10, 30, 60 ou 120 CPEs por minuto; a tela estima a duração) e se quer **Acordar cada CPE na hora**.
-4. Clique em **Aplicar em N CPEs** e confirme. Em **Reiniciar** e **Enviar arquivo**, digite a quantidade de CPEs para confirmar.
+4. **Quando**: **Agora** (padrão), **Uma vez** ou **Repetir**. Para agendar, veja [Agendar](#agendar).
+5. Clique em **Aplicar em N CPEs** e confirme. Em **Reiniciar** e **Enviar arquivo**, digite a quantidade de CPEs para confirmar.
 </Steps>
 
 Se o parque mudou entre a conferência e o envio, o altacs recusa e pede para conferir de novo.
@@ -51,6 +52,41 @@ Também dá para chegar aqui com a lista pronta, pelo [Mapa](/operacao/mapa/) (*
 <Aside type="danger" title="Firmware em massa">
 Firmware interrompido pode inutilizar o CPE. Se a versão ainda não foi testada, comece por um **grupo-piloto** marcado com uma etiqueta, aplique de madrugada e só depois estenda ao resto do modelo.
 </Aside>
+
+## Agendar
+
+Em **Quando**, escolha:
+
+- **Uma vez**: data e hora (horário de Brasília), até 90 dias à frente. Bom para reiniciar ou atualizar firmware de madrugada sem ninguém acordado.
+- **Repetir**: horário e dias da semana. Bom para tarefas de rotina, como varrer as redes Wi-Fi vizinhas três vezes por semana ou desligar Telnet e SSH dos aparelhos que entraram no parque.
+
+![Agendar a varredura de Wi-Fi às segundas, quartas e sextas, às 3h, enviando só até as 6h](../../../assets/telas/massa-quando.png)
+
+**Enviar só até as** (opcional) cria uma janela: depois desse horário o lote para de enviar e continua no mesmo horário do dia seguinte. Use para manter reinícios e firmware fora do horário de pico. O botão vira **Agendar** ou **Agendar repetição**.
+
+<Aside type="note" title="O agendamento guarda o filtro, não a lista">
+Em cada execução, o altacs refaz a seleção pelo filtro: pega os CPEs que entraram e larga os que saíram. Cada execução vira uma operação normal, que você acompanha, pausa e cancela como as outras. Uma lista colada continua sendo a mesma lista em todas as execuções.
+</Aside>
+
+### Proteções
+
+- **Reiniciar** e **Enviar arquivo** são ações de risco: a execução **não acontece** se, no dia, o filtro pegar mais que o dobro dos CPEs que você confirmou ao agendar. Assim, um filtro que cresceu sem ninguém perceber não reinicia meio parque.
+- Um agendamento não começa uma execução nova enquanto a anterior ainda está em andamento.
+- Quando um agendamento não roda, o **sino** avisa e a tela **Agendadas** mostra o motivo.
+
+### A tela Agendadas
+
+O botão **Agendadas**, no topo de Ações em massa, lista os agendamentos do servidor, com o contador dos ativos.
+
+![Tela Agendadas: próxima execução, última execução com o resultado e lotes de cada agendamento](../../../assets/telas/massa-agendadas.png)
+
+Cada agendamento mostra a ação, quando roda, o filtro, o ritmo, quem criou, o limite de proteção (nas ações de risco), a **Próxima** execução, a **Última execução** com o resultado e os últimos **Lotes** criados (clique para acompanhar). As marcas dizem o estado: **Ativo**, **Pausado**, **Já rodou** ou **Não rodou**.
+
+- **Pausar**: o agendamento não roda até ser retomado. **Retomar** volta a valer (um agendamento de uma vez só pode ser retomado se a data ainda não passou).
+- **Rodar agora**: refaz a lista pelo filtro e cria o lote em até 30 segundos, sem esperar o horário.
+- **Excluir**: apaga o agendamento. Os lotes que ele já criou continuam no histórico.
+
+Os botões só aparecem para quem tem a permissão da ação: quem não pode reiniciar em massa vê o agendamento de reinício, mas não mexe nele. Criar, pausar, retomar, rodar, excluir e cada execução vão para a [auditoria](/administracao/auditoria/).
 
 ## Acompanhar
 

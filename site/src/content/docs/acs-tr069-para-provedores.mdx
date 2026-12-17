@@ -6,7 +6,7 @@ head:
   - tag: script
     attrs:
       type: application/ld+json
-    content: '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"altacs","alternateName":"altACS","applicationCategory":"BusinessApplication","applicationSubCategory":"ACS TR-069 para provedores de internet","operatingSystem":"Web","inLanguage":"pt-BR","url":"https://docs.altacs.altsistemas.com.br/acs-tr069-para-provedores/","description":"Plataforma ACS TR-069 para provedores de internet: gestão remota de ONTs, ONUs e roteadores, sinal óptico, Wi-Fi, diagnósticos, alertas, ações em massa, integração com o ERP e API.","featureList":["Ficha do CPE com sinal óptico, Wi-Fi, WAN, LAN e dispositivos conectados","Teste de velocidade de dentro do CPE comparado com o plano","Proteção do Wi-Fi contra reset de fábrica","Alertas de queda em massa e de sinal óptico caindo","Aviso ao cliente por WhatsApp e Telegram","Plano de canal Wi-Fi do parque","Ações em massa com ritmo e acompanhamento","Higienização da base: PPPoE duplicado e logins sem cadastro","Integração com o ERP da Altarede","API com tokens e escopos"],"publisher":{"@type":"Organization","name":"Altarede Sistemas","url":"https://altaredesistemas.com.br/"}}'
+    content: '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"altacs","alternateName":"altACS","applicationCategory":"BusinessApplication","applicationSubCategory":"ACS TR-069 para provedores de internet","operatingSystem":"Web","inLanguage":"pt-BR","url":"https://docs.altacs.altsistemas.com.br/acs-tr069-para-provedores/","description":"Plataforma ACS TR-069 para provedores de internet: gestão remota de ONTs, ONUs e roteadores, sinal óptico, Wi-Fi, diagnósticos, alertas, ações em massa, integração com o ERP e API.","featureList":["Ficha do CPE com sinal óptico, Wi-Fi, WAN, LAN e dispositivos conectados","Teste de velocidade de dentro do CPE comparado com o plano","Proteção do Wi-Fi contra reset de fábrica","Alertas de queda em massa e de sinal óptico caindo","Aviso ao cliente por WhatsApp e Telegram","Plano de canal Wi-Fi do parque","Ações em massa com ritmo, acompanhamento e agendamento","Higienização da base: PPPoE duplicado e logins sem cadastro","Integração com o ERP da Altarede","API com tokens e escopos","Verificação em duas etapas no login"],"publisher":{"@type":"Organization","name":"Altarede Sistemas","url":"https://altaredesistemas.com.br/"}}'
   - tag: script
     attrs:
       type: application/ld+json
@@ -59,7 +59,7 @@ O **altacs** é a plataforma ACS TR-069 da **Altarede Sistemas** para provedores
 		O cliente recebe uma mensagem quando o equipamento dele fica sem comunicação e quando volta. Antes de avisar, o altacs confere a sessão PPPoE no RADIUS.
 	</Card>
 	<Card title="Ações em massa" icon="rocket">
-		Reiniciar, atualizar firmware, trocar canal, fechar Telnet e SSH ou trocar senhas de fábrica em milhares de aparelhos, no ritmo escolhido, com o resultado de cada um.
+		Reiniciar, atualizar firmware, trocar canal, fechar Telnet e SSH ou trocar senhas de fábrica em milhares de aparelhos, no ritmo escolhido, com o resultado de cada um. Na hora ou agendado para a madrugada, uma vez ou toda semana.
 	</Card>
 	<Card title="Mapa e plano de Wi-Fi" icon="star">
 		Os clientes no mapa, coloridos por sinal ou situação, com visões prontas de queda e sinal ruim. O plano de Wi-Fi mostra quem ganha com a troca de canal e aplica em lote.
@@ -68,7 +68,7 @@ O **altacs** é a plataforma ACS TR-069 da **Altarede Sistemas** para provedores
 		A higienização acha PPPoE duplicado derrubando cliente, serial e MAC repetidos e logins navegando sem cadastro no ERP.
 	</Card>
 	<Card title="API, perfis e auditoria" icon="puzzle">
-		API com tokens por sistema e escopos para o aplicativo, a central do assinante e o robô de atendimento. Perfis e permissões por usuário e auditoria de cada ação.
+		API com tokens por sistema e escopos para o aplicativo, a central do assinante e o robô de atendimento. Perfis e permissões por usuário, verificação em duas etapas no login e auditoria de cada ação.
 	</Card>
 </CardGrid>
 
@@ -121,11 +121,11 @@ O altacs gerencia ONTs, ONUs e roteadores com TR-069, nos dois modelos de dados,
 2. **CGNAT**: o ACS precisa funcionar com clientes sem IP público e mostrar quando uma alteração está esperando o aparelho.
 3. **Histórico**: sem série histórica não dá para ver o sinal caindo nem achar quem cai toda noite.
 4. **Reset de fábrica**: o Wi-Fi do cliente deve voltar sozinho, sem visita.
-5. **Ações em massa com controle**: ritmo, acompanhamento por aparelho, pausa, cancelamento e repetição das falhas.
+5. **Ações em massa com controle**: ritmo, acompanhamento por aparelho, pausa, cancelamento, repetição das falhas e agendamento com trava contra filtro que cresceu.
 6. **Integração com o ERP**: o atendente deve achar o cliente pelo nome, não pelo serial.
 7. **Alertas e aviso ao cliente**: quem fica sabendo primeiro de uma queda.
 8. **API**: para o aplicativo, a central do assinante e o atendimento automatizado.
-9. **Permissões e auditoria**: quem pode reiniciar mil clientes, e quem fez o quê.
+9. **Permissões, login e auditoria**: quem pode reiniciar mil clientes, se o login exige código do celular, e quem fez o quê.
 10. **Suporte em português**, de quem conhece a operação de provedor.
 
 ## Perguntas frequentes

@@ -37,10 +37,35 @@ O altacs envia o WhatsApp pela API do **Altchat**.
 
 O template tem nome (minúsculas, números e `_`), idioma (padrão `pt_BR`) e o formato das variáveis:
 
-- **2 variáveis**: `{{1}}` = título do alerta, `{{2}}` = detalhe. Exemplo de corpo: *Alerta de rede: \{\{1\}\}. Detalhes: \{\{2\}\}.*
+- **2 variáveis** (recomendado): `{{1}}` = título do alerta, `{{2}}` = detalhe, com a lista de CPEs e o link do painel.
 - **1 variável**: a mensagem inteira.
 
 A Meta não aceita quebra de linha dentro de variável: a lista de CPEs vai separada por ` · `.
+
+### Criar o template na Meta
+
+A tela tem o passo a passo em **Como criar o template na Meta**. Em resumo:
+
+<Steps>
+1. Na tela de templates da conta do WhatsApp (no Altchat ou no Gerenciador do WhatsApp da Meta), crie um template novo.
+2. Categoria **Utilidade**, nome `notificacao_monitoramento`, idioma **Português (BR)**.
+3. No corpo, use texto fixo de notificação técnica. Com 2 variáveis:
+
+   ```
+   Notificação automática do monitoramento de rede: {{1}}.
+   Detalhes técnicos: {{2}}
+   Você recebe esta mensagem por fazer parte da equipe técnica responsável pela rede.
+   ```
+4. A Meta pede um exemplo de cada variável. Use exemplos técnicos, sem nada que pareça oferta: `{{1}}` = *3 CPEs sem comunicação no servidor principal*; `{{2}}` = *CPE cliente01 sem comunicação desde 14:32 · Abrir no painel: https://…*
+5. Envie para análise e espere ficar **Aprovado**.
+6. Volte ao altacs, preencha o nome exatamente igual, o idioma `pt_BR`, a mesma quantidade de variáveis, salve e envie a mensagem de teste.
+</Steps>
+
+<Aside type="caution" title="Template que vira marketing">
+Template quase todo variável (como *Alerta: \{\{1\}\}*) a Meta costuma reclassificar como **marketing**, que custa bem mais e pode deixar de ser entregue. O texto fixo acima deixa claro que é notificação de serviço para a equipe. Não comece nem termine o corpo com uma variável: a Meta recusa. Se um template já virou marketing, a categoria não volta: crie outro com nome novo ou peça revisão à Meta.
+</Aside>
+
+Para a equipe, o [Telegram](#telegram) é gratuito e não precisa de template.
 
 ## Telegram
 
@@ -65,7 +90,7 @@ Com o endereço do altacs (`https://…`), as mensagens trazem os links **Abrir 
 
 ## Salvar e testar
 
-**Salvar** grava. **Enviar mensagem de teste** usa a configuração **salva** e manda para os contatos principais, mostrando o resultado de cada um. Faça o teste sempre que mudar token, conexão ou template.
+**Salvar** grava. **Enviar mensagem de teste**, ao lado, usa a configuração **salva** e manda para os contatos principais, mostrando o resultado de cada um. Faça o teste sempre que mudar token, conexão ou template.
 
 <Aside type="note">
 A equipe da Altarede Sistemas (operação central) pode ter a própria configuração de alertas, que recebe os alertas de todos os provedores que ela atende. Ela não interfere na sua.

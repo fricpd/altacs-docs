@@ -31,17 +31,20 @@ import Perfil from '../../../components/Perfil.astro';
 2. **Comece por um grupo-piloto.** Em **Ações em massa**, filtre por modelo, aplique a uma etiqueta com poucos clientes e confira o resultado.
 3. **Estenda ao modelo inteiro.** Filtre por **Modelo** e **Firmware**, escolha o ritmo e acompanhe na tela: cada aparelho passa por *na fila*, *aguardando o CPE* e *aplicado* ou *falhou*.
 4. **Repita as falhas.** Com a operação encerrada, **Repetir as N falhas** cria uma nova operação só com os aparelhos que falharam.
+5. **Deixe no automático.** [Agende](/operacao/acoes-em-massa/#agendar) **Desligar Telnet e SSH** para repetir toda noite com o filtro do modelo: os aparelhos que entram no parque são corrigidos sem ninguém lembrar.
 </Steps>
 
 ![Ações em massa: escolha dos CPEs e operações recentes](../../../assets/telas/acoes-em-massa.png)
 
 <Aside type="danger" title="Firmware: piloto primeiro, sempre">
-Firmware interrompido pode inutilizar o aparelho, e aí a visita é certa. Teste a versão num grupo-piloto, aplique de madrugada e só depois estenda. Reiniciar e enviar arquivo em massa pedem que você digite a quantidade de CPEs para confirmar.
+Firmware interrompido pode inutilizar o aparelho, e aí a visita é certa. Teste a versão num grupo-piloto, aplique de madrugada (dá para [agendar](/operacao/acoes-em-massa/#agendar), com horário para parar de enviar) e só depois estenda. Reiniciar e enviar arquivo em massa pedem que você digite a quantidade de CPEs para confirmar.
 </Aside>
 
 ## Quem pode fazer o quê
 
 As ações em massa que derrubam o cliente (reiniciar e enviar firmware) têm permissão própria. Dê a quem decide, e deixe as demais (Wi-Fi, etiquetas, Telnet e SSH, senhas) com a operação. Veja [Perfis e permissões](/comece-aqui/perfis-e-permissoes/). Tudo fica na [Auditoria](/administracao/auditoria/): quem criou, quando e em quantos aparelhos.
+
+Quem pode mexer no parque inteiro precisa de um login difícil de roubar. Exija a [verificação em duas etapas](/comece-aqui/verificacao-em-duas-etapas/#regra-da-empresa) ao menos dos administradores: com ela, uma senha vazada não basta para entrar.
 
 ## Como medir
 

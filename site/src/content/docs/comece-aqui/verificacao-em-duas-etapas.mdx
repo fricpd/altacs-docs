@@ -1,0 +1,81 @@
+---
+title: Verificação em duas etapas
+description: "Proteger o login do altacs com o código de um app autenticador: ligar, entrar com o código, códigos de recuperação, navegador confiável e a regra da empresa."
+sidebar:
+  order: 2.5
+  badge:
+    text: Novo
+    variant: success
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Perfil from '../../../components/Perfil.astro';
+
+<Perfil tipo="leitura" />
+
+Com a verificação em duas etapas ligada, o login pede, além da senha, um código de 6 dígitos do app autenticador do seu celular. Quem descobrir a sua senha continua sem entrar.
+
+O código muda a cada 30 segundos e não vale duas vezes. O app funciona sem internet no celular.
+
+## Ligar
+
+<Steps>
+1. Instale um app autenticador no celular: **Google Authenticator**, **Microsoft Authenticator** ou **Authy**.
+2. No altacs, clique no seu nome (canto superior direito) e, em **Verificação em duas etapas**, clique em **Ligar a verificação**.
+3. No app, toque em adicionar e leia o QR code. Se a câmera não ler, digite a chave que aparece embaixo dele.
+4. Digite o código de 6 dígitos que o app mostrar e clique em **Ativar**.
+5. Guarde os **10 códigos de recuperação** (botões **Copiar** e **Baixar .txt**) e clique em **Já guardei**.
+</Steps>
+
+![Ligar a verificação: QR code para o app autenticador e campo do código](../../../assets/telas/perfil-2fa-ativar.png)
+
+<Aside type="caution" title="Os códigos de recuperação aparecem uma vez só">
+Eles são a sua entrada se perder o celular. Guarde fora do celular: num gerenciador de senhas ou no papel.
+</Aside>
+
+## Entrar com o código
+
+Depois do e-mail e da senha, o altacs pede o código do app.
+
+![Segunda etapa do login: código de 6 dígitos e opção de confiar no navegador](../../../assets/telas/login-2fa.png)
+
+- Abra o app e digite o código de **altacs**. Você tem 10 minutos para digitar; depois disso, volta para a senha.
+- **Confiar neste navegador por 30 dias**: o altacs não pede o código de novo nesse navegador por 30 dias. Não marque em computador compartilhado.
+- Depois de **5 códigos errados**, o altacs volta para a senha. Os erros contam no [limite de tentativas](/comece-aqui/primeiro-acesso/#senha-errada-várias-vezes) do login.
+
+## Perdi o celular
+
+- **Tem os códigos de recuperação**: digite um deles no lugar do código do app (formato `abcd-efgh`). Cada um vale uma vez. Ao entrar, o altacs diz quantos restam. Depois, ligue a verificação no celular novo.
+- **Não tem os códigos**: peça a um administrador do provedor para **zerar a verificação** da sua conta (veja abaixo). Você entra só com a senha e liga de novo.
+
+## Gerenciar no seu perfil
+
+![Verificação ligada no perfil: códigos de recuperação, navegadores confiáveis e desligar](../../../assets/telas/perfil-2fa.png)
+
+- **Códigos de recuperação**: mostra quantos restam. **Gerar novos** pede a senha atual e invalida os antigos.
+- **Navegadores confiáveis**: quantos navegadores entram sem código. **Esquecer todos** volta a pedir o código em todos eles. Use se perdeu um computador ou celular onde marcou a opção.
+- **Desligar**: pede a senha atual e um código do app. Não aparece quando a empresa exige a verificação.
+
+## Regra da empresa
+
+<Perfil tipo="admin" /> permissão *Gerenciar usuários*
+
+Em **Administração → [Usuários](/administracao/usuarios/)**, o quadro **Verificação em duas etapas** define a regra do provedor:
+
+![Regra da verificação em duas etapas do provedor](../../../assets/telas/usuarios-2fa.png)
+
+| Opção | O que acontece |
+|---|---|
+| **Opcional** (padrão) | Cada pessoa decide se liga. |
+| **Obrigatória para administradores** | Quem tem o papel Administrador precisa ligar. |
+| **Obrigatória para todos** | Todos os usuários do provedor precisam ligar. |
+
+Quem ainda não ligou e passa a ser obrigado configura no próximo login, antes de entrar no painel: o altacs mostra o QR code logo depois da senha. Ao lado da regra, o quadro mostra quantos usuários já ligaram.
+
+Na lista de usuários, quem tem a verificação ligada aparece com a marca **2FA**. **Zerar 2FA** desliga a verificação de quem perdeu o celular e os códigos de recuperação, e encerra as sessões abertas dessa pessoa. Se a empresa exige, ela configura de novo no próximo login.
+
+A mudança da regra, o zerar e cada entrada com código de recuperação vão para a [auditoria](/administracao/auditoria/).
+
+<Aside type="tip">
+Comece por **Obrigatória para administradores**: são as contas que mais podem estragar, porque mexem em usuários, servidores e ações em massa.
+</Aside>

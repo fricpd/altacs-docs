@@ -40,6 +40,14 @@ Os campos **URL do arquivo de download** e **URL de destino do upload** alimenta
 
 Hospede os dois **dentro da sua rede** (um servidor web com um arquivo grande para download e um destino que aceite upload). Medir contra servidor de fora mede o trânsito, não o acesso do cliente.
 
+<Aside type="caution" title="Não é o link de um site de teste">
+O aparelho não abre página: ele **baixa um arquivo** e mede o tempo. O link do Speedtest, Fast, nPerf, Minha Conexão e parecidos não serve, e o altacs recusa ao salvar.
+
+- **Download**: o endereço direto de um arquivo grande no seu servidor, por exemplo `http://seu-servidor/100mb.bin`. Colado no navegador, ele começa a baixar na hora. Endereço que termina em `/` (a página inicial ou uma pasta) é recusado.
+- **Upload**: um endereço do seu servidor que aceite receber arquivo por HTTP (PUT ou POST).
+- Os dois começam com `http://` ou `https://`.
+</Aside>
+
 ## Servidor padrão
 
 Cada empresa tem um servidor padrão. **Tornar padrão** troca. Se a empresa tem mais de um servidor, cada usuário escolhe o servidor em uso na barra do topo.

@@ -36,7 +36,21 @@ Com a validade padrão de 24 horas, o acompanhamento ligado durante um atendimen
 Usa o endereço e o token do Altchat cadastrados em [Configurar alertas](/alertas-e-avisos/configurar-alertas/#whatsapp-pelo-altchat).
 
 - **Conexão de envio (ID no Altchat)**: vazio usa a mesma dos alertas. Para o cliente, use o número oficial de atendimento.
-- **Templates da API oficial**: um para cada mensagem (*Equipamento sem comunicação*, *Instabilidade na rede*, *Conexão restabelecida*), cada um com 2 variáveis: `{{1}}` nome do cliente e `{{2}}` hora. Em branco, vai texto livre (conexão comum, QR Code). Exemplo de corpo: *O equipamento de internet de \{\{1\}\} está sem comunicação desde \{\{2\}\}. Se foi desligado, desconsidere.* O teste da ficha usa o template de "voltou".
+- **Templates da API oficial**: um para cada mensagem (*Equipamento sem comunicação*, *Instabilidade na rede*, *Conexão restabelecida*), com o nome exatamente como foi aprovado na Meta. Em branco, vai texto livre (conexão comum, QR Code). O **Enviar teste** da ficha usa o de *Conexão restabelecida*: comece por ele.
+
+A conexão de envio precisa ser da mesma empresa do token do Altchat de Configurar alertas; se não for, o teste mostra a recusa explicada.
+
+### Criar os templates na Meta
+
+A tela tem o passo a passo em **Como criar os templates na Meta**: categoria **Utilidade**, idioma **Português (BR)** e corpo com **2 variáveis**, `{{1}}` = nome do cliente e `{{2}}` = hora (como *14:32*, ou *14/12 22:10* se foi em outro dia). Sugestões de nome e corpo:
+
+| Situação | Nome sugerido | Corpo |
+|---|---|---|
+| Equipamento sem comunicação | `aviso_offline` | *Olá, \{\{1\}\}. O equipamento de internet está sem comunicação com a nossa rede desde \{\{2\}\}. Se ele foi desligado, desconsidere. Se não, já estamos verificando.* |
+| Instabilidade na rede | `aviso_instabilidade` | *Olá, \{\{1\}\}. Identificamos uma instabilidade na rede da sua região desde \{\{2\}\}. Nossa equipe já está trabalhando para normalizar.* |
+| Conexão restabelecida | `aviso_voltou` | *Olá, \{\{1\}\}. A sua conexão de internet voltou às \{\{2\}\}. Obrigado pela paciência.* |
+
+Na Meta, use de exemplo `{{1}}` = *Maria* e `{{2}}` = *14:32*. Não comece nem termine o corpo com uma variável: a Meta recusa.
 
 ## Telegram
 

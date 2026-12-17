@@ -1,6 +1,6 @@
 ---
 title: Usuários
-description: "Criar, editar, desativar e excluir usuários do altacs, escolher o papel e ajustar as permissões de cada pessoa."
+description: "Criar, editar, desativar e excluir usuários do altacs, escolher o papel, ajustar as permissões de cada pessoa e exigir a verificação em duas etapas."
 sidebar:
   order: 1
 ---
@@ -17,6 +17,8 @@ Menu **Administração → Usuários**. O administrador do provedor vê e gerenc
 ## A lista
 
 Busca por nome ou e-mail e abas **Todos / Ativos / Inativos**. Colunas: nome, e-mail (login), papel, **Permissões** (*as do papel*, ou *ajustadas* com quantas foram dadas e tiradas; o tooltip lista todas), último acesso, estado e ações.
+
+A marca **2FA** ao lado do estado indica que a pessoa ligou a [verificação em duas etapas](/comece-aqui/verificacao-em-duas-etapas/).
 
 *sem acesso* no lugar dos botões quer dizer que você não pode gerenciar aquela pessoa (ela tem permissões que você não tem).
 
@@ -39,6 +41,10 @@ O que cada papel e cada permissão liberam está em [Perfis e permissões](/come
 - **Ativo** desmarcado bloqueia a entrada sem apagar nada. A pessoa cai na próxima página que abrir. É o jeito certo de tirar alguém da operação: a auditoria continua com o nome dela.
 - **Excluir** apaga o usuário.
 
+## Verificação em duas etapas
+
+O quadro **Verificação em duas etapas**, abaixo da lista, define se o código do celular é **Opcional**, **Obrigatório para administradores** ou **Obrigatório para todos** no provedor. **Zerar 2FA**, na linha da pessoa, desliga a verificação de quem perdeu o celular e os códigos de recuperação. Detalhes em [Verificação em duas etapas](/comece-aqui/verificacao-em-duas-etapas/#regra-da-empresa).
+
 ## Regras
 
 - Você não pode dar permissões que não tem, nem editar ou excluir quem tem mais permissões que você.
@@ -46,5 +52,5 @@ O que cada papel e cada permissão liberam está em [Perfis e permissões](/come
 - Toda criação, alteração de permissões (o que ganhou e o que perdeu) e exclusão vai para a [auditoria](/administracao/auditoria/). A senha nunca.
 
 <Aside type="tip">
-Mantenha ao menos dois administradores ativos no provedor, para um poder ajustar o outro.
+Mantenha ao menos dois administradores ativos no provedor, para um poder ajustar o outro (e zerar a verificação em duas etapas do outro, se ele perder o celular).
 </Aside>
